@@ -1,0 +1,38 @@
+{
+  "modelo": "qwen3:4b-instruct",
+  "sesiones": 20,
+  "por_sesion": {
+    "entrada": 6265.2,
+    "salida": 292.1,
+    "cacheados": 5153.4,
+    "embeddings": 22.1,
+    "segundos": 77.9
+  },
+  "por_agente": {
+    "ejecutor": {
+      "llamadas": 1.9,
+      "entrada": 4787.1,
+      "salida": 142.2,
+      "cacheados": 4551.1
+    },
+    "investigador": {
+      "llamadas": 0.8,
+      "entrada": 638,
+      "salida": 38.3,
+      "cacheados": 211.2
+    },
+    "orquestador": {
+      "llamadas": 1,
+      "entrada": 267.5,
+      "salida": 11.2,
+      "cacheados": 231.7
+    },
+    "verificador": {
+      "llamadas": 0.8,
+      "entrada": 572.5,
+      "salida": 100.5,
+      "cacheados": 159.4
+    }
+  },
+  "fraccion_cacheada": 0.823
+}

@@ -1,0 +1,6 @@
+pedido,cliente,email,producto,importe,fecha_compra,estado,transportista,seguimiento,fecha_entrega
+HG-10482,Laura Pérez (ficticia),laura.perez@ejemplo.com,Freidora de aire AirFry 5L,89.90,2026-11-17,entregado,SEUR,SE7781230,2026-11-19
+HG-09117,Carlos Núñez (ficticio),carlos.nunez@ejemplo.com,Robot aspirador R3,249.00,2026-03-12,entregado,Correos Express,CX5520981,2026-03-14
+HG-10533,Marta Ibáñez (ficticia),marta.ibanez@ejemplo.com,Cafetera Expresso 20 bar,129.00,2026-11-13,en tránsito,GLS,GL0098871,
+HG-10561,Diego Romero (ficticio),diego.romero@ejemplo.com,Batidora de vaso B1200,69.90,2026-11-24,preparando,,,
+HG-10377,Elena Vidal (ficticia),elena.vidal@ejemplo.com,Robot aspirador R3,249.00,2026-10-02,entregado,SEUR,SE7712004,2026-10-05

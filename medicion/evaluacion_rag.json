@@ -1,0 +1,342 @@
+{
+  "resumen": {
+    "k": 3,
+    "umbral": 0.55,
+    "acierto_at_3": 1.0,
+    "preguntas_con_respuesta": 24,
+    "abstencion_correcta": 0.0,
+    "preguntas_sin_respuesta": 6
+  },
+  "detalle": [
+    {
+      "pregunta": "¿Cuántos días tiene un cliente para devolver un producto?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7534,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.7534)",
+        "01-politica-devoluciones.md p.None (0.7229)",
+        "01-politica-devoluciones.md p.None (0.6911)"
+      ]
+    },
+    {
+      "pregunta": "¿Quién paga el envío de una devolución si el cliente simplemente se arrepiente?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7349,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.7349)",
+        "01-politica-devoluciones.md p.None (0.6948)",
+        "01-politica-devoluciones.md p.None (0.678)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto cuesta la etiqueta de devolución?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.759,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.759)",
+        "01-politica-devoluciones.md p.None (0.7589)",
+        "01-politica-devoluciones.md p.None (0.7476)"
+      ]
+    },
+    {
+      "pregunta": "¿En cuánto tiempo devolvemos el dinero?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7339,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.7339)",
+        "01-politica-devoluciones.md p.None (0.708)",
+        "01-politica-devoluciones.md p.None (0.67)"
+      ]
+    },
+    {
+      "pregunta": "¿Se puede devolver un cabezal de cepillo de dientes que ya está abierto?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6736,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.6736)",
+        "01-politica-devoluciones.md p.None (0.6627)",
+        "01-politica-devoluciones.md p.None (0.646)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto dura la garantía de los productos?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7939,
+      "recuperados": [
+        "02-garantia.md p.None (0.7939)",
+        "02-garantia.md p.None (0.7277)",
+        "01-politica-devoluciones.md p.None (0.6914)"
+      ]
+    },
+    {
+      "pregunta": "¿Tiene el cliente que demostrar que el defecto ya venía de fábrica?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7451,
+      "recuperados": [
+        "02-garantia.md p.None (0.7451)",
+        "01-politica-devoluciones.md p.None (0.6696)",
+        "01-politica-devoluciones.md p.None (0.6636)"
+      ]
+    },
+    {
+      "pregunta": "¿La garantía cubre el cambio de filtros desgastados?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7476,
+      "recuperados": [
+        "02-garantia.md p.None (0.7476)",
+        "02-garantia.md p.None (0.69)",
+        "04-pagos-y-facturas.md p.None (0.6251)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto tardáis en reparar un producto en garantía?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7761,
+      "recuperados": [
+        "02-garantia.md p.None (0.7761)",
+        "02-garantia.md p.None (0.7564)",
+        "01-politica-devoluciones.md p.None (0.6716)"
+      ]
+    },
+    {
+      "pregunta": "¿En qué horario se pueden agendar llamadas con el equipo técnico?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7116,
+      "recuperados": [
+        "02-garantia.md p.None (0.7116)",
+        "02-garantia.md p.None (0.6499)",
+        "04-pagos-y-facturas.md p.None (0.6421)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto tarda un pedido en llegar a la península?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7037,
+      "recuperados": [
+        "03-envios.md p.None (0.7037)",
+        "03-envios.md p.None (0.6866)",
+        "04-pagos-y-facturas.md p.None (0.6416)"
+      ]
+    },
+    {
+      "pregunta": "¿Enviáis a Canarias?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7483,
+      "recuperados": [
+        "03-envios.md p.None (0.7483)",
+        "04-pagos-y-facturas.md p.None (0.6222)",
+        "02-garantia.md p.None (0.6076)"
+      ]
+    },
+    {
+      "pregunta": "¿A partir de qué importe el envío es gratis?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6757,
+      "recuperados": [
+        "03-envios.md p.None (0.6757)",
+        "03-envios.md p.None (0.6274)",
+        "01-politica-devoluciones.md p.None (0.6247)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué hacemos si un pedido lleva más de una semana sin llegar?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6944,
+      "recuperados": [
+        "03-envios.md p.None (0.6944)",
+        "03-envios.md p.None (0.6514)",
+        "04-pagos-y-facturas.md p.None (0.6201)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué tiene que hacer el cliente si el paquete llega roto?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6649,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.6649)",
+        "03-envios.md p.None (0.6366)",
+        "01-politica-devoluciones.md p.None (0.6357)"
+      ]
+    },
+    {
+      "pregunta": "¿Se puede pagar con Bizum?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.5876,
+      "recuperados": [
+        "04-pagos-y-facturas.md p.None (0.5876)",
+        "02-garantia.md p.None (0.5553)",
+        "02-garantia.md p.None (0.5495)"
+      ]
+    },
+    {
+      "pregunta": "¿Se puede pagar contra reembolso?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7386,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.7386)",
+        "01-politica-devoluciones.md p.None (0.6909)",
+        "04-pagos-y-facturas.md p.None (0.6265)"
+      ]
+    },
+    {
+      "pregunta": "¿Cómo consigue el cliente su factura?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6736,
+      "recuperados": [
+        "04-pagos-y-facturas.md p.None (0.6736)",
+        "02-garantia.md p.None (0.6059)",
+        "03-envios.md p.None (0.598)"
+      ]
+    },
+    {
+      "pregunta": "Me han cobrado dos veces el mismo pedido, ¿qué pasa?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6635,
+      "recuperados": [
+        "03-envios.md p.None (0.6635)",
+        "04-pagos-y-facturas.md p.None (0.633)",
+        "02-garantia.md p.None (0.6254)"
+      ]
+    },
+    {
+      "pregunta": "¿Cada cuánto hay que cambiar los filtros del robot aspirador?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6644,
+      "recuperados": [
+        "02-garantia.md p.None (0.6644)",
+        "05-catalogo-y-preguntas-frecuentes.md p.None (0.6435)",
+        "02-garantia.md p.None (0.6167)"
+      ]
+    },
+    {
+      "pregunta": "¿La cubeta de la freidora se puede meter en el lavavajillas?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6612,
+      "recuperados": [
+        "05-catalogo-y-preguntas-frecuentes.md p.None (0.6612)",
+        "02-garantia.md p.None (0.6118)",
+        "03-envios.md p.None (0.5782)"
+      ]
+    },
+    {
+      "pregunta": "¿Cada cuánto hay que descalcificar la cafetera?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.637,
+      "recuperados": [
+        "01-politica-devoluciones.md p.None (0.637)",
+        "01-politica-devoluciones.md p.None (0.628)",
+        "05-catalogo-y-preguntas-frecuentes.md p.None (0.6259)"
+      ]
+    },
+    {
+      "pregunta": "¿La batidora puede picar hielo?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6302,
+      "recuperados": [
+        "04-pagos-y-facturas.md p.None (0.6302)",
+        "05-catalogo-y-preguntas-frecuentes.md p.None (0.6162)",
+        "05-catalogo-y-preguntas-frecuentes.md p.None (0.6057)"
+      ]
+    },
+    {
+      "pregunta": "¿Tenéis tienda física?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.5709,
+      "recuperados": [
+        "05-catalogo-y-preguntas-frecuentes.md p.None (0.5709)",
+        "02-garantia.md p.None (0.5485)",
+        "03-envios.md p.None (0.5406)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es la capital de Australia?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.5817,
+      "recuperados": [
+        "02-garantia.md p.None (0.5817)",
+        "04-pagos-y-facturas.md p.None (0.5805)",
+        "02-garantia.md p.None (0.5774)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué tiempo hará mañana en Sevilla?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.5822,
+      "recuperados": [
+        "02-garantia.md p.None (0.5822)",
+        "02-garantia.md p.None (0.5581)",
+        "03-envios.md p.None (0.5535)"
+      ]
+    },
+    {
+      "pregunta": "¿Vendéis televisores de 65 pulgadas?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.636,
+      "recuperados": [
+        "02-garantia.md p.None (0.636)",
+        "02-garantia.md p.None (0.6062)",
+        "03-envios.md p.None (0.5889)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el sueldo del director general?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.6503,
+      "recuperados": [
+        "02-garantia.md p.None (0.6503)",
+        "02-garantia.md p.None (0.6237)",
+        "01-politica-devoluciones.md p.None (0.6145)"
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se hace una tortilla de patatas?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.639,
+      "recuperados": [
+        "03-envios.md p.None (0.639)",
+        "01-politica-devoluciones.md p.None (0.6355)",
+        "01-politica-devoluciones.md p.None (0.6141)"
+      ]
+    },
+    {
+      "pregunta": "¿Quién ganó la última Champions?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.6023,
+      "recuperados": [
+        "02-garantia.md p.None (0.6023)",
+        "02-garantia.md p.None (0.6021)",
+        "02-garantia.md p.None (0.5956)"
+      ]
+    }
+  ]
+}

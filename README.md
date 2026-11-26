@@ -1,0 +1,92 @@
+# AtiendeIA · agente de atención postventa para tiendas online
+
+Práctica final · Deep Learning para Business Analytics · ICADE (Comillas) · Curso 2026–2027
+Grupo: [NOMBRES Y APELLIDOS]
+Repositorio: [URL DE GITHUB]
+
+## El problema y de quién es
+El equipo de atención al cliente de una tienda online pequeña o mediana (de 1 a 5 personas atendiendo) pasa gran parte del día contestando correos repetitivos: dónde está mi pedido, cómo devuelvo esto, si la avería entra en garantía, dónde está mi factura. Para cada correo tiene que abrir el pedido en una hoja de cálculo, buscar la política aplicable, registrar la incidencia y redactar la respuesta.
+
+AtiendeIA hace ese trabajo:
+- lee el correo del cliente (Gmail),
+- consulta su pedido real (hoja de pedidos en Google Sheets),
+- aplica las políticas de la empresa citando el documento y se abstiene si la política no lo dice (RAG),
+- registra la incidencia (Sheets), prepara la respuesta (borrador en Gmail) y agenda la llamada si hace falta (Calendar).
+
+**Nada se envía ni se registra sin que una persona del equipo lo confirme.**
+
+Qué hace el agente que no haría un formulario: entiende el correo en lenguaje natural (no palabras clave ni expresiones regulares), decide qué consultar y qué hacer, cruza tres plataformas con la documentación de la empresa y redacta una respuesta personalizada y citada.
+
+> Los datos de demostración pertenecen a **Hogaria, una tienda ficticia de pequeño electrodoméstico**: políticas en `data/corpus/`, pedidos, correos y agenda en `data/demo/`. Todos los clientes son ficticios.
+
+## Requisitos
+- Python 3.14 (la versión que usamos; el código funciona desde la 3.10)
+- [Ollama](https://ollama.com) instalado y abierto
+- Dos modelos abiertos y gratuitos (no se paga ningún token):
+  - `qwen3:4b-instruct` → entiende, decide y redacta
+  - `nomic-embed-text` → convierte texto en vectores para el buscador (RAG)
+
+## Arranque en localhost (Windows, PowerShell)
+```powershell
+ollama pull qwen3:4b-instruct
+ollama pull nomic-embed-text
+cd app
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python probar.py        # comprueba las 3 plataformas (no necesita el modelo)
+python indexar.py       # trocea y vectoriza la documentación de data/corpus
+python servidor.py      # arranca la web
+```
+Abrir **http://localhost:8000**. En macOS/Linux, activar el entorno con `source .venv/bin/activate`.
+
+Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con datos ficticios en `data/demo/`, para que funcione en cualquier portátil sin cuentas. Para las plataformas reales de Google, ver «Modo Google».
+
+**Reproducibilidad:** temperatura 0 y semilla fijada (`SEMILLA=42` en `app/.env`; por defecto en `app/config.py`).
+
+## Otros scripts
+| Script | Para qué |
+|---|---|
+| `python evaluar_rag.py` | Mide el RAG: acierto@3 y abstención sobre `data/eval/preguntas.jsonl`. Guarda `medicion/evaluacion_rag.json` |
+| `python probar_casos.py` | Batería de 20 peticiones típicas del equipo de atención con comprobación automática de cada resultado (herramientas usadas, datos del borrador, abstención). Guarda `medicion/prueba_casos.json`; sus trazas sirven para la medición de tokens |
+| `python informe_tokens.py` | Tokens medios por sesión y por agente a partir de las trazas. Guarda `medicion/tokens_ejecucion.json` |
+| `python vigilar.py --una` | Tarea en bucle: revisa la bandeja y prepara cada caso (una vuelta; sin `--una` repite cada 10 min con límites) |
+| `python autorizar.py` | Solo modo Google: autoriza la app en la cuenta (una vez) |
+
+## Arquitectura (detalle en docs/guia-tecnica.md)
+```
+ Equipo de atención ──► ORQUESTADOR (qwen3:4b-instruct, salida JSON)
+                         │ reparte: ¿duda de política? ¿caso concreto?
+               ┌─────────┴──────────┐
+               ▼                    ▼
+        INVESTIGADOR (RAG)     EJECUTOR (qwen3:4b-instruct + herramientas)
+           │    ▲                 │  MCP ─► Gmail    (listar, leer, crear borrador)
+           ▼    └─────────────────┤  MCP ─► Sheets   (buscar pedido, listar y registrar incidencias)
+        VERIFICADOR               │  MCP ─► Calendar (listar eventos, crear llamada)
+                                  └─ consultar_politicas (llama al investigador)
+```
+Patrón: **orquestador con trabajadores + verificador**. Escrituras: siempre pendientes de confirmación.
+
+## Modelo, esfuerzo y arnés
+| Pieza | Elección |
+|---|---|
+| Modelo de lenguaje | `qwen3:4b-instruct` vía Ollama, en local (los cuatro agentes) |
+| Modelo de embeddings | `nomic-embed-text` vía Ollama, en local |
+| Esfuerzo de razonamiento | Desactivado (`think: false`) en todas las tareas; temperatura 0 |
+| Arnés | Bucle propio en Python sobre la API de Ollama + cliente MCP oficial (`mcp`) |
+
+## Modo Google (plataformas reales) — guía paso a paso en docs/modo-real-google.md
+1. En Google Cloud Console: crear un proyecto, activar **Gmail API, Google Sheets API y Google Calendar API**, configurar la pantalla de consentimiento (usuario de prueba: vuestro correo) y crear un «ID de cliente OAuth» de tipo **aplicación de escritorio**.
+2. Descargar el JSON y guardarlo como `secretos/credentials.json`.
+3. Crear una hoja de Google con dos pestañas, `Pedidos` e `Incidencias`, y copiar en ellas el contenido de `data/demo/sheets/pedidos.csv` e `incidencias.csv` (Archivo → Importar).
+4. En `app/.env`: `MODO_PLATAFORMAS=google` y `SHEET_ID=` el id de la hoja (está en su URL, entre `/d/` y `/edit`).
+5. `python autorizar.py` (se abre el navegador una vez) y relanzar `python servidor.py`.
+
+Permisos pedidos: hojas de cálculo, leer Gmail y crear borradores (**no enviar**) y gestionar eventos del calendario.
+
+## Estructura
+- `app/` código · `app/servidores/` los tres servidores MCP · `app/static/` la web
+- `data/corpus/` políticas indexadas · `data/eval/` preguntas anotadas · `data/demo/` datos ficticios
+- `medicion/` cifras medidas · `docs/guia-tecnica.md` cómo funciona todo, explicado · `docs/referencia/` enunciado
+- `DECISIONES.md` decisiones y alternativas descartadas · `defensa/` preparación de la defensa
+- `memoria/`, `pitch/`, `finanzas/`, `mercado/` plan de negocio · `trazabilidad.md` uso de IA

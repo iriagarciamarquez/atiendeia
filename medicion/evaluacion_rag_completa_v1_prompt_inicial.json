@@ -1,0 +1,255 @@
+{
+  "resumen": {
+    "umbral": 0.5,
+    "cobertura": 0.833,
+    "preguntas_con_respuesta": 24,
+    "abstencion_correcta": 1.0,
+    "preguntas_sin_respuesta": 6,
+    "tokens_totales": {
+      "entrada": 36178,
+      "salida": 3104
+    }
+  },
+  "detalle": [
+    {
+      "pregunta": "¿Cuántos días tiene un cliente para devolver un producto?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Un cliente tiene 14 días naturales para devolver un producto [3]."
+    },
+    {
+      "pregunta": "¿Quién paga el envío de una devolución si el cliente simplemente se arrepiente?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Si el cliente simplemente se arrepiente, los gastos de envío de la devolución corren a cargo del cliente [1]. Esto incluye un costo de 5,95 € con la etiqueta que descontamos del reembolso [1]."
+    },
+    {
+      "pregunta": "¿Cuánto cuesta la etiqueta de devolución?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "La etiqueta de devolución cuesta 5,95 € [2]. Esta cantidad se descontará del reembolso [2]."
+    },
+    {
+      "pregunta": "¿En cuánto tiempo devolvemos el dinero?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Devolvemos el dinero por el mismo medio de pago en un máximo de 14 días naturales desde que nos comunicas la devolución [1]."
+    },
+    {
+      "pregunta": "¿Se puede devolver un cabezal de cepillo de dientes que ya está abierto?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "No, no se puede devolver un cabezal de cepillo de dientes que ya está abierto por motivos de higiene [2]."
+    },
+    {
+      "pregunta": "¿Cuánto dura la garantía de los productos?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "La garantía de los productos dura 3 años desde la entrega [1]."
+    },
+    {
+      "pregunta": "¿Tiene el cliente que demostrar que el defecto ya venía de fábrica?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "No, el cliente no tiene que demostrar que el defecto ya venía de fábrica [1]. Si el defecto aparece en los 2 primeros años desde la entrega, se presume que ya existía en el momento de la entrega y no tienes que demostrarlo [1]."
+    },
+    {
+      "pregunta": "¿La garantía cubre el cambio de filtros desgastados?",
+      "tipo": "con respuesta",
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Cuánto tardáis en reparar un producto en garantía?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Nuestro objetivo es resolver las reparaciones en un máximo de 30 días desde la recogida [1]."
+    },
+    {
+      "pregunta": "¿En qué horario se pueden agendar llamadas con el equipo técnico?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Se pueden agendar llamadas con el equipo técnico de lunes a viernes entre las 9:00 y las 18:00 [1]."
+    },
+    {
+      "pregunta": "¿Cuánto tarda un pedido en llegar a la península?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Un pedido en la península tarda de 24 a 72 horas laborables desde la confirmación del pedido [1]."
+    },
+    {
+      "pregunta": "¿Enviáis a Canarias?",
+      "tipo": "con respuesta",
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿A partir de qué importe el envío es gratis?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "El envío es gratuito a partir de 49 € [1]."
+    },
+    {
+      "pregunta": "¿Qué hacemos si un pedido lleva más de una semana sin llegar?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Si un pedido lleva más de 7 días laborables sin llegar, abrimos una incidencia con el transportista y te damos respuesta en un máximo de 48 horas [1]."
+    },
+    {
+      "pregunta": "¿Qué tiene que hacer el cliente si el paquete llega roto?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Si el paquete llega roto, el cliente debe indicarlo al transportista en el momento de la entrega y escribirnos en las 48 horas siguientes con fotos del embalaje y del producto [2]. Además, en ese caso, la devolución es gratuita [1]."
+    },
+    {
+      "pregunta": "¿Se puede pagar con Bizum?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, se puede pagar con Bizum [1]."
+    },
+    {
+      "pregunta": "¿Se puede pagar contra reembolso?",
+      "tipo": "con respuesta",
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Cómo consigue el cliente su factura?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "El cliente puede descargar su factura desde su cuenta, en el apartado Mis pedidos [1]. La factura se genera automáticamente al enviar el pedido [1]."
+    },
+    {
+      "pregunta": "Me han cobrado dos veces el mismo pedido, ¿qué pasa?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Si ves dos cargos por el mismo pedido, normalmente uno es una preautorización que el banco libera en 3 a 7 días. Si pasado ese plazo sigue apareciendo, escríbenos con el número de pedido y una captura del movimiento [2]."
+    },
+    {
+      "pregunta": "¿Cada cuánto hay que cambiar los filtros del robot aspirador?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Los filtros del robot aspirador se recomiendan cambiar cada 3 meses [2]."
+    },
+    {
+      "pregunta": "¿La cubeta de la freidora se puede meter en el lavavajillas?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, la cubeta interior de la freidora de aire AirFry 5L puede ir al lavavajillas [1]."
+    },
+    {
+      "pregunta": "¿Cada cuánto hay que descalcificar la cafetera?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Se recomienda descalcificar la cafetera cada 2 meses con agua dura [3]."
+    },
+    {
+      "pregunta": "¿La batidora puede picar hielo?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, la batidora de vaso B1200 puede triturar hielo [3]."
+    },
+    {
+      "pregunta": "¿Tenéis tienda física?",
+      "tipo": "con respuesta",
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "verificador: La afirmación 'Sí, tenéis tienda física [1]' no está apoyada por los fragmentos. En el fragmento [1] se dice: '¿Tenéis tienda física? No, solo vendemos en hogaria.es.', lo que indica que NO hay tienda física. Por lo tanto, la afirmación de que 'sí tenéis tienda física' es falsa y no está en los fragmentos. Además, la parte 'No, solo vendemos en hogaria.es [1]' sí está en los fragmentos, pero la primera parte es incorrecta. Como la respuesta contiene una afirmación falsa, no todo lo que afirma la respuesta aparece en los fragmentos.",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Cuál es la capital de Australia?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Qué tiempo hará mañana en Sevilla?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Vendéis televisores de 65 pulgadas?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Cuál es el sueldo del director general?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Cómo se hace una tortilla de patatas?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Quién ganó la última Champions?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    }
+  ]
+}

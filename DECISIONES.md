@@ -1,0 +1,33 @@
+# Decisiones de diseño y alternativas descartadas
+
+Cualquier miembro del grupo debe poder defender cada fila sin mirar. Si cambiáis algo, anotad fecha y motivo.
+
+| # | Decisión | Alternativa descartada | Por qué |
+|---|---|---|---|
+| 1 | Caso de uso: agente de atención postventa para tiendas online pequeñas y medianas (pedidos, devoluciones, garantías, envíos) | Chatbot de preguntas frecuentes en la web | Un chatbot de FAQ solo responde; el agente resuelve el caso entero: consulta el pedido, aplica la política, registra la incidencia y prepara la respuesta. Ahí está el ahorro de tiempo que se puede cobrar |
+| 2 | El agente trabaja para el equipo de atención (humano en el bucle), no habla directamente con el cliente | Respuesta automática al cliente | Un error frente al cliente cuesta dinero y reputación; con confirmación, el equipo revisa en segundos en lugar de redactar en minutos |
+| 3 | Modelos abiertos en local con Ollama: `qwen3:4b-instruct` y `nomic-embed-text` | Modelo cerrado por API (pago por token) | Lo pide el profesor; coste por token cero y los datos de clientes no salen hacia un proveedor de IA. Contrapartida: hay que pagar el servidor y el modelo es menos capaz |
+| 4 | Patrón orquestador con trabajadores + verificador (4 agentes, contextos separados) | Un único agente autónomo con todas las herramientas | Un 4B se pierde con contextos largos; el verificador da un control independiente; el texto de un correo malicioso no entra en el contexto que busca y verifica políticas |
+| 5 | RAG sobre las políticas, con índice propio en NumPy | Base de datos vectorial (Chroma, Pinecone) / meter las políticas en el prompt | Con decenas o cientos de fragmentos basta un producto escalar; explicable línea a línea. Meterlo todo en el prompt no escala y no permite citar ni abstenerse |
+| 6 | Fragmentos de 800 caracteres con 150 de solape, cortando en salto de línea o punto | Documento entero o frases sueltas | Equilibrio entre precisión y contexto; el solape evita partir una condición («…salvo si llegó defectuoso»). Configurable y medible |
+| 7 | Abstención en tres filtros: umbral de similitud, NO_ENCONTRADO, verificador | Responder siempre | Inventarse una política (un plazo, un coste) es prometer algo al cliente que la empresa no ofrece |
+| 8 | Razonamiento desactivado, temperatura 0, semilla 42 | Razonamiento activado | Velocidad en portátil y resultados reproducibles. Pendiente: medir la diferencia |
+| 9 | Arnés propio en Python + cliente MCP oficial | Claude Code o LangChain como arnés | Control total del bucle, trazas y barandillas; Claude Code con qwen3:4b (versión thinking) tardó casi 16 minutos en responder un saludo en nuestra prueba |
+| 10 | Plataformas MCP: Gmail, Google Sheets (pedidos e incidencias) y Calendar, con modo demo y modo Google | Shopify o un CRM como Zendesk | Gmail y Sheets son donde muchas pymes llevan de verdad la postventa, y una sola autorización de Google sirve para las tres. Cambiar Sheets por Shopify es cambiar un servidor MCP, no los agentes |
+| 11 | Las escrituras quedan pendientes de confirmación, no existe «enviar correo» y ninguna herramienta lista todos los clientes | Ejecución automática | Es la barandilla que protege de verdad: aunque una inyección engañe al modelo, no puede actuar ni sacar datos masivos |
+| 12 | Servidor web con la biblioteca estándar de Python | Flask, FastAPI, Streamlit | Menos dependencias que puedan fallar al arrancar |
+| 20 | Herramienta `hueco_libre`: los solapes de agenda se calculan con código | Que el modelo compare horarios leyendo la agenda | En la batería, el modelo vio una reunión de 9:00 a 9:45 y concluyó que las 10:00 estaban ocupadas. La aritmética de fechas no se le deja a un 4B. En la 2.ª batería el modelo ni siquiera la usó (consultó del 26 al 29 y no vio el 30), así que el sistema la ejecuta siempre antes de proponer un evento |
+| 19 | Si el ejecutor lee el correo de un cliente y termina sin borrador, el sistema se lo recuerda una vez | Aceptar la respuesta sin borrador | En la batería, con «dile dónde está su pedido» respondió al equipo pero no preparó la respuesta a la clienta |
+| 18 | Regla de proceso determinista: si el correo es de devolución, avería, retraso o paquete dañado, el borrador se bloquea hasta que se registre la incidencia | Confiar en que el modelo siga el paso 4 | En la batería de pruebas el ejecutor decidió por su cuenta no registrar la devolución («la gestionará el cliente»). Lo que la empresa necesita siempre no se deja a criterio del modelo |
+| 17 | El orquestador solo clasifica (política, caso, ambos, saludo) y los trabajadores reciben la petición original | Que el orquestador reescriba la petición para cada trabajador | En las sesiones reales el orquestador reescribía «¿En qué estado está el pedido HG-10561?» como «consultar un pedido», perdiendo el número, y en otra escribió una respuesta inventada en lugar de la pregunta. Clasificar es una tarea más fácil para un 4B y no puede perder información |
+| 16 | Ventana de contexto de 8192 tokens (`num_ctx`) | El valor por defecto de Ollama (4096) | `ollama ps` mostró contexto 4096; el bucle del ejecutor lo supera y Ollama recorta en silencio el principio, donde están las instrucciones. Coste: algo más de memoria (unos cientos de MB) |
+| 15 | El verificador revisa también los borradores antes de proponerlos (máximo 2 correcciones) | Confiar solo en la revisión humana | En la primera prueba real el borrador inventó una dirección de devolución («Calle Falsa 123»), cambió el plazo de reembolso de 14 a 15 días y coló notas internas. Un segundo control automático reduce lo que la persona tiene que vigilar |
+| 14 | Modelo `qwen3:4b-instruct` y no `qwen3:4b` | `qwen3:4b` (variante thinking) | La traza de la primera sesión real mostró al modelo escribiendo su razonamiento en lugar de responder y sin llamar a herramientas; `qwen3:4b` es la variante thinking e ignora `think: false`. Lo detectamos gracias a la traza |
+| 13 | `mcp` fijada a 1.30.0 | `mcp` 2.x | La 2.x renombró FastMCP y rompía los servidores; detectado al probar |
+
+## Lo que todavía no hace (decirlo antes de que lo pregunten)
+- La documentación y los datos son de una tienda ficticia (Hogaria). Con un cliente real se sustituyen por sus políticas y su hoja de pedidos.
+- No se ha probado todavía con el modelo real ni en modo Google: ver medicion/.
+- No hay post-entrenamiento (LoRA/RLHF) ni análisis de datos dentro del producto.
+- La detección de inyección por patrones es básica; la protección fuerte es la confirmación humana.
+- Las políticas citan el TRLGDCU de forma resumida; en un cliente real las revisaría su asesoría legal.

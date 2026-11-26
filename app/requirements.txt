@@ -1,0 +1,10 @@
+# Versiones usadas en el proyecto. Python 3.14 (Windows 64-bit).
+# Tras instalar, guardad las versiones exactas de todo con: pip freeze > requirements-lock.txt
+mcp==1.30.0
+numpy==2.5.5
+pypdf==7.2.0
+tzdata==2026.6  # zonas horarias en Windows (Calendar en modo google)
+# Solo para MODO_PLATAFORMAS=google (Gmail, Sheets y Calendar reales)
+google-api-python-client==2.202.0
+google-auth-oauthlib==1.5.0
+google-auth-httplib2==0.4.4

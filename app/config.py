@@ -1,0 +1,51 @@
+"""Configuración de AtiendeIA. Lee app/.env si existe; si no, usa los valores por defecto."""
+import os
+from pathlib import Path
+
+APP = Path(__file__).resolve().parent
+RAIZ = APP.parent
+DATOS = RAIZ / "data"
+CORPUS = DATOS / "corpus"      # políticas y documentación de la empresa que se indexan (RAG)
+INDICE = DATOS / "indice"      # vectores generados por indexar.py (no se sube a GitHub)
+DEMO = DATOS / "demo"          # datos ficticios de las plataformas en modo demo
+EVAL = DATOS / "eval"          # preguntas anotadas para medir acierto@3
+LOGS = RAIZ / "logs"           # trazas de cada sesión (no se suben a GitHub)
+SECRETOS = RAIZ / "secretos"   # credenciales de Google (no se suben a GitHub)
+
+
+def _cargar_env(ruta):
+    if not ruta.exists():
+        return
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith("#") or "=" not in linea:
+            continue
+        clave, valor = linea.split("=", 1)
+        os.environ.setdefault(clave.strip(), valor.strip())
+
+
+_cargar_env(APP / ".env")
+
+# Modelos abiertos servidos con Ollama en local (sin pagar tokens por API)
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+MODELO_CHAT = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
+MODELO_EMBED = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
+SEMILLA = int(os.getenv("SEMILLA", "42"))
+PUERTO = int(os.getenv("PUERTO", "8000"))
+NUM_CTX = int(os.getenv("NUM_CTX", "8192"))                # ventana de contexto: Ollama usa 4096 por defecto y recorta en silencio lo que sobra
+MAX_TOKENS = int(os.getenv("MAX_TOKENS", "500"))            # tope de tokens de salida por llamada
+MAX_TOKENS_JSON = int(os.getenv("MAX_TOKENS_JSON", "200"))  # tope para las salidas JSON (orquestador y verificador)
+
+# RAG
+TAM_FRAGMENTO = int(os.getenv("TAM_FRAGMENTO", "800"))   # caracteres por fragmento
+SOLAPE = int(os.getenv("SOLAPE", "150"))                 # caracteres compartidos entre fragmentos seguidos
+K = int(os.getenv("K", "3"))                             # fragmentos recuperados por consulta
+UMBRAL = float(os.getenv("UMBRAL_ABSTENCION", "0.50"))   # red de seguridad: por debajo, ni se llama al modelo
+
+# Plataformas: "demo" (datos locales ficticios) o "google" (Gmail, Sheets y Calendar reales)
+NOMBRE_TIENDA = os.getenv("NOMBRE_TIENDA", "Hogaria")  # la tienda cliente: firma los correos en su nombre
+MODO_PLATAFORMAS = os.getenv("MODO_PLATAFORMAS", "demo")
+SHEET_ID = os.getenv("SHEET_ID", "")  # id de la hoja de Google con las pestañas Pedidos e Incidencias
+
+for carpeta in (CORPUS, INDICE, DEMO, EVAL, LOGS, SECRETOS):
+    carpeta.mkdir(parents=True, exist_ok=True)

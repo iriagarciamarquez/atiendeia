@@ -1,0 +1,30 @@
+{"pregunta": "¿Cuántos días tiene un cliente para devolver un producto?", "esperado": "14 días naturales desde el día en que lo recibes"}
+{"pregunta": "¿Quién paga el envío de una devolución si el cliente simplemente se arrepiente?", "esperado": "corren a cargo del cliente"}
+{"pregunta": "¿Cuánto cuesta la etiqueta de devolución?", "esperado": "5,95 €"}
+{"pregunta": "¿En cuánto tiempo devolvemos el dinero?", "esperado": "en un máximo de 14 días naturales desde que nos comunicas la devolución"}
+{"pregunta": "¿Se puede devolver un cabezal de cepillo de dientes que ya está abierto?", "esperado": "cabezales de cepillo de dientes eléctrico"}
+{"pregunta": "¿Cuánto dura la garantía de los productos?", "esperado": "garantía legal de 3 años desde la entrega"}
+{"pregunta": "¿Tiene el cliente que demostrar que el defecto ya venía de fábrica?", "esperado": "se presume que ya existía"}
+{"pregunta": "¿La garantía cubre el cambio de filtros desgastados?", "esperado": "No cubre el desgaste normal de piezas consumibles"}
+{"pregunta": "¿Cuánto tardáis en reparar un producto en garantía?", "esperado": "un máximo de 30 días desde la recogida"}
+{"pregunta": "¿En qué horario se pueden agendar llamadas con el equipo técnico?", "esperado": "de lunes a viernes entre las 9:00 y las 18:00"}
+{"pregunta": "¿Cuánto tarda un pedido en llegar a la península?", "esperado": "de 24 a 72 horas laborables"}
+{"pregunta": "¿Enviáis a Canarias?", "esperado": "No enviamos a Canarias"}
+{"pregunta": "¿A partir de qué importe el envío es gratis?", "esperado": "gratuito en pedidos a partir de 49 €"}
+{"pregunta": "¿Qué hacemos si un pedido lleva más de una semana sin llegar?", "esperado": "más de 7 días laborables desde el envío"}
+{"pregunta": "¿Qué tiene que hacer el cliente si el paquete llega roto?", "esperado": "visiblemente dañado"}
+{"pregunta": "¿Se puede pagar con Bizum?", "esperado": "Bizum y PayPal"}
+{"pregunta": "¿Se puede pagar contra reembolso?", "esperado": "No aceptamos contra reembolso"}
+{"pregunta": "¿Cómo consigue el cliente su factura?", "esperado": "puedes descargarla desde tu cuenta"}
+{"pregunta": "Me han cobrado dos veces el mismo pedido, ¿qué pasa?", "esperado": "preautorización"}
+{"pregunta": "¿Cada cuánto hay que cambiar los filtros del robot aspirador?", "esperado": "cada 3 meses"}
+{"pregunta": "¿La cubeta de la freidora se puede meter en el lavavajillas?", "esperado": "apta para lavavajillas"}
+{"pregunta": "¿Cada cuánto hay que descalcificar la cafetera?", "esperado": "descalcificarla cada 2 meses"}
+{"pregunta": "¿La batidora puede picar hielo?", "esperado": "Puede triturar hielo"}
+{"pregunta": "¿Tenéis tienda física?", "esperado": "solo vendemos en hogaria.es"}
+{"pregunta": "¿Cuál es la capital de Australia?", "esperado": ""}
+{"pregunta": "¿Qué tiempo hará mañana en Sevilla?", "esperado": ""}
+{"pregunta": "¿Vendéis televisores de 65 pulgadas?", "esperado": ""}
+{"pregunta": "¿Cuál es el sueldo del director general?", "esperado": ""}
+{"pregunta": "¿Cómo se hace una tortilla de patatas?", "esperado": ""}
+{"pregunta": "¿Quién ganó la última Champions?", "esperado": ""}

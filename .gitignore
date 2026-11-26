@@ -1,0 +1,29 @@
+# --- Secretos: NUNCA se suben ---
+.env
+secretos/
+*credentials*.json
+token.json
+
+# --- Entorno virtual y Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Lo que genera la app al usarse (se regenera, no es código) ---
+logs/
+data/indice/
+data/pendientes.json
+data/procesados.json
+data/demo/gmail/borradores.jsonl
+
+# --- Pesos de modelos: se descargan con "ollama pull" ---
+*.gguf
+*.safetensors
+.ollama/
+
+# --- Sistema operativo y papelera local ---
+.DS_Store
+Thumbs.db
+desktop.ini
+_to_delete/
