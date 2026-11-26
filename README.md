@@ -2,7 +2,7 @@
 
 Práctica final · Deep Learning para Business Analytics · ICADE (Comillas) · Curso 2026–2027
 Grupo: [NOMBRES Y APELLIDOS]
-Repositorio: [URL DE GITHUB]
+Repositorio (privado): https://github.com/iriagarciamarquez/atiendeia
 
 ## El problema y de quién es
 El equipo de atención al cliente de una tienda online pequeña o mediana (de 1 a 5 personas atendiendo) pasa gran parte del día contestando correos repetitivos: dónde está mi pedido, cómo devuelvo esto, si la avería entra en garantía, dónde está mi factura. Para cada correo tiene que abrir el pedido en una hoja de cálculo, buscar la política aplicable, registrar la incidencia y redactar la respuesta.

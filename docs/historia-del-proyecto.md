@@ -181,7 +181,7 @@ La mezcla de tareas de una tienda real es una **[ESTIMACIÓN]**.
 
 ## 9. Lo que queda
 
-- [ ] Subir a GitHub (`docs/subir-a-github.md`) y comprobar con `git status` que no se suben secretos.
+- [x] Subido a GitHub (privado): https://github.com/iriagarciamarquez/atiendeia. Revisado antes de subir: 59 archivos, sin secretos.
 - [ ] Modo Google real con evidencias (`docs/modo-real-google.md`).
 - [ ] Mover `proyecto-deep` fuera de `claude-course-iria`: el `CLAUDE.md` de la carpeta padre (otro curso) se carga si se abre Claude Code dentro.
 - [ ] Tokens de construcción, leídos del registro de uso de la herramienta de desarrollo, no estimados.

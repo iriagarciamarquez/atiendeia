@@ -12,6 +12,6 @@
 - [ ] 20+ sesiones de prueba → informe_tokens.py → consumo por usuario
 - [ ] Probar el modo Google (Gmail, Sheets y Calendar reales) y guardar una traza
 - [ ] Tokens de construcción: leer el usage de vuestras herramientas → medicion/tokens.md, parte A
-- [ ] Subir a GitHub (docs/subir-a-github.md) y poner la URL en el README
+- [x] Subir a GitHub: https://github.com/iriagarciamarquez/atiendeia (privado)
 - [ ] Mercado con frameworks (mercado/), modelo financiero (finanzas/), memoria.pdf, slides.pdf
 - [ ] Ensayar el pitch (15 min) y la defensa (defensa/preguntas.md) sin ordenador, rotando quién responde
