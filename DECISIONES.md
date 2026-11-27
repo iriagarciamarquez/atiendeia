@@ -24,10 +24,12 @@ Cualquier miembro del grupo debe poder defender cada fila sin mirar. Si cambiái
 | 15 | El verificador revisa también los borradores antes de proponerlos (máximo 2 correcciones) | Confiar solo en la revisión humana | En la primera prueba real el borrador inventó una dirección de devolución («Calle Falsa 123»), cambió el plazo de reembolso de 14 a 15 días y coló notas internas. Un segundo control automático reduce lo que la persona tiene que vigilar |
 | 14 | Modelo `qwen3:4b-instruct` y no `qwen3:4b` | `qwen3:4b` (variante thinking) | La traza de la primera sesión real mostró al modelo escribiendo su razonamiento en lugar de responder y sin llamar a herramientas; `qwen3:4b` es la variante thinking e ignora `think: false`. Lo detectamos gracias a la traza |
 | 13 | `mcp` fijada a 1.30.0 | `mcp` 2.x | La 2.x renombró FastMCP y rompía los servidores; detectado al probar |
+| 21 | Análisis de incidencias con código (tasas, IC de Wilson y prueba z), no con el modelo; histórico de demo generado con semilla y patrones conocidos | Pedir al modelo que «analice» la hoja / usar pandas | Las cuentas no se le dejan a un 4B; con la biblioteca estándar basta y no añadimos dependencias. Los patrones conocidos permiten comprobar que el método los detecta |
+| 22 | Modelo financiero como script (`finanzas/modelo_financiero.py`) con los supuestos en `finanzas/supuestos.json` | Hoja de cálculo hecha a mano | El enunciado suspende si una cifra no se puede reproducir: el script lee los tokens medidos y regenera todas las cifras, tablas y gráficos |
 
 ## Lo que todavía no hace (decirlo antes de que lo pregunten)
 - La documentación y los datos son de una tienda ficticia (Hogaria). Con un cliente real se sustituyen por sus políticas y su hoja de pedidos.
 - No se ha probado todavía con el modelo real ni en modo Google: ver medicion/.
-- No hay post-entrenamiento (LoRA/RLHF) ni análisis de datos dentro del producto.
+- No hay post-entrenamiento (LoRA/RLHF). El análisis de datos (app/analisis.py) en demo usa un histórico ficticio.
 - La detección de inyección por patrones es básica; la protección fuerte es la confirmación humana.
 - Las políticas citan el TRLGDCU de forma resumida; en un cliente real las revisaría su asesoría legal.

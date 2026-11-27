@@ -1,17 +1,22 @@
 # Lista de entrega
 
 ## Hecho (revisar y entender)
-- [x] App en localhost (AtiendeIA) con 4 agentes, RAG con cita y abstención sobre las políticas, 3 plataformas MCP (Gmail, Sheets, Calendar) con lectura y escritura, barandillas, trazas
+- [x] App en localhost con 4 agentes, RAG con cita y abstención, 3 plataformas MCP con lectura y escritura, barandillas, trazas
 - [x] README, requirements.txt con versiones, .gitignore, semilla fijada
+- [x] Batería 20/20, acierto@3 = 1,0, cobertura 95,8 %, abstención 6/6, tokens por sesión (medicion/)
 - [x] Tarea en bucle (vigilar.py) con condiciones de parada
-- [x] Guía técnica, decisiones, respuestas técnicas de la defensa
+- [x] Análisis de datos dentro del producto (app/analisis.py + tarjeta en la web)
+- [x] Prueba de fallo de plataforma (medicion/probar_fallo_plataforma.py)
+- [x] Mercado con TAM/SAM/SOM, Porter, BCG, cadena de valor, DAFO, AI Act (mercado/)
+- [x] Modelo financiero reproducible (finanzas/modelo_financiero.py)
+- [x] memoria.pdf (10 páginas) y slides.pdf (15 diapositivas), con la de costes y la de cumplimiento
+- [x] Respuestas de la defensa (defensa/preguntas.md, 30 preguntas)
 
 ## Pendiente: vosotras
-- [ ] Ejecutar en vuestro portátil con el modelo real (medicion/ollama-pruebas.md, pasos 1–7)
-- [ ] Calibrar el umbral y medir acierto@3 (30 preguntas anotadas ya listas; añadir más con el estilo real de un cliente)
-- [ ] 20+ sesiones de prueba → informe_tokens.py → consumo por usuario
-- [ ] Probar el modo Google (Gmail, Sheets y Calendar reales) y guardar una traza
-- [ ] Tokens de construcción: leer el usage de vuestras herramientas → medicion/tokens.md, parte A
-- [x] Subir a GitHub: https://github.com/iriagarciamarquez/atiendeia (privado)
-- [ ] Mercado con frameworks (mercado/), modelo financiero (finanzas/), memoria.pdf, slides.pdf
-- [ ] Ensayar el pitch (15 min) y la defensa (defensa/preguntas.md) sin ordenador, rotando quién responde
+- [ ] **Tokens de construcción**: leerlos del usage (medicion/tokens.md, parte A) → `coste_construccion_eur` en finanzas/supuestos.json → `python finanzas/modelo_financiero.py` → actualizar el Anexo A de la memoria → regenerar memoria.pdf
+- [ ] **Comprobar el DIRCE** en INEbase (empresas por estrato de asalariados) y corregir mercado/ si algún número cambia
+- [ ] Modelo en trazabilidad.md para Claude Code
+- [ ] Modo Google real con vídeo corto (docs/modo-real-google.md)
+- [ ] Arrancar la app en otro portátil siguiendo el README y probar el botón «Analizar»
+- [ ] Repartir quién presenta cada slide (pitch/guion-slides.md) y ensayar cronometrado
+- [ ] Ensayar la defensa sin ordenador, rotando quién responde
