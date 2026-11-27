@@ -1,6 +1,6 @@
 # AtiendeIA: plan de negocio
 
-Grupo: [NOMBRES] · Asignatura: Deep Learning para Business Analytics · 8–12 páginas
+Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia · Asignatura: Deep Learning para Business Analytics · 8–12 páginas
 
 **Convención:** lo medido se escribe tal cual, con su fuente (carpeta medicion/). Lo inventado (precio, conversión, mercado) se marca [ESTIMACIÓN] con su supuesto al lado.
 

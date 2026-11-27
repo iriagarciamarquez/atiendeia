@@ -2,7 +2,7 @@
 
 Documento para estudiar la defensa. Cuenta el proyecto en orden cronológico: cada decisión con su motivo, la alternativa descartada y la prueba que la justificó. El detalle técnico está en `docs/guia-tecnica.md`, la tabla de decisiones en `DECISIONES.md` y los números en `medicion/`.
 
-Fechas: 26 y 27 de noviembre de 2026.
+Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia. Fechas: 26 y 27 de noviembre de 2026.
 
 ---
 

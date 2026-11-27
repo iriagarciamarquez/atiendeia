@@ -1,7 +1,7 @@
 # AtiendeIA · agente de atención postventa para tiendas online
 
 Práctica final · Deep Learning para Business Analytics · ICADE (Comillas) · Curso 2026–2027
-Grupo: [NOMBRES Y APELLIDOS]
+Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia
 Repositorio (privado): https://github.com/iriagarciamarquez/atiendeia
 
 ## El problema y de quién es
