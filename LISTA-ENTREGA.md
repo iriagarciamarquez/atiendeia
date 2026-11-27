@@ -13,8 +13,8 @@
 - [x] Respuestas de la defensa (defensa/preguntas.md, 30 preguntas)
 
 ## Pendiente: vosotras
-- [ ] **Tokens de construcción**: leerlos del usage (medicion/tokens.md, parte A) → `coste_construccion_eur` en finanzas/supuestos.json → `python finanzas/modelo_financiero.py` → actualizar el Anexo A de la memoria → regenerar memoria.pdf
-- [ ] **Comprobar el DIRCE** en INEbase (empresas por estrato de asalariados) y corregir mercado/ si algún número cambia
+- [x] **Tokens de construcción** medidos (medicion/tokens.md, parte A) → 38 € en finanzas/supuestos.json, modelo regenerado, memoria (Anexo A), slides y defensa actualizadas, PDF regenerados
+- [x] **DIRCE comprobado** en la nota oficial del INE (27-11-2026): todas las cifras coinciden
 - [ ] Modelo en trazabilidad.md para Claude Code
 - [ ] Modo Google real con vídeo corto (docs/modo-real-google.md)
 - [ ] Arrancar la app en otro portátil siguiendo el README y probar el botón «Analizar»

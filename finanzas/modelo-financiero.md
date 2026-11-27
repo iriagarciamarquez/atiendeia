@@ -20,9 +20,9 @@ python finanzas/modelo_financiero.py
 3. **Capacidad del servidor** = 10 h × 22 días × 60 % = 132 h útiles ÷ 2,31 h = **57 tiendas por servidor** → 232,30 € ÷ 57 = **4,08 €/tienda**.
 4. **Margen por tienda** = 149 € − 4,08 € − 12,48 € (soporte y cobro) = **132,44 € (89 %)**.
 5. **Simulación de 36 meses:** meses 1–3 de piloto sin ingresos; después altas (3, 4, 5… hasta 14 al mes), bajas del 3 % mensual, un servidor más cada 57 tiendas, CAC de 450 € por alta, equipo fijo y dos contrataciones (meses 13 y 25).
-6. **Inversión necesaria** = la caja acumulada más negativa (lo que el inversor tiene que poner): **90.186 €** (mes 17).
+6. **Inversión necesaria** = la caja acumulada más negativa (lo que el inversor tiene que poner): **90.224 €** (mes 17).
 7. **Recuperación** = el mes en que la caja acumulada vuelve a ser ≥ 0: **mes 30**.
-8. **ROI a 3 años** = caja acumulada en el mes 36 ÷ inversión = 98.520 ÷ 90.186 = **1,09**.
+8. **ROI a 3 años** = caja acumulada en el mes 36 ÷ inversión = 98.482 ÷ 90.224 = **1,09**.
 9. **Punto de equilibrio en usuarios** = costes fijos ÷ margen por tienda = **66 tiendas** (año 2) y **86** (año 3).
 
 ## Resumen de resultados

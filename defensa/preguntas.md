@@ -79,7 +79,7 @@ Un Hetzner GEX44 con GPU RTX 4000 SFF Ada de 20 GB de VRAM en la UE: 232,30 € 
 Porque la pyme quiere saber cuánto pagará, y porque nuestro coste es casi fijo (el servidor), no por token. 149 € con 520 sesiones son 0,29 € por sesión, frente a 0,90–2,00 $ por resolución.
 
 **21. ¿Cuánto hay que invertir y en cuántos meses se recupera?**
-90.186 €: es la caja mínima acumulada (mes 17), que incluye los 22.937 € antes del primer ingreso (puesta en marcha, 3 meses de piloto con equipo y servidor, y el coste de construcción) y las pérdidas hasta el equilibrio. Flujo positivo desde el mes 18, inversión recuperada en el mes 30, caja de 98.520 € a 36 meses: ROI = 98.520 / 90.186 = 1,09. Lo calcula python finanzas/modelo_financiero.py.
+90.224 €: es la caja mínima acumulada (mes 17), que incluye los 22.975 € antes del primer ingreso (puesta en marcha, 3 meses de piloto con equipo y servidor, y el coste de construcción) y las pérdidas hasta el equilibrio. Flujo positivo desde el mes 18, inversión recuperada en el mes 30, caja de 98.482 € a 36 meses: ROI = 98.482 / 90.224 = 1,09. Lo calcula python finanzas/modelo_financiero.py.
 
 **21 bis. ¿Qué supuesto, si falla, os hunde?**
 El precio y el coste de captación, no el cómputo: con precio −20 % o CAC doble no se recupera en 36 meses. Por eso el piloto mide primero cuántos borradores se confirman sin editar y cuánto tiempo ahorra (el valor que justifica el precio).

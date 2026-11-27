@@ -25,7 +25,7 @@
   "contratacion2_eur_mes": {"valor": 2640, "tipo": "ESTIMACIÓN", "motivo": "2.000 € brutos × 1,32"},
   "otros_fijos_eur_mes": {"valor": 800, "tipo": "ESTIMACIÓN", "motivo": "Servidor web y copias (40), software y dominio (80), gestoría (200), seguro de responsabilidad civil (50), marketing de contenidos (430)"},
   "inversion_puntual_eur": {"valor": 4000, "tipo": "ESTIMACIÓN", "motivo": "Constitución de la SL (600), asesoría RGPD y contrato de encargado del tratamiento (1.500), marca y web (1.000), verificación de la app de Google para producción (900)"},
-  "coste_construccion_eur": {"valor": null, "tipo": "MEDIDO (PENDIENTE)", "motivo": "Lo que nos costó construir la app con IA, leído del usage de la herramienta (medicion/tokens.md, parte A). Mientras sea null cuenta como 0 €"},
+  "coste_construccion_eur": {"valor": 38, "tipo": "MEDIDO (PENDIENTE)", "motivo": "Lo que nos costó construir la app con IA, leído del usage de la herramienta (medicion/tokens.md, parte A). Mientras sea null cuenta como 0 €"},
   "salario_atencion_eur_anual": {"valor": 19834, "tipo": "DATO PÚBLICO", "motivo": "Salario medio de atención al cliente en España, Indeed, julio de 2026 (fuente 13)"},
   "factor_coste_empresa": {"valor": 1.32, "tipo": "ESTIMACIÓN", "motivo": "Salario bruto + cotizaciones de la empresa (~32 %)"},
   "horas_anuales": {"valor": 1760, "tipo": "ESTIMACIÓN", "motivo": "Jornada completa (40 h × 44 semanas)"},

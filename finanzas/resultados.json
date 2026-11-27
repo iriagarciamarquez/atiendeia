@@ -65,9 +65,9 @@
       "año": 1,
       "tiendas_fin": 57.6,
       "ingresos": 35561,
-      "costes": 111309,
-      "resultado": -75748,
-      "caja_fin": -75748
+      "costes": 111347,
+      "resultado": -75786,
+      "caja_fin": -75786
     },
     {
       "año": 2,
@@ -75,7 +75,7 @@
       "ingresos": 226538,
       "costes": 205539,
       "resultado": 20999,
-      "caja_fin": -54749
+      "caja_fin": -54787
     },
     {
       "año": 3,
@@ -83,7 +83,7 @@
       "ingresos": 412533,
       "costes": 259263,
       "resultado": 153270,
-      "caja_fin": 98520
+      "caja_fin": 98482
     }
   ],
   "inversor": {
@@ -92,11 +92,11 @@
     "valor_participacion_m36": 287741,
     "veces_inversion": 3.2
   },
-  "coste_construccion_eur": null,
-  "inversion_necesaria": 90186,
+  "coste_construccion_eur": 38,
+  "inversion_necesaria": 90224,
   "mes_equilibrio_operativo": 18,
   "mes_recuperacion": 30,
-  "caja_acumulada_36": 98520,
+  "caja_acumulada_36": 98482,
   "roi_36": 1.09,
   "tiendas_36": 268.2,
   "ingresos_mes_36": 39964,
@@ -110,9 +110,9 @@
         "margen": 132.44,
         "margen_pct": 0.889
       },
-      "inversion_necesaria": 90186,
+      "inversion_necesaria": 90224,
       "mes_recuperacion": 30,
-      "caja_acumulada_36": 98520,
+      "caja_acumulada_36": 98482,
       "roi_36": 1.09,
       "tiendas_36": 268.2
     },
@@ -127,9 +127,9 @@
         "margen": 130.4,
         "margen_pct": 0.875
       },
-      "inversion_necesaria": 92858,
+      "inversion_necesaria": 92896,
       "mes_recuperacion": 31,
-      "caja_acumulada_36": 86789,
+      "caja_acumulada_36": 86751,
       "roi_36": 0.93,
       "tiendas_36": 268.2
     },
@@ -144,9 +144,9 @@
         "margen": 128.22,
         "margen_pct": 0.861
       },
-      "inversion_necesaria": 93206,
+      "inversion_necesaria": 93244,
       "mes_recuperacion": 31,
-      "caja_acumulada_36": 79471,
+      "caja_acumulada_36": 79433,
       "roi_36": 0.85,
       "tiendas_36": 268.2
     },
@@ -161,9 +161,9 @@
         "margen": 102.89,
         "margen_pct": 0.865
       },
-      "inversion_necesaria": 114894,
+      "inversion_necesaria": 114932,
       "mes_recuperacion": null,
-      "caja_acumulada_36": -35274,
+      "caja_acumulada_36": -35312,
       "roi_36": -0.31,
       "tiendas_36": 268.2
     },
@@ -178,9 +178,9 @@
         "margen": 132.44,
         "margen_pct": 0.889
       },
-      "inversion_necesaria": 96261,
+      "inversion_necesaria": 96299,
       "mes_recuperacion": 35,
-      "caja_acumulada_36": 11757,
+      "caja_acumulada_36": 11719,
       "roi_36": 0.12,
       "tiendas_36": 213.2
     },
@@ -195,9 +195,9 @@
         "margen": 132.44,
         "margen_pct": 0.889
       },
-      "inversion_necesaria": 161157,
+      "inversion_necesaria": 161195,
       "mes_recuperacion": null,
-      "caja_acumulada_36": -79680,
+      "caja_acumulada_36": -79718,
       "roi_36": -0.49,
       "tiendas_36": 268.2
     }
@@ -213,9 +213,9 @@
       "variable": 0,
       "cac": 0,
       "fijos": 6080,
-      "puntual": 4000,
-      "flujo": -10312,
-      "caja_acumulada": -10312
+      "puntual": 4038,
+      "flujo": -10350,
+      "caja_acumulada": -10350
     },
     {
       "mes": 2,
@@ -229,7 +229,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -6312,
-      "caja_acumulada": -16625
+      "caja_acumulada": -16663
     },
     {
       "mes": 3,
@@ -243,7 +243,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -6312,
-      "caja_acumulada": -22937
+      "caja_acumulada": -22975
     },
     {
       "mes": 4,
@@ -257,7 +257,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -7253,
-      "caja_acumulada": -30190
+      "caja_acumulada": -30228
     },
     {
       "mes": 5,
@@ -271,7 +271,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -7169,
-      "caja_acumulada": -37359
+      "caja_acumulada": -37397
     },
     {
       "mes": 6,
@@ -285,7 +285,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -6965,
-      "caja_acumulada": -44323
+      "caja_acumulada": -44361
     },
     {
       "mes": 7,
@@ -299,7 +299,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -6644,
-      "caja_acumulada": -50967
+      "caja_acumulada": -51005
     },
     {
       "mes": 8,
@@ -313,7 +313,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -6209,
-      "caja_acumulada": -57176
+      "caja_acumulada": -57214
     },
     {
       "mes": 9,
@@ -327,7 +327,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -5664,
-      "caja_acumulada": -62840
+      "caja_acumulada": -62878
     },
     {
       "mes": 10,
@@ -341,7 +341,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -5013,
-      "caja_acumulada": -67854
+      "caja_acumulada": -67892
     },
     {
       "mes": 11,
@@ -355,7 +355,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -4259,
-      "caja_acumulada": -72112
+      "caja_acumulada": -72150
     },
     {
       "mes": 12,
@@ -369,7 +369,7 @@
       "fijos": 6080,
       "puntual": 0,
       "flujo": -3636,
-      "caja_acumulada": -75748
+      "caja_acumulada": -75786
     },
     {
       "mes": 13,
@@ -383,7 +383,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -5323,
-      "caja_acumulada": -81072
+      "caja_acumulada": -81110
     },
     {
       "mes": 14,
@@ -397,7 +397,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -4277,
-      "caja_acumulada": -85348
+      "caja_acumulada": -85386
     },
     {
       "mes": 15,
@@ -411,7 +411,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -3138,
-      "caja_acumulada": -88486
+      "caja_acumulada": -88524
     },
     {
       "mes": 16,
@@ -425,7 +425,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -1597,
-      "caja_acumulada": -90083
+      "caja_acumulada": -90121
     },
     {
       "mes": 17,
@@ -439,7 +439,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -103,
-      "caja_acumulada": -90186
+      "caja_acumulada": -90224
     },
     {
       "mes": 18,
@@ -453,7 +453,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 1115,
-      "caja_acumulada": -89071
+      "caja_acumulada": -89109
     },
     {
       "mes": 19,
@@ -467,7 +467,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 2521,
-      "caja_acumulada": -86550
+      "caja_acumulada": -86588
     },
     {
       "mes": 20,
@@ -481,7 +481,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 3885,
-      "caja_acumulada": -82665
+      "caja_acumulada": -82703
     },
     {
       "mes": 21,
@@ -495,7 +495,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 5208,
-      "caja_acumulada": -77457
+      "caja_acumulada": -77495
     },
     {
       "mes": 22,
@@ -509,7 +509,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 6492,
-      "caja_acumulada": -70965
+      "caja_acumulada": -71003
     },
     {
       "mes": 23,
@@ -523,7 +523,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 7504,
-      "caja_acumulada": -63461
+      "caja_acumulada": -63499
     },
     {
       "mes": 24,
@@ -537,7 +537,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 8712,
-      "caja_acumulada": -54749
+      "caja_acumulada": -54787
     },
     {
       "mes": 25,
@@ -551,7 +551,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 7243,
-      "caja_acumulada": -47506
+      "caja_acumulada": -47544
     },
     {
       "mes": 26,
@@ -565,7 +565,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 8380,
-      "caja_acumulada": -39126
+      "caja_acumulada": -39164
     },
     {
       "mes": 27,
@@ -579,7 +579,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 9482,
-      "caja_acumulada": -29644
+      "caja_acumulada": -29682
     },
     {
       "mes": 28,
@@ -593,7 +593,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 10551,
-      "caja_acumulada": -19094
+      "caja_acumulada": -19132
     },
     {
       "mes": 29,
@@ -607,7 +607,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 11588,
-      "caja_acumulada": -7506
+      "caja_acumulada": -7544
     },
     {
       "mes": 30,
@@ -621,7 +621,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 12361,
-      "caja_acumulada": 4856
+      "caja_acumulada": 4818
     },
     {
       "mes": 31,
@@ -635,7 +635,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 13337,
-      "caja_acumulada": 18193
+      "caja_acumulada": 18155
     },
     {
       "mes": 32,
@@ -649,7 +649,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 14284,
-      "caja_acumulada": 32476
+      "caja_acumulada": 32438
     },
     {
       "mes": 33,
@@ -663,7 +663,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 15202,
-      "caja_acumulada": 47678
+      "caja_acumulada": 47640
     },
     {
       "mes": 34,
@@ -677,7 +677,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 16092,
-      "caja_acumulada": 63770
+      "caja_acumulada": 63732
     },
     {
       "mes": 35,
@@ -691,7 +691,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 16956,
-      "caja_acumulada": 80726
+      "caja_acumulada": 80688
     },
     {
       "mes": 36,
@@ -705,7 +705,7 @@
       "fijos": 11360,
       "puntual": 0,
       "flujo": 17794,
-      "caja_acumulada": 98520
+      "caja_acumulada": 98482
     }
   ]
 }

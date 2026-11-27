@@ -21,21 +21,21 @@ Tiendas para cubrir costes fijos: 66 (año 2) y 86 (año 3).
 
 | Año | Tiendas al cierre | Ingresos | Costes | Resultado | Caja acumulada |
 |---|---|---|---|---|---|
-| 1 | 58 | 35.561 € | 111.309 € | -75.748 € | -75.748 € |
-| 2 | 181 | 226.538 € | 205.539 € | 20.999 € | -54.749 € |
-| 3 | 268 | 412.533 € | 259.263 € | 153.270 € | 98.520 € |
+| 1 | 58 | 35.561 € | 111.347 € | -75.786 € | -75.786 € |
+| 2 | 181 | 226.538 € | 205.539 € | 20.999 € | -54.787 € |
+| 3 | 268 | 412.533 € | 259.263 € | 153.270 € | 98.482 € |
 
-- Inversión necesaria (caja mínima acumulada): **90.186 €**
+- Inversión necesaria (caja mínima acumulada): **90.224 €**
 - Primer mes con flujo positivo sostenido: 18 · Mes en que se recupera la inversión: 30
-- Caja acumulada a 36 meses: 98.520 € · ROI a 3 años: 1.09
+- Caja acumulada a 36 meses: 98.482 € · ROI a 3 años: 1.09
 
 ## Escenarios
 
 | Escenario | Margen unitario | Inversión | Recuperación (mes) | Caja a 36 m | ROI 3 años |
 |---|---|---|---|---|---|
-| Base | 132.44 € | 90.186 € | 30 | 98.520 € | 1.09 |
-| Servidor GPU +50 % | 130.4 € | 92.858 € | 31 | 86.789 € | 0.93 |
-| GPU solo ×4 (no ×8) | 128.22 € | 93.206 € | 31 | 79.471 € | 0.85 |
-| Precio −20 % (119 €) | 102.89 € | 114.894 € | no en 36 | -35.274 € | -0.31 |
-| Bajas 5 % al mes | 132.44 € | 96.261 € | 35 | 11.757 € | 0.12 |
-| CAC doble (900 €) | 132.44 € | 161.157 € | no en 36 | -79.680 € | -0.49 |
+| Base | 132.44 € | 90.224 € | 30 | 98.482 € | 1.09 |
+| Servidor GPU +50 % | 130.4 € | 92.896 € | 31 | 86.751 € | 0.93 |
+| GPU solo ×4 (no ×8) | 128.22 € | 93.244 € | 31 | 79.433 € | 0.85 |
+| Precio −20 % (119 €) | 102.89 € | 114.932 € | no en 36 | -35.312 € | -0.31 |
+| Bajas 5 % al mes | 132.44 € | 96.299 € | 35 | 11.719 € | 0.12 |
+| CAC doble (900 €) | 132.44 € | 161.195 € | no en 36 | -79.718 € | -0.49 |

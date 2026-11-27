@@ -213,26 +213,26 @@ El modelo ve el correo del cliente y los datos de su pedido (nombre, email, prod
 
 | Año | Tiendas al cierre | Ingresos | Costes | Resultado | Caja acumulada |
 |---|---|---|---|---|---|
-| 1 | 58 | 35.561 € | 111.309 € | −75.748 € | −75.748 € |
-| 2 | 181 | 226.538 € | 205.539 € | 20.999 € | −54.749 € |
-| 3 | 268 | 412.533 € | 259.263 € | 153.270 € | 98.520 € |
+| 1 | 58 | 35.561 € | 111.347 € | −75.786 € | −75.786 € |
+| 2 | 181 | 226.538 € | 205.539 € | 20.999 € | −54.787 € |
+| 3 | 268 | 412.533 € | 259.263 € | 153.270 € | 98.482 € |
 
 ![Caja acumulada a 36 meses](../finanzas/graficos/caja_acumulada.png)
 
 **Punto de equilibrio.** En usuarios: **66 tiendas** cubren los fijos del año 2 y **86** los del año 3 (fijos / margen por tienda). En meses: el flujo de caja es positivo de forma sostenida **desde el mes 18**.
 
-**Inversión y ROI.** Antes del primer euro de ingreso (meses 1–3) hacen falta 22.937 €: 4.000 € de puesta en marcha (sociedad, contrato de encargo RGPD, marca y verificación de la app de Google), tres meses de equipo y servidor y **el gasto de construcción con IA** (`medicion/tokens.md`, parte A, **[PENDIENTE de leer del usage]**; con una suscripción a la herramienta, del orden de decenas de euros, no cambia ninguna conclusión). Contando las pérdidas hasta el equilibrio, **la inversión necesaria es de 90.186 €** (la caja mínima acumulada, en el mes 17). **Se recupera en el mes 30.** A los 36 meses la caja acumulada es de 98.520 €: **ROI a tres años = 98.520 / 90.186 = 1,09 (109 %)**. **Qué le queda al inversor:** con un 20 % del capital **[ESTIMACIÓN]**, a 3 veces los ingresos recurrentes anuales del mes 36 (479.568 €) la empresa vale ≈ 1,44 M€ y su parte ≈ 288.000 €, **3,2 veces lo invertido**.
+**Inversión y ROI.** Antes del primer euro de ingreso (meses 1–3) hacen falta 22.975 €: 4.000 € de puesta en marcha (sociedad, contrato de encargo RGPD, marca y verificación de la app de Google), tres meses de equipo y servidor y **el gasto de construcción con IA** (**38 €**, medido: `medicion/tokens.md`, parte A, y Anexo A). Contando las pérdidas hasta el equilibrio, **la inversión necesaria es de 90.224 €** (la caja mínima acumulada, en el mes 17). **Se recupera en el mes 30.** A los 36 meses la caja acumulada es de 98.482 €: **ROI a tres años = 98.482 / 90.224 = 1,09 (109 %)**. **Qué le queda al inversor:** con un 20 % del capital **[ESTIMACIÓN]**, a 3 veces los ingresos recurrentes anuales del mes 36 (479.568 €) la empresa vale ≈ 1,44 M€ y su parte ≈ 288.000 €, **3,2 veces lo invertido**.
 
 **Sensibilidad** (cada fila cambia un solo supuesto; `finanzas/resultados.md`):
 
 | Escenario | Margen por tienda | Inversión | Se recupera en | ROI 3 años |
 |---|---|---|---|---|
-| Base | 132,44 € | 90.186 € | mes 30 | 1,09 |
-| **Servidor GPU +50 %** | 130,40 € | 92.858 € | mes 31 | 0,93 |
-| GPU solo ×4 (la mitad de lo estimado) | 128,22 € | 93.206 € | mes 31 | 0,85 |
-| Precio −20 % (119 €) | 102,89 € | 114.894 € | después del mes 36 | −0,31 |
-| Bajas del 5 % al mes | 132,44 € | 96.261 € | mes 35 | 0,12 |
-| CAC doble (900 €) | 132,44 € | 161.157 € | después del mes 36 | −0,49 |
+| Base | 132,44 € | 90.224 € | mes 30 | 1,09 |
+| **Servidor GPU +50 %** | 130,40 € | 92.896 € | mes 31 | 0,93 |
+| GPU solo ×4 (la mitad de lo estimado) | 128,22 € | 93.244 € | mes 31 | 0,85 |
+| Precio −20 % (119 €) | 102,89 € | 114.932 € | después del mes 36 | −0,31 |
+| Bajas del 5 % al mes | 132,44 € | 96.299 € | mes 35 | 0,12 |
+| CAC doble (900 €) | 132,44 € | 161.195 € | después del mes 36 | −0,49 |
 
 **Lectura para el inversor:** el negocio resiste una subida del 50 % del cómputo (el ROI baja de 1,09 a 0,93) y un error a la mitad en la velocidad de la GPU; lo que lo rompe es **el precio, la retención y el coste de captación**. Por eso los primeros hitos del roadmap miden exactamente eso.
 
@@ -267,7 +267,7 @@ El modelo ve el correo del cliente y los datos de su pedido (nombre, email, prod
 
 ## Anexo A. Lo que nos ha costado construirlo
 
-Tokens de las sesiones con las que levantamos la app, **leídos del usage de la herramienta** (`medicion/tokens.md`, parte A): **[PENDIENTE: entrada, salida, cacheados y coste en €]**. Ese coste entra en la inversión inicial del §6 como `coste_construccion_eur` en `finanzas/supuestos.json`.
+Tokens de las sesiones con las que levantamos la app, **leídos del usage de la herramienta** (`medicion/tokens.md`, parte A): 289 peticiones al modelo; 732 tokens de entrada sin caché, 1.941.789 de escritura en caché, 127.107.230 de lectura de caché y 389.599 de salida (Claude Haiku 5.5 al principio y Claude Opus 5.5 después). A la tarifa oficial de la API, si todo hubiera sido con Opus 5.5 serían **42,93 $ ≈ 38 €** (a ~1,13 $/€); si todo hubiera sido con Haiku 5.5, 8,54 $. Tomamos el techo, 38 €, por prudencia: es menos del 0,05 % de la inversión. Ese coste entra en la inversión inicial del §6 como `coste_construccion_eur` en `finanzas/supuestos.json`.
 
 ## Anexo B. Cómo reproducir cada cifra
 

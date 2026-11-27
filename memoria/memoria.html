@@ -535,9 +535,9 @@ h2#3-arquitectura, h2#6-modelo-financiero { break-before: page; }
 <td>1</td>
 <td>58</td>
 <td>35.561 €</td>
-<td>111.309 €</td>
-<td>−75.748 €</td>
-<td>−75.748 €</td>
+<td>111.347 €</td>
+<td>−75.786 €</td>
+<td>−75.786 €</td>
 </tr>
 <tr>
 <td>2</td>
@@ -545,7 +545,7 @@ h2#3-arquitectura, h2#6-modelo-financiero { break-before: page; }
 <td>226.538 €</td>
 <td>205.539 €</td>
 <td>20.999 €</td>
-<td>−54.749 €</td>
+<td>−54.787 €</td>
 </tr>
 <tr>
 <td>3</td>
@@ -553,13 +553,13 @@ h2#3-arquitectura, h2#6-modelo-financiero { break-before: page; }
 <td>412.533 €</td>
 <td>259.263 €</td>
 <td>153.270 €</td>
-<td>98.520 €</td>
+<td>98.482 €</td>
 </tr>
 </tbody>
 </table>
 <p><img alt="Caja acumulada a 36 meses" src="../finanzas/graficos/caja_acumulada.png" /></p>
 <p><strong>Punto de equilibrio.</strong> En usuarios: <strong>66 tiendas</strong> cubren los fijos del año 2 y <strong>86</strong> los del año 3 (fijos / margen por tienda). En meses: el flujo de caja es positivo de forma sostenida <strong>desde el mes 18</strong>.</p>
-<p><strong>Inversión y ROI.</strong> Antes del primer euro de ingreso (meses 1–3) hacen falta 22.937 €: 4.000 € de puesta en marcha (sociedad, contrato de encargo RGPD, marca y verificación de la app de Google), tres meses de equipo y servidor y <strong>el gasto de construcción con IA</strong> (<code>medicion/tokens.md</code>, parte A, <strong>[PENDIENTE de leer del usage]</strong>; con una suscripción a la herramienta, del orden de decenas de euros, no cambia ninguna conclusión). Contando las pérdidas hasta el equilibrio, <strong>la inversión necesaria es de 90.186 €</strong> (la caja mínima acumulada, en el mes 17). <strong>Se recupera en el mes 30.</strong> A los 36 meses la caja acumulada es de 98.520 €: <strong>ROI a tres años = 98.520 / 90.186 = 1,09 (109 %)</strong>. <strong>Qué le queda al inversor:</strong> con un 20 % del capital <strong>[ESTIMACIÓN]</strong>, a 3 veces los ingresos recurrentes anuales del mes 36 (479.568 €) la empresa vale ≈ 1,44 M€ y su parte ≈ 288.000 €, <strong>3,2 veces lo invertido</strong>.</p>
+<p><strong>Inversión y ROI.</strong> Antes del primer euro de ingreso (meses 1–3) hacen falta 22.975 €: 4.000 € de puesta en marcha (sociedad, contrato de encargo RGPD, marca y verificación de la app de Google), tres meses de equipo y servidor y <strong>el gasto de construcción con IA</strong> (<strong>38 €</strong>, medido: <code>medicion/tokens.md</code>, parte A, y Anexo A). Contando las pérdidas hasta el equilibrio, <strong>la inversión necesaria es de 90.224 €</strong> (la caja mínima acumulada, en el mes 17). <strong>Se recupera en el mes 30.</strong> A los 36 meses la caja acumulada es de 98.482 €: <strong>ROI a tres años = 98.482 / 90.224 = 1,09 (109 %)</strong>. <strong>Qué le queda al inversor:</strong> con un 20 % del capital <strong>[ESTIMACIÓN]</strong>, a 3 veces los ingresos recurrentes anuales del mes 36 (479.568 €) la empresa vale ≈ 1,44 M€ y su parte ≈ 288.000 €, <strong>3,2 veces lo invertido</strong>.</p>
 <p><strong>Sensibilidad</strong> (cada fila cambia un solo supuesto; <code>finanzas/resultados.md</code>):</p>
 <table>
 <thead>
@@ -575,42 +575,42 @@ h2#3-arquitectura, h2#6-modelo-financiero { break-before: page; }
 <tr>
 <td>Base</td>
 <td>132,44 €</td>
-<td>90.186 €</td>
+<td>90.224 €</td>
 <td>mes 30</td>
 <td>1,09</td>
 </tr>
 <tr>
 <td><strong>Servidor GPU +50 %</strong></td>
 <td>130,40 €</td>
-<td>92.858 €</td>
+<td>92.896 €</td>
 <td>mes 31</td>
 <td>0,93</td>
 </tr>
 <tr>
 <td>GPU solo ×4 (la mitad de lo estimado)</td>
 <td>128,22 €</td>
-<td>93.206 €</td>
+<td>93.244 €</td>
 <td>mes 31</td>
 <td>0,85</td>
 </tr>
 <tr>
 <td>Precio −20 % (119 €)</td>
 <td>102,89 €</td>
-<td>114.894 €</td>
+<td>114.932 €</td>
 <td>después del mes 36</td>
 <td>−0,31</td>
 </tr>
 <tr>
 <td>Bajas del 5 % al mes</td>
 <td>132,44 €</td>
-<td>96.261 €</td>
+<td>96.299 €</td>
 <td>mes 35</td>
 <td>0,12</td>
 </tr>
 <tr>
 <td>CAC doble (900 €)</td>
 <td>132,44 €</td>
-<td>161.157 €</td>
+<td>161.195 €</td>
 <td>después del mes 36</td>
 <td>−0,49</td>
 </tr>
@@ -725,7 +725,7 @@ h2#3-arquitectura, h2#6-modelo-financiero { break-before: page; }
 </tbody>
 </table>
 <h2 id="anexo-a-lo-que-nos-ha-costado-construirlo">Anexo A. Lo que nos ha costado construirlo</h2>
-<p>Tokens de las sesiones con las que levantamos la app, <strong>leídos del usage de la herramienta</strong> (<code>medicion/tokens.md</code>, parte A): <strong>[PENDIENTE: entrada, salida, cacheados y coste en €]</strong>. Ese coste entra en la inversión inicial del §6 como <code>coste_construccion_eur</code> en <code>finanzas/supuestos.json</code>.</p>
+<p>Tokens de las sesiones con las que levantamos la app, <strong>leídos del usage de la herramienta</strong> (<code>medicion/tokens.md</code>, parte A): 289 peticiones al modelo; 732 tokens de entrada sin caché, 1.941.789 de escritura en caché, 127.107.230 de lectura de caché y 389.599 de salida (Claude Haiku 5.5 al principio y Claude Opus 5.5 después). A la tarifa oficial de la API, si todo hubiera sido con Opus 5.5 serían <strong>42,93 $ ≈ 38 €</strong> (a ~1,13 $/€); si todo hubiera sido con Haiku 5.5, 8,54 $. Tomamos el techo, 38 €, por prudencia: es menos del 0,05 % de la inversión. Ese coste entra en la inversión inicial del §6 como <code>coste_construccion_eur</code> en <code>finanzas/supuestos.json</code>.</p>
 <h2 id="anexo-b-como-reproducir-cada-cifra">Anexo B. Cómo reproducir cada cifra</h2>
 <table>
 <thead>

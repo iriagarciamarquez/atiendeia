@@ -25,7 +25,7 @@ Investigación hecha el 26-11-2026. Cada dato lleva su fuente (lista al final, n
 | 20 o más | 76.005 |
 | **Total** | **3.310.824** |
 
-⚠ El desglose por estratos lo hemos leído de una fuente secundaria que cita el DIRCE [23] porque la web del INE no se pudo abrir desde nuestra herramienta; cuadra con el total del INE (3.310.824) y con el 54,4 % sin asalariados [4]. **Comprobadlo en la tabla oficial** (INEbase → DIRCE → «Empresas por estrato de asalariados») antes de la entrega.
+✔ Desglose comprobado el 27-11-2026 en la nota de prensa oficial del INE (DIRCE a 1-1-2025, tabla «Empresas activas según sector económico, por intervalo de asalariados», https://ine.es/dyngs/Prensa/DIRCE2025.pdf): total 3.310.824; 1.800.443 sin asalariados; 901.955 (1-2); 314.941 (3-5); 132.013 (6-9); 85.467 (10-19); 76.005 (20 o más). Coinciden todas las cifras: el TAM y el SAM no cambian.
 
 **Cálculo del mercado (reproducible: los porcentajes de venta online son del INE [3]):**
 
