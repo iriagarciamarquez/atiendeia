@@ -13,13 +13,29 @@ Investigación hecha el 26-11-2026. Cada dato lleva su fuente (lista al final, n
 - Entre las empresas de **menos de 10 empleados**, el porcentaje fue del **11,8 %** [3].
 - En España había **3.310.824 empresas activas** a 1 de enero de 2025 [4], y **1.203.242 unidades legales empleadoras** a principios de 2026 [5].
 
-**Cálculo del mercado objetivo [ESTIMACIÓN, completar con DIRCE]:**
+**Empresas activas por número de asalariados (INE, DIRCE a 1-1-2025)** [4], [23]:
 
-| Nivel | Definición | Cómo se calcula | Valor |
-|---|---|---|---|
-| TAM | Empresas en España que venden online | (empresas de 10+ empleados × 29,0 %) + (empresas de menos de 10 empleados × 11,8 %) | Pendiente: sacar de la tabla DIRCE 2025 por estrato de asalariados (ine.es/prensa/anexo_tablas/es/DIRCE2025.xlsx) |
-| SAM | Tiendas online B2C con postventa por correo, de 1 a 50 empleados | TAM × % de B2C con envío de producto físico | [ESTIMACIÓN] supuesto a justificar |
-| SOM (año 3) | Tiendas que podemos captar | SAM × % de captación | [ESTIMACIÓN] p. ej. 0,1–0,5 % del SAM |
+| Asalariados | Empresas |
+|---|---|
+| Sin asalariados | 1.800.443 (= total − resto; 54,4 % del total según el INE) |
+| 1 a 2 | 901.955 |
+| 3 a 5 | 314.941 |
+| 6 a 9 | 132.013 |
+| 10 a 19 | 85.467 |
+| 20 o más | 76.005 |
+| **Total** | **3.310.824** |
+
+⚠ El desglose por estratos lo hemos leído de una fuente secundaria que cita el DIRCE [23] porque la web del INE no se pudo abrir desde nuestra herramienta; cuadra con el total del INE (3.310.824) y con el 54,4 % sin asalariados [4]. **Comprobadlo en la tabla oficial** (INEbase → DIRCE → «Empresas por estrato de asalariados») antes de la entrega.
+
+**Cálculo del mercado (reproducible: los porcentajes de venta online son del INE [3]):**
+
+| Nivel | Definición | Cálculo | Empresas | En € al año (×149 €×12) |
+|---|---|---|---|---|
+| **TAM** | Empresas en España que venden online | (1.800.443 + 1.348.909) × 11,8 % + (85.467 + 76.005) × 29,0 % = 371.624 + 46.827 | **≈ 418.000** | ≈ 748 M€ |
+| **SAM** | Venden online, con un equipo de atención de 1 a 5 personas (3 a 19 asalariados) y que venden producto físico a consumidor final con postventa por correo | (314.941 + 132.013) × 11,8 % + 85.467 × 29,0 % = 77.526 → × 40 % [ESTIMACIÓN: parte B2C de producto físico] | **≈ 31.000** | ≈ 55 M€ |
+| **SOM (año 3)** | Tiendas que captamos según el modelo financiero | 268 tiendas (finanzas/resultados.json) | **268 (0,9 % del SAM)** | ≈ 0,48 M€ de ingresos recurrentes anuales |
+
+Supuestos y límites: el INE da el % de venta online para «menos de 10» y «10 o más» empleados; aplicar el 29,0 % al tramo de 10 a 19 lo sobrestima (las grandes venden más online). El 40 % de B2C con producto físico es una ESTIMACIÓN del grupo (excluye servicios, B2B y venta solo en marketplaces). El SOM no se fija a mano: sale de la curva de altas y bajas del modelo financiero.
 
 ---
 
@@ -175,3 +191,4 @@ La matriz BCG clasifica productos dentro de una cartera. AtiendeIA es un solo pr
 20. Economist & Jurist, obligaciones exigibles en agosto de 2026 tras el Ómnibus: https://www.economistjurist.es/zbloque-1/reglamento-europeo-de-ia-tras-el-omnibus-que-obligaciones-y-sanciones-ya-son-exigibles-en-agosto-de-2026/
 21. Cuatrecasas, publicación del Ómnibus digital sobre IA: https://www.cuatrecasas.com/es/global/propiedad-intelectual/art/se-publica-reglamento-omnibus-digital-ia
 22. Economist & Jurist, directrices de transparencia del art. 50: https://www.economistjurist.es/articulos-juridicos-destacados/verdades-y-mentiras-del-omnibus-tengo-que-etiquetar-el-contenido-generado-con-ia-a-partir-del-2-de-agosto-de-2026/
+23. To Growth, «Cuántas empresas hay en España» (desglose del DIRCE 2025 por asalariados; fuente secundaria): https://to-growth.com/blog/cuantas-empresas-hay-en-espana/ · INE, nota de prensa DIRCE 2025 (PDF): https://www.ine.es/dyngs/Prensa/DIRCE2025.pdf

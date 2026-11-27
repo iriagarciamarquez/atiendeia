@@ -1,0 +1,2383 @@
+pedido,producto,importe,fecha_compra,transportista
+HG-20001,Freidora de aire AirFry 5L,89.90,2026-06-01,Correos Express
+HG-20002,Batidora de vaso B1200,69.90,2026-06-01,SEUR
+HG-20003,Cafetera Expresso 20 bar,129.00,2026-06-01,SEUR
+HG-20004,Batidora de vaso B1200,69.90,2026-06-01,SEUR
+HG-20005,Freidora de aire AirFry 5L,89.90,2026-06-01,SEUR
+HG-20006,Freidora de aire AirFry 5L,89.90,2026-06-01,GLS
+HG-20007,Freidora de aire AirFry 5L,89.90,2026-06-01,SEUR
+HG-20008,Batidora de vaso B1200,69.90,2026-06-01,Correos Express
+HG-20009,Cafetera Expresso 20 bar,129.00,2026-06-01,SEUR
+HG-20010,Robot aspirador R3,249.00,2026-06-01,Correos Express
+HG-20011,Cafetera Expresso 20 bar,129.00,2026-06-01,SEUR
+HG-20012,Batidora de vaso B1200,69.90,2026-06-01,GLS
+HG-20013,Cafetera Expresso 20 bar,129.00,2026-06-01,SEUR
+HG-20014,Cafetera Expresso 20 bar,129.00,2026-06-01,GLS
+HG-20015,Batidora de vaso B1200,69.90,2026-06-01,Correos Express
+HG-20016,Robot aspirador R3,249.00,2026-06-01,GLS
+HG-20017,Batidora de vaso B1200,69.90,2026-06-01,SEUR
+HG-20018,Freidora de aire AirFry 5L,89.90,2026-06-01,GLS
+HG-20019,Robot aspirador R3,249.00,2026-06-02,GLS
+HG-20020,Cafetera Expresso 20 bar,129.00,2026-06-02,GLS
+HG-20021,Freidora de aire AirFry 5L,89.90,2026-06-02,Correos Express
+HG-20022,Cafetera Expresso 20 bar,129.00,2026-06-02,SEUR
+HG-20023,Freidora de aire AirFry 5L,89.90,2026-06-02,SEUR
+HG-20024,Freidora de aire AirFry 5L,89.90,2026-06-02,SEUR
+HG-20025,Cafetera Expresso 20 bar,129.00,2026-06-02,GLS
+HG-20026,Cafetera Expresso 20 bar,129.00,2026-06-02,SEUR
+HG-20027,Freidora de aire AirFry 5L,89.90,2026-06-02,Correos Express
+HG-20028,Freidora de aire AirFry 5L,89.90,2026-06-02,Correos Express
+HG-20029,Cafetera Expresso 20 bar,129.00,2026-06-02,Correos Express
+HG-20030,Freidora de aire AirFry 5L,89.90,2026-06-02,Correos Express
+HG-20031,Freidora de aire AirFry 5L,89.90,2026-06-02,GLS
+HG-20032,Freidora de aire AirFry 5L,89.90,2026-06-03,SEUR
+HG-20033,Batidora de vaso B1200,69.90,2026-06-03,Correos Express
+HG-20034,Batidora de vaso B1200,69.90,2026-06-03,Correos Express
+HG-20035,Cafetera Expresso 20 bar,129.00,2026-06-03,SEUR
+HG-20036,Freidora de aire AirFry 5L,89.90,2026-06-03,SEUR
+HG-20037,Batidora de vaso B1200,69.90,2026-06-03,GLS
+HG-20038,Robot aspirador R3,249.00,2026-06-03,GLS
+HG-20039,Robot aspirador R3,249.00,2026-06-03,Correos Express
+HG-20040,Robot aspirador R3,249.00,2026-06-03,SEUR
+HG-20041,Freidora de aire AirFry 5L,89.90,2026-06-03,SEUR
+HG-20042,Robot aspirador R3,249.00,2026-06-03,SEUR
+HG-20043,Robot aspirador R3,249.00,2026-06-03,SEUR
+HG-20044,Cafetera Expresso 20 bar,129.00,2026-06-03,SEUR
+HG-20045,Batidora de vaso B1200,69.90,2026-06-03,SEUR
+HG-20046,Batidora de vaso B1200,69.90,2026-06-03,Correos Express
+HG-20047,Robot aspirador R3,249.00,2026-06-04,SEUR
+HG-20048,Robot aspirador R3,249.00,2026-06-04,GLS
+HG-20049,Cafetera Expresso 20 bar,129.00,2026-06-04,SEUR
+HG-20050,Freidora de aire AirFry 5L,89.90,2026-06-04,GLS
+HG-20051,Batidora de vaso B1200,69.90,2026-06-04,SEUR
+HG-20052,Robot aspirador R3,249.00,2026-06-04,SEUR
+HG-20053,Batidora de vaso B1200,69.90,2026-06-04,GLS
+HG-20054,Freidora de aire AirFry 5L,89.90,2026-06-04,GLS
+HG-20055,Freidora de aire AirFry 5L,89.90,2026-06-04,SEUR
+HG-20056,Freidora de aire AirFry 5L,89.90,2026-06-04,SEUR
+HG-20057,Batidora de vaso B1200,69.90,2026-06-05,Correos Express
+HG-20058,Batidora de vaso B1200,69.90,2026-06-05,Correos Express
+HG-20059,Freidora de aire AirFry 5L,89.90,2026-06-05,GLS
+HG-20060,Cafetera Expresso 20 bar,129.00,2026-06-05,GLS
+HG-20061,Freidora de aire AirFry 5L,89.90,2026-06-05,GLS
+HG-20062,Robot aspirador R3,249.00,2026-06-05,Correos Express
+HG-20063,Batidora de vaso B1200,69.90,2026-06-05,SEUR
+HG-20064,Cafetera Expresso 20 bar,129.00,2026-06-05,SEUR
+HG-20065,Freidora de aire AirFry 5L,89.90,2026-06-05,SEUR
+HG-20066,Batidora de vaso B1200,69.90,2026-06-05,GLS
+HG-20067,Robot aspirador R3,249.00,2026-06-05,Correos Express
+HG-20068,Freidora de aire AirFry 5L,89.90,2026-06-05,SEUR
+HG-20069,Freidora de aire AirFry 5L,89.90,2026-06-06,Correos Express
+HG-20070,Freidora de aire AirFry 5L,89.90,2026-06-06,SEUR
+HG-20071,Batidora de vaso B1200,69.90,2026-06-06,SEUR
+HG-20072,Cafetera Expresso 20 bar,129.00,2026-06-06,Correos Express
+HG-20073,Freidora de aire AirFry 5L,89.90,2026-06-06,Correos Express
+HG-20074,Freidora de aire AirFry 5L,89.90,2026-06-06,SEUR
+HG-20075,Freidora de aire AirFry 5L,89.90,2026-06-06,SEUR
+HG-20076,Robot aspirador R3,249.00,2026-06-06,SEUR
+HG-20077,Freidora de aire AirFry 5L,89.90,2026-06-06,SEUR
+HG-20078,Cafetera Expresso 20 bar,129.00,2026-06-06,SEUR
+HG-20079,Freidora de aire AirFry 5L,89.90,2026-06-07,Correos Express
+HG-20080,Freidora de aire AirFry 5L,89.90,2026-06-07,SEUR
+HG-20081,Cafetera Expresso 20 bar,129.00,2026-06-07,Correos Express
+HG-20082,Robot aspirador R3,249.00,2026-06-07,GLS
+HG-20083,Robot aspirador R3,249.00,2026-06-07,GLS
+HG-20084,Batidora de vaso B1200,69.90,2026-06-07,Correos Express
+HG-20085,Batidora de vaso B1200,69.90,2026-06-07,Correos Express
+HG-20086,Freidora de aire AirFry 5L,89.90,2026-06-07,Correos Express
+HG-20087,Freidora de aire AirFry 5L,89.90,2026-06-07,GLS
+HG-20088,Robot aspirador R3,249.00,2026-06-07,SEUR
+HG-20089,Batidora de vaso B1200,69.90,2026-06-07,GLS
+HG-20090,Batidora de vaso B1200,69.90,2026-06-07,Correos Express
+HG-20091,Freidora de aire AirFry 5L,89.90,2026-06-07,SEUR
+HG-20092,Cafetera Expresso 20 bar,129.00,2026-06-08,SEUR
+HG-20093,Freidora de aire AirFry 5L,89.90,2026-06-08,SEUR
+HG-20094,Freidora de aire AirFry 5L,89.90,2026-06-08,GLS
+HG-20095,Batidora de vaso B1200,69.90,2026-06-08,SEUR
+HG-20096,Batidora de vaso B1200,69.90,2026-06-08,Correos Express
+HG-20097,Freidora de aire AirFry 5L,89.90,2026-06-08,Correos Express
+HG-20098,Robot aspirador R3,249.00,2026-06-08,SEUR
+HG-20099,Freidora de aire AirFry 5L,89.90,2026-06-08,GLS
+HG-20100,Freidora de aire AirFry 5L,89.90,2026-06-08,SEUR
+HG-20101,Robot aspirador R3,249.00,2026-06-08,SEUR
+HG-20102,Freidora de aire AirFry 5L,89.90,2026-06-08,SEUR
+HG-20103,Batidora de vaso B1200,69.90,2026-06-09,GLS
+HG-20104,Freidora de aire AirFry 5L,89.90,2026-06-09,Correos Express
+HG-20105,Freidora de aire AirFry 5L,89.90,2026-06-09,SEUR
+HG-20106,Robot aspirador R3,249.00,2026-06-09,Correos Express
+HG-20107,Robot aspirador R3,249.00,2026-06-09,SEUR
+HG-20108,Freidora de aire AirFry 5L,89.90,2026-06-09,SEUR
+HG-20109,Freidora de aire AirFry 5L,89.90,2026-06-09,SEUR
+HG-20110,Freidora de aire AirFry 5L,89.90,2026-06-09,GLS
+HG-20111,Batidora de vaso B1200,69.90,2026-06-09,SEUR
+HG-20112,Freidora de aire AirFry 5L,89.90,2026-06-09,Correos Express
+HG-20113,Freidora de aire AirFry 5L,89.90,2026-06-09,GLS
+HG-20114,Freidora de aire AirFry 5L,89.90,2026-06-09,Correos Express
+HG-20115,Robot aspirador R3,249.00,2026-06-10,Correos Express
+HG-20116,Robot aspirador R3,249.00,2026-06-10,Correos Express
+HG-20117,Batidora de vaso B1200,69.90,2026-06-10,SEUR
+HG-20118,Freidora de aire AirFry 5L,89.90,2026-06-10,SEUR
+HG-20119,Cafetera Expresso 20 bar,129.00,2026-06-10,Correos Express
+HG-20120,Batidora de vaso B1200,69.90,2026-06-10,SEUR
+HG-20121,Batidora de vaso B1200,69.90,2026-06-10,Correos Express
+HG-20122,Robot aspirador R3,249.00,2026-06-10,SEUR
+HG-20123,Batidora de vaso B1200,69.90,2026-06-10,SEUR
+HG-20124,Cafetera Expresso 20 bar,129.00,2026-06-10,GLS
+HG-20125,Robot aspirador R3,249.00,2026-06-10,SEUR
+HG-20126,Batidora de vaso B1200,69.90,2026-06-11,SEUR
+HG-20127,Batidora de vaso B1200,69.90,2026-06-11,Correos Express
+HG-20128,Cafetera Expresso 20 bar,129.00,2026-06-11,GLS
+HG-20129,Robot aspirador R3,249.00,2026-06-11,SEUR
+HG-20130,Robot aspirador R3,249.00,2026-06-11,SEUR
+HG-20131,Robot aspirador R3,249.00,2026-06-11,SEUR
+HG-20132,Cafetera Expresso 20 bar,129.00,2026-06-11,GLS
+HG-20133,Freidora de aire AirFry 5L,89.90,2026-06-11,SEUR
+HG-20134,Cafetera Expresso 20 bar,129.00,2026-06-11,SEUR
+HG-20135,Freidora de aire AirFry 5L,89.90,2026-06-11,SEUR
+HG-20136,Freidora de aire AirFry 5L,89.90,2026-06-11,SEUR
+HG-20137,Cafetera Expresso 20 bar,129.00,2026-06-11,Correos Express
+HG-20138,Batidora de vaso B1200,69.90,2026-06-11,GLS
+HG-20139,Cafetera Expresso 20 bar,129.00,2026-06-12,Correos Express
+HG-20140,Freidora de aire AirFry 5L,89.90,2026-06-12,GLS
+HG-20141,Robot aspirador R3,249.00,2026-06-12,SEUR
+HG-20142,Freidora de aire AirFry 5L,89.90,2026-06-12,GLS
+HG-20143,Batidora de vaso B1200,69.90,2026-06-12,Correos Express
+HG-20144,Robot aspirador R3,249.00,2026-06-12,SEUR
+HG-20145,Cafetera Expresso 20 bar,129.00,2026-06-12,Correos Express
+HG-20146,Robot aspirador R3,249.00,2026-06-12,Correos Express
+HG-20147,Freidora de aire AirFry 5L,89.90,2026-06-12,SEUR
+HG-20148,Robot aspirador R3,249.00,2026-06-12,SEUR
+HG-20149,Batidora de vaso B1200,69.90,2026-06-12,GLS
+HG-20150,Batidora de vaso B1200,69.90,2026-06-12,SEUR
+HG-20151,Batidora de vaso B1200,69.90,2026-06-12,SEUR
+HG-20152,Batidora de vaso B1200,69.90,2026-06-13,Correos Express
+HG-20153,Batidora de vaso B1200,69.90,2026-06-13,GLS
+HG-20154,Cafetera Expresso 20 bar,129.00,2026-06-13,Correos Express
+HG-20155,Freidora de aire AirFry 5L,89.90,2026-06-13,Correos Express
+HG-20156,Batidora de vaso B1200,69.90,2026-06-13,SEUR
+HG-20157,Cafetera Expresso 20 bar,129.00,2026-06-13,SEUR
+HG-20158,Freidora de aire AirFry 5L,89.90,2026-06-13,Correos Express
+HG-20159,Freidora de aire AirFry 5L,89.90,2026-06-13,SEUR
+HG-20160,Cafetera Expresso 20 bar,129.00,2026-06-13,SEUR
+HG-20161,Robot aspirador R3,249.00,2026-06-13,SEUR
+HG-20162,Cafetera Expresso 20 bar,129.00,2026-06-13,Correos Express
+HG-20163,Freidora de aire AirFry 5L,89.90,2026-06-13,Correos Express
+HG-20164,Cafetera Expresso 20 bar,129.00,2026-06-13,SEUR
+HG-20165,Batidora de vaso B1200,69.90,2026-06-13,SEUR
+HG-20166,Freidora de aire AirFry 5L,89.90,2026-06-13,GLS
+HG-20167,Batidora de vaso B1200,69.90,2026-06-13,SEUR
+HG-20168,Freidora de aire AirFry 5L,89.90,2026-06-13,Correos Express
+HG-20169,Freidora de aire AirFry 5L,89.90,2026-06-13,SEUR
+HG-20170,Cafetera Expresso 20 bar,129.00,2026-06-14,SEUR
+HG-20171,Freidora de aire AirFry 5L,89.90,2026-06-14,GLS
+HG-20172,Robot aspirador R3,249.00,2026-06-14,GLS
+HG-20173,Freidora de aire AirFry 5L,89.90,2026-06-14,SEUR
+HG-20174,Robot aspirador R3,249.00,2026-06-14,SEUR
+HG-20175,Freidora de aire AirFry 5L,89.90,2026-06-14,SEUR
+HG-20176,Cafetera Expresso 20 bar,129.00,2026-06-14,GLS
+HG-20177,Cafetera Expresso 20 bar,129.00,2026-06-14,Correos Express
+HG-20178,Batidora de vaso B1200,69.90,2026-06-14,GLS
+HG-20179,Freidora de aire AirFry 5L,89.90,2026-06-14,SEUR
+HG-20180,Freidora de aire AirFry 5L,89.90,2026-06-14,Correos Express
+HG-20181,Cafetera Expresso 20 bar,129.00,2026-06-14,Correos Express
+HG-20182,Cafetera Expresso 20 bar,129.00,2026-06-14,Correos Express
+HG-20183,Robot aspirador R3,249.00,2026-06-14,SEUR
+HG-20184,Batidora de vaso B1200,69.90,2026-06-14,Correos Express
+HG-20185,Freidora de aire AirFry 5L,89.90,2026-06-15,Correos Express
+HG-20186,Robot aspirador R3,249.00,2026-06-15,GLS
+HG-20187,Freidora de aire AirFry 5L,89.90,2026-06-15,Correos Express
+HG-20188,Cafetera Expresso 20 bar,129.00,2026-06-15,SEUR
+HG-20189,Freidora de aire AirFry 5L,89.90,2026-06-15,Correos Express
+HG-20190,Cafetera Expresso 20 bar,129.00,2026-06-15,SEUR
+HG-20191,Batidora de vaso B1200,69.90,2026-06-15,Correos Express
+HG-20192,Freidora de aire AirFry 5L,89.90,2026-06-15,SEUR
+HG-20193,Batidora de vaso B1200,69.90,2026-06-15,Correos Express
+HG-20194,Freidora de aire AirFry 5L,89.90,2026-06-15,GLS
+HG-20195,Batidora de vaso B1200,69.90,2026-06-15,GLS
+HG-20196,Cafetera Expresso 20 bar,129.00,2026-06-15,GLS
+HG-20197,Batidora de vaso B1200,69.90,2026-06-15,SEUR
+HG-20198,Freidora de aire AirFry 5L,89.90,2026-06-15,GLS
+HG-20199,Batidora de vaso B1200,69.90,2026-06-15,SEUR
+HG-20200,Freidora de aire AirFry 5L,89.90,2026-06-15,SEUR
+HG-20201,Robot aspirador R3,249.00,2026-06-15,GLS
+HG-20202,Batidora de vaso B1200,69.90,2026-06-16,Correos Express
+HG-20203,Batidora de vaso B1200,69.90,2026-06-16,GLS
+HG-20204,Batidora de vaso B1200,69.90,2026-06-16,SEUR
+HG-20205,Cafetera Expresso 20 bar,129.00,2026-06-16,SEUR
+HG-20206,Batidora de vaso B1200,69.90,2026-06-16,SEUR
+HG-20207,Cafetera Expresso 20 bar,129.00,2026-06-16,SEUR
+HG-20208,Freidora de aire AirFry 5L,89.90,2026-06-16,Correos Express
+HG-20209,Cafetera Expresso 20 bar,129.00,2026-06-16,GLS
+HG-20210,Freidora de aire AirFry 5L,89.90,2026-06-16,SEUR
+HG-20211,Cafetera Expresso 20 bar,129.00,2026-06-16,SEUR
+HG-20212,Batidora de vaso B1200,69.90,2026-06-17,SEUR
+HG-20213,Batidora de vaso B1200,69.90,2026-06-17,GLS
+HG-20214,Freidora de aire AirFry 5L,89.90,2026-06-17,SEUR
+HG-20215,Freidora de aire AirFry 5L,89.90,2026-06-17,SEUR
+HG-20216,Cafetera Expresso 20 bar,129.00,2026-06-17,GLS
+HG-20217,Freidora de aire AirFry 5L,89.90,2026-06-17,SEUR
+HG-20218,Cafetera Expresso 20 bar,129.00,2026-06-17,SEUR
+HG-20219,Batidora de vaso B1200,69.90,2026-06-17,SEUR
+HG-20220,Freidora de aire AirFry 5L,89.90,2026-06-17,SEUR
+HG-20221,Freidora de aire AirFry 5L,89.90,2026-06-17,Correos Express
+HG-20222,Freidora de aire AirFry 5L,89.90,2026-06-17,Correos Express
+HG-20223,Cafetera Expresso 20 bar,129.00,2026-06-17,Correos Express
+HG-20224,Freidora de aire AirFry 5L,89.90,2026-06-17,SEUR
+HG-20225,Batidora de vaso B1200,69.90,2026-06-18,SEUR
+HG-20226,Robot aspirador R3,249.00,2026-06-18,Correos Express
+HG-20227,Cafetera Expresso 20 bar,129.00,2026-06-18,SEUR
+HG-20228,Freidora de aire AirFry 5L,89.90,2026-06-18,GLS
+HG-20229,Freidora de aire AirFry 5L,89.90,2026-06-18,SEUR
+HG-20230,Robot aspirador R3,249.00,2026-06-18,SEUR
+HG-20231,Batidora de vaso B1200,69.90,2026-06-18,SEUR
+HG-20232,Robot aspirador R3,249.00,2026-06-18,Correos Express
+HG-20233,Cafetera Expresso 20 bar,129.00,2026-06-18,GLS
+HG-20234,Robot aspirador R3,249.00,2026-06-18,Correos Express
+HG-20235,Batidora de vaso B1200,69.90,2026-06-18,Correos Express
+HG-20236,Robot aspirador R3,249.00,2026-06-18,GLS
+HG-20237,Freidora de aire AirFry 5L,89.90,2026-06-18,SEUR
+HG-20238,Cafetera Expresso 20 bar,129.00,2026-06-19,GLS
+HG-20239,Robot aspirador R3,249.00,2026-06-19,Correos Express
+HG-20240,Freidora de aire AirFry 5L,89.90,2026-06-19,SEUR
+HG-20241,Freidora de aire AirFry 5L,89.90,2026-06-19,SEUR
+HG-20242,Batidora de vaso B1200,69.90,2026-06-19,SEUR
+HG-20243,Cafetera Expresso 20 bar,129.00,2026-06-19,Correos Express
+HG-20244,Batidora de vaso B1200,69.90,2026-06-19,SEUR
+HG-20245,Cafetera Expresso 20 bar,129.00,2026-06-19,Correos Express
+HG-20246,Batidora de vaso B1200,69.90,2026-06-19,Correos Express
+HG-20247,Batidora de vaso B1200,69.90,2026-06-19,Correos Express
+HG-20248,Robot aspirador R3,249.00,2026-06-20,Correos Express
+HG-20249,Robot aspirador R3,249.00,2026-06-20,GLS
+HG-20250,Cafetera Expresso 20 bar,129.00,2026-06-20,Correos Express
+HG-20251,Freidora de aire AirFry 5L,89.90,2026-06-20,SEUR
+HG-20252,Robot aspirador R3,249.00,2026-06-20,GLS
+HG-20253,Cafetera Expresso 20 bar,129.00,2026-06-20,Correos Express
+HG-20254,Cafetera Expresso 20 bar,129.00,2026-06-20,Correos Express
+HG-20255,Batidora de vaso B1200,69.90,2026-06-20,SEUR
+HG-20256,Freidora de aire AirFry 5L,89.90,2026-06-20,SEUR
+HG-20257,Robot aspirador R3,249.00,2026-06-21,SEUR
+HG-20258,Freidora de aire AirFry 5L,89.90,2026-06-21,GLS
+HG-20259,Batidora de vaso B1200,69.90,2026-06-21,SEUR
+HG-20260,Freidora de aire AirFry 5L,89.90,2026-06-21,SEUR
+HG-20261,Robot aspirador R3,249.00,2026-06-21,GLS
+HG-20262,Cafetera Expresso 20 bar,129.00,2026-06-21,SEUR
+HG-20263,Cafetera Expresso 20 bar,129.00,2026-06-21,GLS
+HG-20264,Robot aspirador R3,249.00,2026-06-21,SEUR
+HG-20265,Robot aspirador R3,249.00,2026-06-21,GLS
+HG-20266,Freidora de aire AirFry 5L,89.90,2026-06-21,GLS
+HG-20267,Freidora de aire AirFry 5L,89.90,2026-06-21,SEUR
+HG-20268,Cafetera Expresso 20 bar,129.00,2026-06-21,Correos Express
+HG-20269,Batidora de vaso B1200,69.90,2026-06-21,SEUR
+HG-20270,Freidora de aire AirFry 5L,89.90,2026-06-21,SEUR
+HG-20271,Batidora de vaso B1200,69.90,2026-06-22,SEUR
+HG-20272,Robot aspirador R3,249.00,2026-06-22,GLS
+HG-20273,Robot aspirador R3,249.00,2026-06-22,Correos Express
+HG-20274,Cafetera Expresso 20 bar,129.00,2026-06-22,GLS
+HG-20275,Batidora de vaso B1200,69.90,2026-06-22,Correos Express
+HG-20276,Freidora de aire AirFry 5L,89.90,2026-06-22,Correos Express
+HG-20277,Batidora de vaso B1200,69.90,2026-06-22,GLS
+HG-20278,Batidora de vaso B1200,69.90,2026-06-22,Correos Express
+HG-20279,Freidora de aire AirFry 5L,89.90,2026-06-22,SEUR
+HG-20280,Freidora de aire AirFry 5L,89.90,2026-06-22,SEUR
+HG-20281,Robot aspirador R3,249.00,2026-06-22,SEUR
+HG-20282,Batidora de vaso B1200,69.90,2026-06-22,Correos Express
+HG-20283,Freidora de aire AirFry 5L,89.90,2026-06-22,SEUR
+HG-20284,Cafetera Expresso 20 bar,129.00,2026-06-22,Correos Express
+HG-20285,Robot aspirador R3,249.00,2026-06-22,Correos Express
+HG-20286,Freidora de aire AirFry 5L,89.90,2026-06-22,SEUR
+HG-20287,Cafetera Expresso 20 bar,129.00,2026-06-22,SEUR
+HG-20288,Freidora de aire AirFry 5L,89.90,2026-06-22,GLS
+HG-20289,Robot aspirador R3,249.00,2026-06-23,GLS
+HG-20290,Cafetera Expresso 20 bar,129.00,2026-06-23,SEUR
+HG-20291,Batidora de vaso B1200,69.90,2026-06-23,Correos Express
+HG-20292,Freidora de aire AirFry 5L,89.90,2026-06-23,SEUR
+HG-20293,Batidora de vaso B1200,69.90,2026-06-23,Correos Express
+HG-20294,Batidora de vaso B1200,69.90,2026-06-23,Correos Express
+HG-20295,Freidora de aire AirFry 5L,89.90,2026-06-23,GLS
+HG-20296,Freidora de aire AirFry 5L,89.90,2026-06-23,GLS
+HG-20297,Robot aspirador R3,249.00,2026-06-23,Correos Express
+HG-20298,Batidora de vaso B1200,69.90,2026-06-23,Correos Express
+HG-20299,Cafetera Expresso 20 bar,129.00,2026-06-23,GLS
+HG-20300,Cafetera Expresso 20 bar,129.00,2026-06-23,SEUR
+HG-20301,Batidora de vaso B1200,69.90,2026-06-24,GLS
+HG-20302,Robot aspirador R3,249.00,2026-06-24,Correos Express
+HG-20303,Batidora de vaso B1200,69.90,2026-06-24,GLS
+HG-20304,Robot aspirador R3,249.00,2026-06-24,Correos Express
+HG-20305,Freidora de aire AirFry 5L,89.90,2026-06-24,Correos Express
+HG-20306,Batidora de vaso B1200,69.90,2026-06-24,SEUR
+HG-20307,Freidora de aire AirFry 5L,89.90,2026-06-24,GLS
+HG-20308,Freidora de aire AirFry 5L,89.90,2026-06-24,SEUR
+HG-20309,Batidora de vaso B1200,69.90,2026-06-24,Correos Express
+HG-20310,Robot aspirador R3,249.00,2026-06-24,GLS
+HG-20311,Freidora de aire AirFry 5L,89.90,2026-06-24,Correos Express
+HG-20312,Robot aspirador R3,249.00,2026-06-25,SEUR
+HG-20313,Cafetera Expresso 20 bar,129.00,2026-06-25,SEUR
+HG-20314,Freidora de aire AirFry 5L,89.90,2026-06-25,SEUR
+HG-20315,Batidora de vaso B1200,69.90,2026-06-25,GLS
+HG-20316,Cafetera Expresso 20 bar,129.00,2026-06-25,SEUR
+HG-20317,Cafetera Expresso 20 bar,129.00,2026-06-25,Correos Express
+HG-20318,Batidora de vaso B1200,69.90,2026-06-25,SEUR
+HG-20319,Cafetera Expresso 20 bar,129.00,2026-06-25,SEUR
+HG-20320,Freidora de aire AirFry 5L,89.90,2026-06-25,SEUR
+HG-20321,Freidora de aire AirFry 5L,89.90,2026-06-25,SEUR
+HG-20322,Batidora de vaso B1200,69.90,2026-06-25,Correos Express
+HG-20323,Cafetera Expresso 20 bar,129.00,2026-06-25,Correos Express
+HG-20324,Freidora de aire AirFry 5L,89.90,2026-06-25,SEUR
+HG-20325,Cafetera Expresso 20 bar,129.00,2026-06-25,SEUR
+HG-20326,Freidora de aire AirFry 5L,89.90,2026-06-25,SEUR
+HG-20327,Batidora de vaso B1200,69.90,2026-06-25,GLS
+HG-20328,Freidora de aire AirFry 5L,89.90,2026-06-26,GLS
+HG-20329,Freidora de aire AirFry 5L,89.90,2026-06-26,SEUR
+HG-20330,Batidora de vaso B1200,69.90,2026-06-26,Correos Express
+HG-20331,Freidora de aire AirFry 5L,89.90,2026-06-26,Correos Express
+HG-20332,Freidora de aire AirFry 5L,89.90,2026-06-26,Correos Express
+HG-20333,Batidora de vaso B1200,69.90,2026-06-26,Correos Express
+HG-20334,Robot aspirador R3,249.00,2026-06-26,Correos Express
+HG-20335,Cafetera Expresso 20 bar,129.00,2026-06-26,SEUR
+HG-20336,Batidora de vaso B1200,69.90,2026-06-26,SEUR
+HG-20337,Batidora de vaso B1200,69.90,2026-06-26,SEUR
+HG-20338,Freidora de aire AirFry 5L,89.90,2026-06-26,SEUR
+HG-20339,Batidora de vaso B1200,69.90,2026-06-26,SEUR
+HG-20340,Freidora de aire AirFry 5L,89.90,2026-06-26,GLS
+HG-20341,Robot aspirador R3,249.00,2026-06-26,SEUR
+HG-20342,Batidora de vaso B1200,69.90,2026-06-26,SEUR
+HG-20343,Batidora de vaso B1200,69.90,2026-06-27,SEUR
+HG-20344,Cafetera Expresso 20 bar,129.00,2026-06-27,Correos Express
+HG-20345,Robot aspirador R3,249.00,2026-06-27,SEUR
+HG-20346,Freidora de aire AirFry 5L,89.90,2026-06-27,Correos Express
+HG-20347,Freidora de aire AirFry 5L,89.90,2026-06-27,SEUR
+HG-20348,Batidora de vaso B1200,69.90,2026-06-27,Correos Express
+HG-20349,Freidora de aire AirFry 5L,89.90,2026-06-27,SEUR
+HG-20350,Freidora de aire AirFry 5L,89.90,2026-06-27,SEUR
+HG-20351,Batidora de vaso B1200,69.90,2026-06-27,SEUR
+HG-20352,Freidora de aire AirFry 5L,89.90,2026-06-27,GLS
+HG-20353,Freidora de aire AirFry 5L,89.90,2026-06-27,Correos Express
+HG-20354,Freidora de aire AirFry 5L,89.90,2026-06-27,SEUR
+HG-20355,Freidora de aire AirFry 5L,89.90,2026-06-27,GLS
+HG-20356,Cafetera Expresso 20 bar,129.00,2026-06-27,Correos Express
+HG-20357,Cafetera Expresso 20 bar,129.00,2026-06-27,GLS
+HG-20358,Freidora de aire AirFry 5L,89.90,2026-06-27,Correos Express
+HG-20359,Cafetera Expresso 20 bar,129.00,2026-06-27,SEUR
+HG-20360,Cafetera Expresso 20 bar,129.00,2026-06-28,GLS
+HG-20361,Batidora de vaso B1200,69.90,2026-06-28,Correos Express
+HG-20362,Robot aspirador R3,249.00,2026-06-28,SEUR
+HG-20363,Robot aspirador R3,249.00,2026-06-28,Correos Express
+HG-20364,Robot aspirador R3,249.00,2026-06-28,Correos Express
+HG-20365,Cafetera Expresso 20 bar,129.00,2026-06-28,GLS
+HG-20366,Robot aspirador R3,249.00,2026-06-28,SEUR
+HG-20367,Robot aspirador R3,249.00,2026-06-28,SEUR
+HG-20368,Cafetera Expresso 20 bar,129.00,2026-06-28,Correos Express
+HG-20369,Freidora de aire AirFry 5L,89.90,2026-06-28,SEUR
+HG-20370,Cafetera Expresso 20 bar,129.00,2026-06-29,GLS
+HG-20371,Cafetera Expresso 20 bar,129.00,2026-06-29,SEUR
+HG-20372,Freidora de aire AirFry 5L,89.90,2026-06-29,GLS
+HG-20373,Batidora de vaso B1200,69.90,2026-06-29,SEUR
+HG-20374,Robot aspirador R3,249.00,2026-06-29,SEUR
+HG-20375,Freidora de aire AirFry 5L,89.90,2026-06-29,Correos Express
+HG-20376,Freidora de aire AirFry 5L,89.90,2026-06-29,GLS
+HG-20377,Cafetera Expresso 20 bar,129.00,2026-06-29,GLS
+HG-20378,Batidora de vaso B1200,69.90,2026-06-30,GLS
+HG-20379,Batidora de vaso B1200,69.90,2026-06-30,Correos Express
+HG-20380,Freidora de aire AirFry 5L,89.90,2026-06-30,SEUR
+HG-20381,Batidora de vaso B1200,69.90,2026-06-30,Correos Express
+HG-20382,Batidora de vaso B1200,69.90,2026-06-30,SEUR
+HG-20383,Cafetera Expresso 20 bar,129.00,2026-06-30,SEUR
+HG-20384,Batidora de vaso B1200,69.90,2026-06-30,Correos Express
+HG-20385,Cafetera Expresso 20 bar,129.00,2026-06-30,Correos Express
+HG-20386,Freidora de aire AirFry 5L,89.90,2026-06-30,SEUR
+HG-20387,Freidora de aire AirFry 5L,89.90,2026-07-01,SEUR
+HG-20388,Batidora de vaso B1200,69.90,2026-07-01,Correos Express
+HG-20389,Freidora de aire AirFry 5L,89.90,2026-07-01,Correos Express
+HG-20390,Freidora de aire AirFry 5L,89.90,2026-07-01,SEUR
+HG-20391,Cafetera Expresso 20 bar,129.00,2026-07-01,Correos Express
+HG-20392,Batidora de vaso B1200,69.90,2026-07-01,SEUR
+HG-20393,Batidora de vaso B1200,69.90,2026-07-01,GLS
+HG-20394,Batidora de vaso B1200,69.90,2026-07-01,SEUR
+HG-20395,Robot aspirador R3,249.00,2026-07-01,GLS
+HG-20396,Freidora de aire AirFry 5L,89.90,2026-07-01,Correos Express
+HG-20397,Cafetera Expresso 20 bar,129.00,2026-07-01,SEUR
+HG-20398,Robot aspirador R3,249.00,2026-07-01,GLS
+HG-20399,Batidora de vaso B1200,69.90,2026-07-01,GLS
+HG-20400,Batidora de vaso B1200,69.90,2026-07-01,Correos Express
+HG-20401,Cafetera Expresso 20 bar,129.00,2026-07-02,Correos Express
+HG-20402,Batidora de vaso B1200,69.90,2026-07-02,SEUR
+HG-20403,Freidora de aire AirFry 5L,89.90,2026-07-02,SEUR
+HG-20404,Cafetera Expresso 20 bar,129.00,2026-07-02,SEUR
+HG-20405,Batidora de vaso B1200,69.90,2026-07-02,Correos Express
+HG-20406,Cafetera Expresso 20 bar,129.00,2026-07-02,SEUR
+HG-20407,Freidora de aire AirFry 5L,89.90,2026-07-02,SEUR
+HG-20408,Freidora de aire AirFry 5L,89.90,2026-07-02,GLS
+HG-20409,Cafetera Expresso 20 bar,129.00,2026-07-02,SEUR
+HG-20410,Batidora de vaso B1200,69.90,2026-07-02,SEUR
+HG-20411,Freidora de aire AirFry 5L,89.90,2026-07-02,Correos Express
+HG-20412,Freidora de aire AirFry 5L,89.90,2026-07-02,SEUR
+HG-20413,Batidora de vaso B1200,69.90,2026-07-02,SEUR
+HG-20414,Batidora de vaso B1200,69.90,2026-07-02,SEUR
+HG-20415,Freidora de aire AirFry 5L,89.90,2026-07-03,GLS
+HG-20416,Cafetera Expresso 20 bar,129.00,2026-07-03,SEUR
+HG-20417,Robot aspirador R3,249.00,2026-07-03,GLS
+HG-20418,Cafetera Expresso 20 bar,129.00,2026-07-03,Correos Express
+HG-20419,Batidora de vaso B1200,69.90,2026-07-03,SEUR
+HG-20420,Freidora de aire AirFry 5L,89.90,2026-07-03,SEUR
+HG-20421,Cafetera Expresso 20 bar,129.00,2026-07-03,SEUR
+HG-20422,Cafetera Expresso 20 bar,129.00,2026-07-03,SEUR
+HG-20423,Cafetera Expresso 20 bar,129.00,2026-07-03,Correos Express
+HG-20424,Cafetera Expresso 20 bar,129.00,2026-07-03,Correos Express
+HG-20425,Batidora de vaso B1200,69.90,2026-07-03,Correos Express
+HG-20426,Freidora de aire AirFry 5L,89.90,2026-07-03,Correos Express
+HG-20427,Robot aspirador R3,249.00,2026-07-04,GLS
+HG-20428,Freidora de aire AirFry 5L,89.90,2026-07-04,GLS
+HG-20429,Robot aspirador R3,249.00,2026-07-04,SEUR
+HG-20430,Freidora de aire AirFry 5L,89.90,2026-07-04,SEUR
+HG-20431,Batidora de vaso B1200,69.90,2026-07-04,SEUR
+HG-20432,Freidora de aire AirFry 5L,89.90,2026-07-04,GLS
+HG-20433,Batidora de vaso B1200,69.90,2026-07-04,Correos Express
+HG-20434,Batidora de vaso B1200,69.90,2026-07-04,SEUR
+HG-20435,Freidora de aire AirFry 5L,89.90,2026-07-04,SEUR
+HG-20436,Freidora de aire AirFry 5L,89.90,2026-07-04,SEUR
+HG-20437,Freidora de aire AirFry 5L,89.90,2026-07-04,Correos Express
+HG-20438,Freidora de aire AirFry 5L,89.90,2026-07-04,GLS
+HG-20439,Batidora de vaso B1200,69.90,2026-07-04,SEUR
+HG-20440,Robot aspirador R3,249.00,2026-07-05,Correos Express
+HG-20441,Batidora de vaso B1200,69.90,2026-07-05,GLS
+HG-20442,Cafetera Expresso 20 bar,129.00,2026-07-05,GLS
+HG-20443,Freidora de aire AirFry 5L,89.90,2026-07-05,Correos Express
+HG-20444,Batidora de vaso B1200,69.90,2026-07-05,GLS
+HG-20445,Cafetera Expresso 20 bar,129.00,2026-07-05,SEUR
+HG-20446,Cafetera Expresso 20 bar,129.00,2026-07-05,SEUR
+HG-20447,Freidora de aire AirFry 5L,89.90,2026-07-05,Correos Express
+HG-20448,Batidora de vaso B1200,69.90,2026-07-05,GLS
+HG-20449,Robot aspirador R3,249.00,2026-07-05,GLS
+HG-20450,Batidora de vaso B1200,69.90,2026-07-05,Correos Express
+HG-20451,Cafetera Expresso 20 bar,129.00,2026-07-06,GLS
+HG-20452,Batidora de vaso B1200,69.90,2026-07-06,Correos Express
+HG-20453,Robot aspirador R3,249.00,2026-07-06,SEUR
+HG-20454,Cafetera Expresso 20 bar,129.00,2026-07-06,GLS
+HG-20455,Batidora de vaso B1200,69.90,2026-07-06,SEUR
+HG-20456,Robot aspirador R3,249.00,2026-07-06,SEUR
+HG-20457,Batidora de vaso B1200,69.90,2026-07-06,Correos Express
+HG-20458,Robot aspirador R3,249.00,2026-07-06,Correos Express
+HG-20459,Freidora de aire AirFry 5L,89.90,2026-07-07,SEUR
+HG-20460,Freidora de aire AirFry 5L,89.90,2026-07-07,Correos Express
+HG-20461,Freidora de aire AirFry 5L,89.90,2026-07-07,SEUR
+HG-20462,Cafetera Expresso 20 bar,129.00,2026-07-07,SEUR
+HG-20463,Batidora de vaso B1200,69.90,2026-07-07,Correos Express
+HG-20464,Freidora de aire AirFry 5L,89.90,2026-07-07,SEUR
+HG-20465,Cafetera Expresso 20 bar,129.00,2026-07-07,GLS
+HG-20466,Cafetera Expresso 20 bar,129.00,2026-07-07,Correos Express
+HG-20467,Freidora de aire AirFry 5L,89.90,2026-07-07,SEUR
+HG-20468,Cafetera Expresso 20 bar,129.00,2026-07-07,SEUR
+HG-20469,Robot aspirador R3,249.00,2026-07-07,GLS
+HG-20470,Cafetera Expresso 20 bar,129.00,2026-07-07,GLS
+HG-20471,Batidora de vaso B1200,69.90,2026-07-08,GLS
+HG-20472,Cafetera Expresso 20 bar,129.00,2026-07-08,Correos Express
+HG-20473,Batidora de vaso B1200,69.90,2026-07-08,SEUR
+HG-20474,Robot aspirador R3,249.00,2026-07-08,GLS
+HG-20475,Robot aspirador R3,249.00,2026-07-08,SEUR
+HG-20476,Freidora de aire AirFry 5L,89.90,2026-07-08,GLS
+HG-20477,Batidora de vaso B1200,69.90,2026-07-08,SEUR
+HG-20478,Batidora de vaso B1200,69.90,2026-07-08,SEUR
+HG-20479,Cafetera Expresso 20 bar,129.00,2026-07-08,SEUR
+HG-20480,Freidora de aire AirFry 5L,89.90,2026-07-08,SEUR
+HG-20481,Freidora de aire AirFry 5L,89.90,2026-07-08,GLS
+HG-20482,Freidora de aire AirFry 5L,89.90,2026-07-08,Correos Express
+HG-20483,Cafetera Expresso 20 bar,129.00,2026-07-09,SEUR
+HG-20484,Freidora de aire AirFry 5L,89.90,2026-07-09,GLS
+HG-20485,Batidora de vaso B1200,69.90,2026-07-09,SEUR
+HG-20486,Batidora de vaso B1200,69.90,2026-07-09,SEUR
+HG-20487,Batidora de vaso B1200,69.90,2026-07-09,Correos Express
+HG-20488,Robot aspirador R3,249.00,2026-07-09,GLS
+HG-20489,Cafetera Expresso 20 bar,129.00,2026-07-09,Correos Express
+HG-20490,Batidora de vaso B1200,69.90,2026-07-09,GLS
+HG-20491,Batidora de vaso B1200,69.90,2026-07-09,GLS
+HG-20492,Batidora de vaso B1200,69.90,2026-07-09,Correos Express
+HG-20493,Freidora de aire AirFry 5L,89.90,2026-07-09,Correos Express
+HG-20494,Batidora de vaso B1200,69.90,2026-07-09,SEUR
+HG-20495,Batidora de vaso B1200,69.90,2026-07-09,SEUR
+HG-20496,Robot aspirador R3,249.00,2026-07-09,SEUR
+HG-20497,Cafetera Expresso 20 bar,129.00,2026-07-09,Correos Express
+HG-20498,Batidora de vaso B1200,69.90,2026-07-09,GLS
+HG-20499,Batidora de vaso B1200,69.90,2026-07-09,Correos Express
+HG-20500,Cafetera Expresso 20 bar,129.00,2026-07-09,Correos Express
+HG-20501,Robot aspirador R3,249.00,2026-07-10,Correos Express
+HG-20502,Robot aspirador R3,249.00,2026-07-10,GLS
+HG-20503,Freidora de aire AirFry 5L,89.90,2026-07-10,Correos Express
+HG-20504,Robot aspirador R3,249.00,2026-07-10,SEUR
+HG-20505,Batidora de vaso B1200,69.90,2026-07-10,SEUR
+HG-20506,Freidora de aire AirFry 5L,89.90,2026-07-10,Correos Express
+HG-20507,Batidora de vaso B1200,69.90,2026-07-10,Correos Express
+HG-20508,Freidora de aire AirFry 5L,89.90,2026-07-10,SEUR
+HG-20509,Freidora de aire AirFry 5L,89.90,2026-07-10,SEUR
+HG-20510,Freidora de aire AirFry 5L,89.90,2026-07-10,GLS
+HG-20511,Freidora de aire AirFry 5L,89.90,2026-07-11,Correos Express
+HG-20512,Batidora de vaso B1200,69.90,2026-07-11,GLS
+HG-20513,Robot aspirador R3,249.00,2026-07-11,GLS
+HG-20514,Cafetera Expresso 20 bar,129.00,2026-07-11,SEUR
+HG-20515,Robot aspirador R3,249.00,2026-07-11,GLS
+HG-20516,Freidora de aire AirFry 5L,89.90,2026-07-11,SEUR
+HG-20517,Cafetera Expresso 20 bar,129.00,2026-07-11,GLS
+HG-20518,Cafetera Expresso 20 bar,129.00,2026-07-11,GLS
+HG-20519,Freidora de aire AirFry 5L,89.90,2026-07-11,SEUR
+HG-20520,Robot aspirador R3,249.00,2026-07-11,SEUR
+HG-20521,Cafetera Expresso 20 bar,129.00,2026-07-11,SEUR
+HG-20522,Cafetera Expresso 20 bar,129.00,2026-07-11,SEUR
+HG-20523,Cafetera Expresso 20 bar,129.00,2026-07-11,GLS
+HG-20524,Freidora de aire AirFry 5L,89.90,2026-07-11,Correos Express
+HG-20525,Freidora de aire AirFry 5L,89.90,2026-07-12,Correos Express
+HG-20526,Cafetera Expresso 20 bar,129.00,2026-07-12,Correos Express
+HG-20527,Freidora de aire AirFry 5L,89.90,2026-07-12,SEUR
+HG-20528,Freidora de aire AirFry 5L,89.90,2026-07-12,SEUR
+HG-20529,Freidora de aire AirFry 5L,89.90,2026-07-12,GLS
+HG-20530,Cafetera Expresso 20 bar,129.00,2026-07-12,Correos Express
+HG-20531,Cafetera Expresso 20 bar,129.00,2026-07-12,SEUR
+HG-20532,Freidora de aire AirFry 5L,89.90,2026-07-12,SEUR
+HG-20533,Cafetera Expresso 20 bar,129.00,2026-07-12,SEUR
+HG-20534,Freidora de aire AirFry 5L,89.90,2026-07-12,GLS
+HG-20535,Freidora de aire AirFry 5L,89.90,2026-07-12,Correos Express
+HG-20536,Cafetera Expresso 20 bar,129.00,2026-07-12,SEUR
+HG-20537,Cafetera Expresso 20 bar,129.00,2026-07-12,SEUR
+HG-20538,Robot aspirador R3,249.00,2026-07-12,GLS
+HG-20539,Freidora de aire AirFry 5L,89.90,2026-07-12,Correos Express
+HG-20540,Freidora de aire AirFry 5L,89.90,2026-07-12,SEUR
+HG-20541,Batidora de vaso B1200,69.90,2026-07-13,SEUR
+HG-20542,Batidora de vaso B1200,69.90,2026-07-13,Correos Express
+HG-20543,Freidora de aire AirFry 5L,89.90,2026-07-13,GLS
+HG-20544,Freidora de aire AirFry 5L,89.90,2026-07-13,SEUR
+HG-20545,Robot aspirador R3,249.00,2026-07-13,GLS
+HG-20546,Freidora de aire AirFry 5L,89.90,2026-07-13,SEUR
+HG-20547,Robot aspirador R3,249.00,2026-07-13,SEUR
+HG-20548,Robot aspirador R3,249.00,2026-07-13,SEUR
+HG-20549,Robot aspirador R3,249.00,2026-07-13,Correos Express
+HG-20550,Batidora de vaso B1200,69.90,2026-07-13,SEUR
+HG-20551,Freidora de aire AirFry 5L,89.90,2026-07-13,Correos Express
+HG-20552,Freidora de aire AirFry 5L,89.90,2026-07-13,SEUR
+HG-20553,Cafetera Expresso 20 bar,129.00,2026-07-13,Correos Express
+HG-20554,Batidora de vaso B1200,69.90,2026-07-13,GLS
+HG-20555,Robot aspirador R3,249.00,2026-07-14,SEUR
+HG-20556,Cafetera Expresso 20 bar,129.00,2026-07-14,GLS
+HG-20557,Robot aspirador R3,249.00,2026-07-14,Correos Express
+HG-20558,Robot aspirador R3,249.00,2026-07-14,SEUR
+HG-20559,Robot aspirador R3,249.00,2026-07-14,GLS
+HG-20560,Batidora de vaso B1200,69.90,2026-07-14,GLS
+HG-20561,Freidora de aire AirFry 5L,89.90,2026-07-14,SEUR
+HG-20562,Robot aspirador R3,249.00,2026-07-14,GLS
+HG-20563,Cafetera Expresso 20 bar,129.00,2026-07-14,Correos Express
+HG-20564,Cafetera Expresso 20 bar,129.00,2026-07-14,SEUR
+HG-20565,Batidora de vaso B1200,69.90,2026-07-15,GLS
+HG-20566,Freidora de aire AirFry 5L,89.90,2026-07-15,SEUR
+HG-20567,Freidora de aire AirFry 5L,89.90,2026-07-15,SEUR
+HG-20568,Freidora de aire AirFry 5L,89.90,2026-07-15,GLS
+HG-20569,Batidora de vaso B1200,69.90,2026-07-15,SEUR
+HG-20570,Freidora de aire AirFry 5L,89.90,2026-07-15,GLS
+HG-20571,Freidora de aire AirFry 5L,89.90,2026-07-15,Correos Express
+HG-20572,Batidora de vaso B1200,69.90,2026-07-15,GLS
+HG-20573,Batidora de vaso B1200,69.90,2026-07-15,SEUR
+HG-20574,Cafetera Expresso 20 bar,129.00,2026-07-15,GLS
+HG-20575,Batidora de vaso B1200,69.90,2026-07-15,GLS
+HG-20576,Batidora de vaso B1200,69.90,2026-07-15,SEUR
+HG-20577,Batidora de vaso B1200,69.90,2026-07-15,Correos Express
+HG-20578,Freidora de aire AirFry 5L,89.90,2026-07-15,GLS
+HG-20579,Cafetera Expresso 20 bar,129.00,2026-07-15,Correos Express
+HG-20580,Batidora de vaso B1200,69.90,2026-07-15,SEUR
+HG-20581,Freidora de aire AirFry 5L,89.90,2026-07-16,Correos Express
+HG-20582,Batidora de vaso B1200,69.90,2026-07-16,SEUR
+HG-20583,Cafetera Expresso 20 bar,129.00,2026-07-16,Correos Express
+HG-20584,Freidora de aire AirFry 5L,89.90,2026-07-16,Correos Express
+HG-20585,Freidora de aire AirFry 5L,89.90,2026-07-16,SEUR
+HG-20586,Freidora de aire AirFry 5L,89.90,2026-07-16,SEUR
+HG-20587,Robot aspirador R3,249.00,2026-07-16,GLS
+HG-20588,Freidora de aire AirFry 5L,89.90,2026-07-16,SEUR
+HG-20589,Freidora de aire AirFry 5L,89.90,2026-07-16,SEUR
+HG-20590,Batidora de vaso B1200,69.90,2026-07-16,Correos Express
+HG-20591,Robot aspirador R3,249.00,2026-07-16,SEUR
+HG-20592,Batidora de vaso B1200,69.90,2026-07-16,SEUR
+HG-20593,Cafetera Expresso 20 bar,129.00,2026-07-16,GLS
+HG-20594,Batidora de vaso B1200,69.90,2026-07-16,GLS
+HG-20595,Freidora de aire AirFry 5L,89.90,2026-07-16,SEUR
+HG-20596,Freidora de aire AirFry 5L,89.90,2026-07-16,GLS
+HG-20597,Freidora de aire AirFry 5L,89.90,2026-07-16,SEUR
+HG-20598,Robot aspirador R3,249.00,2026-07-17,SEUR
+HG-20599,Cafetera Expresso 20 bar,129.00,2026-07-17,GLS
+HG-20600,Freidora de aire AirFry 5L,89.90,2026-07-17,GLS
+HG-20601,Freidora de aire AirFry 5L,89.90,2026-07-17,Correos Express
+HG-20602,Batidora de vaso B1200,69.90,2026-07-17,GLS
+HG-20603,Cafetera Expresso 20 bar,129.00,2026-07-17,Correos Express
+HG-20604,Robot aspirador R3,249.00,2026-07-17,Correos Express
+HG-20605,Batidora de vaso B1200,69.90,2026-07-17,SEUR
+HG-20606,Cafetera Expresso 20 bar,129.00,2026-07-17,SEUR
+HG-20607,Freidora de aire AirFry 5L,89.90,2026-07-17,SEUR
+HG-20608,Freidora de aire AirFry 5L,89.90,2026-07-17,SEUR
+HG-20609,Batidora de vaso B1200,69.90,2026-07-18,SEUR
+HG-20610,Freidora de aire AirFry 5L,89.90,2026-07-18,GLS
+HG-20611,Freidora de aire AirFry 5L,89.90,2026-07-18,SEUR
+HG-20612,Batidora de vaso B1200,69.90,2026-07-18,Correos Express
+HG-20613,Cafetera Expresso 20 bar,129.00,2026-07-18,Correos Express
+HG-20614,Batidora de vaso B1200,69.90,2026-07-18,GLS
+HG-20615,Robot aspirador R3,249.00,2026-07-18,Correos Express
+HG-20616,Freidora de aire AirFry 5L,89.90,2026-07-18,SEUR
+HG-20617,Robot aspirador R3,249.00,2026-07-18,GLS
+HG-20618,Robot aspirador R3,249.00,2026-07-18,SEUR
+HG-20619,Freidora de aire AirFry 5L,89.90,2026-07-19,SEUR
+HG-20620,Freidora de aire AirFry 5L,89.90,2026-07-19,SEUR
+HG-20621,Freidora de aire AirFry 5L,89.90,2026-07-19,Correos Express
+HG-20622,Freidora de aire AirFry 5L,89.90,2026-07-19,Correos Express
+HG-20623,Cafetera Expresso 20 bar,129.00,2026-07-19,SEUR
+HG-20624,Cafetera Expresso 20 bar,129.00,2026-07-19,SEUR
+HG-20625,Freidora de aire AirFry 5L,89.90,2026-07-19,SEUR
+HG-20626,Freidora de aire AirFry 5L,89.90,2026-07-19,Correos Express
+HG-20627,Cafetera Expresso 20 bar,129.00,2026-07-19,Correos Express
+HG-20628,Freidora de aire AirFry 5L,89.90,2026-07-19,Correos Express
+HG-20629,Batidora de vaso B1200,69.90,2026-07-19,GLS
+HG-20630,Freidora de aire AirFry 5L,89.90,2026-07-19,SEUR
+HG-20631,Cafetera Expresso 20 bar,129.00,2026-07-19,Correos Express
+HG-20632,Freidora de aire AirFry 5L,89.90,2026-07-19,Correos Express
+HG-20633,Cafetera Expresso 20 bar,129.00,2026-07-20,Correos Express
+HG-20634,Freidora de aire AirFry 5L,89.90,2026-07-20,SEUR
+HG-20635,Batidora de vaso B1200,69.90,2026-07-20,SEUR
+HG-20636,Robot aspirador R3,249.00,2026-07-20,SEUR
+HG-20637,Robot aspirador R3,249.00,2026-07-20,GLS
+HG-20638,Batidora de vaso B1200,69.90,2026-07-20,SEUR
+HG-20639,Batidora de vaso B1200,69.90,2026-07-20,SEUR
+HG-20640,Batidora de vaso B1200,69.90,2026-07-20,Correos Express
+HG-20641,Cafetera Expresso 20 bar,129.00,2026-07-20,SEUR
+HG-20642,Batidora de vaso B1200,69.90,2026-07-20,SEUR
+HG-20643,Robot aspirador R3,249.00,2026-07-20,Correos Express
+HG-20644,Cafetera Expresso 20 bar,129.00,2026-07-20,SEUR
+HG-20645,Batidora de vaso B1200,69.90,2026-07-21,Correos Express
+HG-20646,Batidora de vaso B1200,69.90,2026-07-21,GLS
+HG-20647,Batidora de vaso B1200,69.90,2026-07-21,GLS
+HG-20648,Cafetera Expresso 20 bar,129.00,2026-07-21,SEUR
+HG-20649,Cafetera Expresso 20 bar,129.00,2026-07-21,SEUR
+HG-20650,Freidora de aire AirFry 5L,89.90,2026-07-21,GLS
+HG-20651,Cafetera Expresso 20 bar,129.00,2026-07-21,SEUR
+HG-20652,Cafetera Expresso 20 bar,129.00,2026-07-21,SEUR
+HG-20653,Cafetera Expresso 20 bar,129.00,2026-07-21,SEUR
+HG-20654,Cafetera Expresso 20 bar,129.00,2026-07-21,Correos Express
+HG-20655,Freidora de aire AirFry 5L,89.90,2026-07-21,SEUR
+HG-20656,Batidora de vaso B1200,69.90,2026-07-21,Correos Express
+HG-20657,Robot aspirador R3,249.00,2026-07-22,SEUR
+HG-20658,Batidora de vaso B1200,69.90,2026-07-22,SEUR
+HG-20659,Batidora de vaso B1200,69.90,2026-07-22,Correos Express
+HG-20660,Freidora de aire AirFry 5L,89.90,2026-07-22,GLS
+HG-20661,Batidora de vaso B1200,69.90,2026-07-22,GLS
+HG-20662,Robot aspirador R3,249.00,2026-07-22,Correos Express
+HG-20663,Freidora de aire AirFry 5L,89.90,2026-07-22,SEUR
+HG-20664,Freidora de aire AirFry 5L,89.90,2026-07-22,SEUR
+HG-20665,Robot aspirador R3,249.00,2026-07-22,Correos Express
+HG-20666,Batidora de vaso B1200,69.90,2026-07-22,SEUR
+HG-20667,Robot aspirador R3,249.00,2026-07-22,GLS
+HG-20668,Batidora de vaso B1200,69.90,2026-07-22,SEUR
+HG-20669,Freidora de aire AirFry 5L,89.90,2026-07-22,Correos Express
+HG-20670,Freidora de aire AirFry 5L,89.90,2026-07-22,SEUR
+HG-20671,Batidora de vaso B1200,69.90,2026-07-23,SEUR
+HG-20672,Batidora de vaso B1200,69.90,2026-07-23,Correos Express
+HG-20673,Cafetera Expresso 20 bar,129.00,2026-07-23,Correos Express
+HG-20674,Cafetera Expresso 20 bar,129.00,2026-07-23,GLS
+HG-20675,Batidora de vaso B1200,69.90,2026-07-23,GLS
+HG-20676,Cafetera Expresso 20 bar,129.00,2026-07-23,SEUR
+HG-20677,Cafetera Expresso 20 bar,129.00,2026-07-23,SEUR
+HG-20678,Cafetera Expresso 20 bar,129.00,2026-07-23,Correos Express
+HG-20679,Robot aspirador R3,249.00,2026-07-23,Correos Express
+HG-20680,Cafetera Expresso 20 bar,129.00,2026-07-24,SEUR
+HG-20681,Freidora de aire AirFry 5L,89.90,2026-07-24,GLS
+HG-20682,Freidora de aire AirFry 5L,89.90,2026-07-24,GLS
+HG-20683,Freidora de aire AirFry 5L,89.90,2026-07-24,SEUR
+HG-20684,Batidora de vaso B1200,69.90,2026-07-24,Correos Express
+HG-20685,Robot aspirador R3,249.00,2026-07-24,GLS
+HG-20686,Freidora de aire AirFry 5L,89.90,2026-07-24,GLS
+HG-20687,Cafetera Expresso 20 bar,129.00,2026-07-24,SEUR
+HG-20688,Batidora de vaso B1200,69.90,2026-07-24,SEUR
+HG-20689,Cafetera Expresso 20 bar,129.00,2026-07-24,Correos Express
+HG-20690,Robot aspirador R3,249.00,2026-07-24,SEUR
+HG-20691,Cafetera Expresso 20 bar,129.00,2026-07-24,GLS
+HG-20692,Robot aspirador R3,249.00,2026-07-24,GLS
+HG-20693,Cafetera Expresso 20 bar,129.00,2026-07-24,SEUR
+HG-20694,Cafetera Expresso 20 bar,129.00,2026-07-24,Correos Express
+HG-20695,Batidora de vaso B1200,69.90,2026-07-25,SEUR
+HG-20696,Freidora de aire AirFry 5L,89.90,2026-07-25,Correos Express
+HG-20697,Cafetera Expresso 20 bar,129.00,2026-07-25,Correos Express
+HG-20698,Robot aspirador R3,249.00,2026-07-25,Correos Express
+HG-20699,Cafetera Expresso 20 bar,129.00,2026-07-25,SEUR
+HG-20700,Batidora de vaso B1200,69.90,2026-07-25,GLS
+HG-20701,Cafetera Expresso 20 bar,129.00,2026-07-25,GLS
+HG-20702,Freidora de aire AirFry 5L,89.90,2026-07-25,SEUR
+HG-20703,Freidora de aire AirFry 5L,89.90,2026-07-25,Correos Express
+HG-20704,Freidora de aire AirFry 5L,89.90,2026-07-25,SEUR
+HG-20705,Freidora de aire AirFry 5L,89.90,2026-07-25,Correos Express
+HG-20706,Cafetera Expresso 20 bar,129.00,2026-07-25,SEUR
+HG-20707,Batidora de vaso B1200,69.90,2026-07-25,SEUR
+HG-20708,Freidora de aire AirFry 5L,89.90,2026-07-25,GLS
+HG-20709,Freidora de aire AirFry 5L,89.90,2026-07-25,GLS
+HG-20710,Batidora de vaso B1200,69.90,2026-07-26,Correos Express
+HG-20711,Batidora de vaso B1200,69.90,2026-07-26,SEUR
+HG-20712,Freidora de aire AirFry 5L,89.90,2026-07-26,SEUR
+HG-20713,Freidora de aire AirFry 5L,89.90,2026-07-26,GLS
+HG-20714,Freidora de aire AirFry 5L,89.90,2026-07-26,SEUR
+HG-20715,Cafetera Expresso 20 bar,129.00,2026-07-26,SEUR
+HG-20716,Batidora de vaso B1200,69.90,2026-07-26,SEUR
+HG-20717,Cafetera Expresso 20 bar,129.00,2026-07-26,SEUR
+HG-20718,Cafetera Expresso 20 bar,129.00,2026-07-26,Correos Express
+HG-20719,Freidora de aire AirFry 5L,89.90,2026-07-26,Correos Express
+HG-20720,Batidora de vaso B1200,69.90,2026-07-26,Correos Express
+HG-20721,Robot aspirador R3,249.00,2026-07-26,SEUR
+HG-20722,Robot aspirador R3,249.00,2026-07-26,GLS
+HG-20723,Freidora de aire AirFry 5L,89.90,2026-07-26,SEUR
+HG-20724,Freidora de aire AirFry 5L,89.90,2026-07-26,Correos Express
+HG-20725,Robot aspirador R3,249.00,2026-07-27,GLS
+HG-20726,Freidora de aire AirFry 5L,89.90,2026-07-27,Correos Express
+HG-20727,Freidora de aire AirFry 5L,89.90,2026-07-27,Correos Express
+HG-20728,Freidora de aire AirFry 5L,89.90,2026-07-27,GLS
+HG-20729,Batidora de vaso B1200,69.90,2026-07-27,Correos Express
+HG-20730,Freidora de aire AirFry 5L,89.90,2026-07-27,GLS
+HG-20731,Robot aspirador R3,249.00,2026-07-27,SEUR
+HG-20732,Freidora de aire AirFry 5L,89.90,2026-07-27,Correos Express
+HG-20733,Robot aspirador R3,249.00,2026-07-27,SEUR
+HG-20734,Robot aspirador R3,249.00,2026-07-27,SEUR
+HG-20735,Robot aspirador R3,249.00,2026-07-27,SEUR
+HG-20736,Batidora de vaso B1200,69.90,2026-07-27,SEUR
+HG-20737,Robot aspirador R3,249.00,2026-07-27,SEUR
+HG-20738,Freidora de aire AirFry 5L,89.90,2026-07-28,SEUR
+HG-20739,Freidora de aire AirFry 5L,89.90,2026-07-28,GLS
+HG-20740,Batidora de vaso B1200,69.90,2026-07-28,SEUR
+HG-20741,Batidora de vaso B1200,69.90,2026-07-28,SEUR
+HG-20742,Batidora de vaso B1200,69.90,2026-07-28,SEUR
+HG-20743,Robot aspirador R3,249.00,2026-07-28,GLS
+HG-20744,Freidora de aire AirFry 5L,89.90,2026-07-28,Correos Express
+HG-20745,Freidora de aire AirFry 5L,89.90,2026-07-28,SEUR
+HG-20746,Batidora de vaso B1200,69.90,2026-07-28,SEUR
+HG-20747,Batidora de vaso B1200,69.90,2026-07-28,Correos Express
+HG-20748,Batidora de vaso B1200,69.90,2026-07-29,SEUR
+HG-20749,Freidora de aire AirFry 5L,89.90,2026-07-29,GLS
+HG-20750,Freidora de aire AirFry 5L,89.90,2026-07-29,Correos Express
+HG-20751,Batidora de vaso B1200,69.90,2026-07-29,Correos Express
+HG-20752,Cafetera Expresso 20 bar,129.00,2026-07-29,GLS
+HG-20753,Robot aspirador R3,249.00,2026-07-29,GLS
+HG-20754,Batidora de vaso B1200,69.90,2026-07-29,SEUR
+HG-20755,Cafetera Expresso 20 bar,129.00,2026-07-29,Correos Express
+HG-20756,Batidora de vaso B1200,69.90,2026-07-29,Correos Express
+HG-20757,Robot aspirador R3,249.00,2026-07-29,SEUR
+HG-20758,Batidora de vaso B1200,69.90,2026-07-29,Correos Express
+HG-20759,Freidora de aire AirFry 5L,89.90,2026-07-29,SEUR
+HG-20760,Freidora de aire AirFry 5L,89.90,2026-07-30,SEUR
+HG-20761,Freidora de aire AirFry 5L,89.90,2026-07-30,SEUR
+HG-20762,Cafetera Expresso 20 bar,129.00,2026-07-30,Correos Express
+HG-20763,Freidora de aire AirFry 5L,89.90,2026-07-30,Correos Express
+HG-20764,Freidora de aire AirFry 5L,89.90,2026-07-30,SEUR
+HG-20765,Cafetera Expresso 20 bar,129.00,2026-07-30,Correos Express
+HG-20766,Cafetera Expresso 20 bar,129.00,2026-07-30,SEUR
+HG-20767,Batidora de vaso B1200,69.90,2026-07-30,Correos Express
+HG-20768,Robot aspirador R3,249.00,2026-07-30,Correos Express
+HG-20769,Cafetera Expresso 20 bar,129.00,2026-07-30,Correos Express
+HG-20770,Batidora de vaso B1200,69.90,2026-07-30,Correos Express
+HG-20771,Freidora de aire AirFry 5L,89.90,2026-07-30,GLS
+HG-20772,Cafetera Expresso 20 bar,129.00,2026-07-30,GLS
+HG-20773,Freidora de aire AirFry 5L,89.90,2026-07-30,SEUR
+HG-20774,Robot aspirador R3,249.00,2026-07-30,GLS
+HG-20775,Freidora de aire AirFry 5L,89.90,2026-07-30,Correos Express
+HG-20776,Batidora de vaso B1200,69.90,2026-07-30,Correos Express
+HG-20777,Batidora de vaso B1200,69.90,2026-07-30,SEUR
+HG-20778,Robot aspirador R3,249.00,2026-07-31,Correos Express
+HG-20779,Robot aspirador R3,249.00,2026-07-31,GLS
+HG-20780,Cafetera Expresso 20 bar,129.00,2026-07-31,Correos Express
+HG-20781,Freidora de aire AirFry 5L,89.90,2026-07-31,Correos Express
+HG-20782,Freidora de aire AirFry 5L,89.90,2026-07-31,SEUR
+HG-20783,Robot aspirador R3,249.00,2026-07-31,Correos Express
+HG-20784,Robot aspirador R3,249.00,2026-07-31,SEUR
+HG-20785,Cafetera Expresso 20 bar,129.00,2026-07-31,SEUR
+HG-20786,Batidora de vaso B1200,69.90,2026-07-31,GLS
+HG-20787,Batidora de vaso B1200,69.90,2026-07-31,SEUR
+HG-20788,Robot aspirador R3,249.00,2026-07-31,Correos Express
+HG-20789,Cafetera Expresso 20 bar,129.00,2026-07-31,GLS
+HG-20790,Batidora de vaso B1200,69.90,2026-07-31,GLS
+HG-20791,Robot aspirador R3,249.00,2026-08-01,Correos Express
+HG-20792,Cafetera Expresso 20 bar,129.00,2026-08-01,GLS
+HG-20793,Batidora de vaso B1200,69.90,2026-08-01,GLS
+HG-20794,Freidora de aire AirFry 5L,89.90,2026-08-01,Correos Express
+HG-20795,Freidora de aire AirFry 5L,89.90,2026-08-01,SEUR
+HG-20796,Batidora de vaso B1200,69.90,2026-08-01,SEUR
+HG-20797,Batidora de vaso B1200,69.90,2026-08-01,Correos Express
+HG-20798,Batidora de vaso B1200,69.90,2026-08-01,GLS
+HG-20799,Cafetera Expresso 20 bar,129.00,2026-08-01,SEUR
+HG-20800,Robot aspirador R3,249.00,2026-08-01,SEUR
+HG-20801,Batidora de vaso B1200,69.90,2026-08-01,GLS
+HG-20802,Freidora de aire AirFry 5L,89.90,2026-08-01,GLS
+HG-20803,Batidora de vaso B1200,69.90,2026-08-01,GLS
+HG-20804,Batidora de vaso B1200,69.90,2026-08-02,SEUR
+HG-20805,Freidora de aire AirFry 5L,89.90,2026-08-02,SEUR
+HG-20806,Freidora de aire AirFry 5L,89.90,2026-08-02,SEUR
+HG-20807,Freidora de aire AirFry 5L,89.90,2026-08-02,GLS
+HG-20808,Batidora de vaso B1200,69.90,2026-08-02,GLS
+HG-20809,Batidora de vaso B1200,69.90,2026-08-02,GLS
+HG-20810,Cafetera Expresso 20 bar,129.00,2026-08-02,GLS
+HG-20811,Freidora de aire AirFry 5L,89.90,2026-08-02,Correos Express
+HG-20812,Cafetera Expresso 20 bar,129.00,2026-08-02,Correos Express
+HG-20813,Batidora de vaso B1200,69.90,2026-08-02,SEUR
+HG-20814,Freidora de aire AirFry 5L,89.90,2026-08-02,GLS
+HG-20815,Cafetera Expresso 20 bar,129.00,2026-08-02,Correos Express
+HG-20816,Freidora de aire AirFry 5L,89.90,2026-08-02,Correos Express
+HG-20817,Robot aspirador R3,249.00,2026-08-02,SEUR
+HG-20818,Robot aspirador R3,249.00,2026-08-02,Correos Express
+HG-20819,Freidora de aire AirFry 5L,89.90,2026-08-02,SEUR
+HG-20820,Freidora de aire AirFry 5L,89.90,2026-08-02,SEUR
+HG-20821,Freidora de aire AirFry 5L,89.90,2026-08-02,GLS
+HG-20822,Batidora de vaso B1200,69.90,2026-08-03,Correos Express
+HG-20823,Robot aspirador R3,249.00,2026-08-03,SEUR
+HG-20824,Robot aspirador R3,249.00,2026-08-03,SEUR
+HG-20825,Batidora de vaso B1200,69.90,2026-08-03,GLS
+HG-20826,Cafetera Expresso 20 bar,129.00,2026-08-03,SEUR
+HG-20827,Cafetera Expresso 20 bar,129.00,2026-08-03,SEUR
+HG-20828,Freidora de aire AirFry 5L,89.90,2026-08-03,Correos Express
+HG-20829,Robot aspirador R3,249.00,2026-08-03,SEUR
+HG-20830,Cafetera Expresso 20 bar,129.00,2026-08-03,Correos Express
+HG-20831,Robot aspirador R3,249.00,2026-08-03,Correos Express
+HG-20832,Freidora de aire AirFry 5L,89.90,2026-08-03,SEUR
+HG-20833,Freidora de aire AirFry 5L,89.90,2026-08-03,Correos Express
+HG-20834,Cafetera Expresso 20 bar,129.00,2026-08-03,GLS
+HG-20835,Batidora de vaso B1200,69.90,2026-08-03,Correos Express
+HG-20836,Robot aspirador R3,249.00,2026-08-03,Correos Express
+HG-20837,Freidora de aire AirFry 5L,89.90,2026-08-03,GLS
+HG-20838,Freidora de aire AirFry 5L,89.90,2026-08-03,SEUR
+HG-20839,Robot aspirador R3,249.00,2026-08-04,Correos Express
+HG-20840,Freidora de aire AirFry 5L,89.90,2026-08-04,GLS
+HG-20841,Cafetera Expresso 20 bar,129.00,2026-08-04,SEUR
+HG-20842,Freidora de aire AirFry 5L,89.90,2026-08-04,GLS
+HG-20843,Freidora de aire AirFry 5L,89.90,2026-08-04,SEUR
+HG-20844,Robot aspirador R3,249.00,2026-08-04,GLS
+HG-20845,Freidora de aire AirFry 5L,89.90,2026-08-04,SEUR
+HG-20846,Freidora de aire AirFry 5L,89.90,2026-08-04,SEUR
+HG-20847,Batidora de vaso B1200,69.90,2026-08-04,SEUR
+HG-20848,Freidora de aire AirFry 5L,89.90,2026-08-04,Correos Express
+HG-20849,Freidora de aire AirFry 5L,89.90,2026-08-04,Correos Express
+HG-20850,Freidora de aire AirFry 5L,89.90,2026-08-04,Correos Express
+HG-20851,Freidora de aire AirFry 5L,89.90,2026-08-04,Correos Express
+HG-20852,Batidora de vaso B1200,69.90,2026-08-04,SEUR
+HG-20853,Batidora de vaso B1200,69.90,2026-08-05,SEUR
+HG-20854,Freidora de aire AirFry 5L,89.90,2026-08-05,SEUR
+HG-20855,Cafetera Expresso 20 bar,129.00,2026-08-05,SEUR
+HG-20856,Batidora de vaso B1200,69.90,2026-08-05,GLS
+HG-20857,Freidora de aire AirFry 5L,89.90,2026-08-05,GLS
+HG-20858,Freidora de aire AirFry 5L,89.90,2026-08-05,Correos Express
+HG-20859,Batidora de vaso B1200,69.90,2026-08-05,GLS
+HG-20860,Cafetera Expresso 20 bar,129.00,2026-08-05,SEUR
+HG-20861,Freidora de aire AirFry 5L,89.90,2026-08-05,SEUR
+HG-20862,Robot aspirador R3,249.00,2026-08-05,Correos Express
+HG-20863,Robot aspirador R3,249.00,2026-08-05,GLS
+HG-20864,Batidora de vaso B1200,69.90,2026-08-05,SEUR
+HG-20865,Cafetera Expresso 20 bar,129.00,2026-08-05,GLS
+HG-20866,Cafetera Expresso 20 bar,129.00,2026-08-05,GLS
+HG-20867,Cafetera Expresso 20 bar,129.00,2026-08-05,SEUR
+HG-20868,Freidora de aire AirFry 5L,89.90,2026-08-05,SEUR
+HG-20869,Batidora de vaso B1200,69.90,2026-08-05,GLS
+HG-20870,Cafetera Expresso 20 bar,129.00,2026-08-06,GLS
+HG-20871,Freidora de aire AirFry 5L,89.90,2026-08-06,Correos Express
+HG-20872,Freidora de aire AirFry 5L,89.90,2026-08-06,SEUR
+HG-20873,Freidora de aire AirFry 5L,89.90,2026-08-06,SEUR
+HG-20874,Batidora de vaso B1200,69.90,2026-08-06,SEUR
+HG-20875,Robot aspirador R3,249.00,2026-08-06,SEUR
+HG-20876,Robot aspirador R3,249.00,2026-08-06,SEUR
+HG-20877,Robot aspirador R3,249.00,2026-08-06,GLS
+HG-20878,Batidora de vaso B1200,69.90,2026-08-06,SEUR
+HG-20879,Robot aspirador R3,249.00,2026-08-06,Correos Express
+HG-20880,Batidora de vaso B1200,69.90,2026-08-06,Correos Express
+HG-20881,Freidora de aire AirFry 5L,89.90,2026-08-06,SEUR
+HG-20882,Cafetera Expresso 20 bar,129.00,2026-08-06,Correos Express
+HG-20883,Cafetera Expresso 20 bar,129.00,2026-08-06,SEUR
+HG-20884,Freidora de aire AirFry 5L,89.90,2026-08-06,SEUR
+HG-20885,Batidora de vaso B1200,69.90,2026-08-06,SEUR
+HG-20886,Robot aspirador R3,249.00,2026-08-07,Correos Express
+HG-20887,Robot aspirador R3,249.00,2026-08-07,SEUR
+HG-20888,Batidora de vaso B1200,69.90,2026-08-07,GLS
+HG-20889,Robot aspirador R3,249.00,2026-08-07,Correos Express
+HG-20890,Robot aspirador R3,249.00,2026-08-07,SEUR
+HG-20891,Cafetera Expresso 20 bar,129.00,2026-08-07,SEUR
+HG-20892,Batidora de vaso B1200,69.90,2026-08-07,Correos Express
+HG-20893,Batidora de vaso B1200,69.90,2026-08-07,SEUR
+HG-20894,Robot aspirador R3,249.00,2026-08-07,SEUR
+HG-20895,Cafetera Expresso 20 bar,129.00,2026-08-07,GLS
+HG-20896,Cafetera Expresso 20 bar,129.00,2026-08-07,Correos Express
+HG-20897,Freidora de aire AirFry 5L,89.90,2026-08-07,SEUR
+HG-20898,Freidora de aire AirFry 5L,89.90,2026-08-07,SEUR
+HG-20899,Cafetera Expresso 20 bar,129.00,2026-08-07,Correos Express
+HG-20900,Freidora de aire AirFry 5L,89.90,2026-08-07,SEUR
+HG-20901,Freidora de aire AirFry 5L,89.90,2026-08-07,Correos Express
+HG-20902,Batidora de vaso B1200,69.90,2026-08-07,SEUR
+HG-20903,Robot aspirador R3,249.00,2026-08-08,SEUR
+HG-20904,Freidora de aire AirFry 5L,89.90,2026-08-08,Correos Express
+HG-20905,Batidora de vaso B1200,69.90,2026-08-08,GLS
+HG-20906,Robot aspirador R3,249.00,2026-08-08,SEUR
+HG-20907,Freidora de aire AirFry 5L,89.90,2026-08-08,SEUR
+HG-20908,Freidora de aire AirFry 5L,89.90,2026-08-08,GLS
+HG-20909,Batidora de vaso B1200,69.90,2026-08-08,GLS
+HG-20910,Freidora de aire AirFry 5L,89.90,2026-08-08,GLS
+HG-20911,Robot aspirador R3,249.00,2026-08-09,Correos Express
+HG-20912,Cafetera Expresso 20 bar,129.00,2026-08-09,GLS
+HG-20913,Freidora de aire AirFry 5L,89.90,2026-08-09,SEUR
+HG-20914,Freidora de aire AirFry 5L,89.90,2026-08-09,GLS
+HG-20915,Freidora de aire AirFry 5L,89.90,2026-08-09,SEUR
+HG-20916,Batidora de vaso B1200,69.90,2026-08-09,Correos Express
+HG-20917,Freidora de aire AirFry 5L,89.90,2026-08-09,SEUR
+HG-20918,Batidora de vaso B1200,69.90,2026-08-09,GLS
+HG-20919,Cafetera Expresso 20 bar,129.00,2026-08-09,Correos Express
+HG-20920,Cafetera Expresso 20 bar,129.00,2026-08-09,SEUR
+HG-20921,Freidora de aire AirFry 5L,89.90,2026-08-09,SEUR
+HG-20922,Batidora de vaso B1200,69.90,2026-08-09,Correos Express
+HG-20923,Cafetera Expresso 20 bar,129.00,2026-08-09,SEUR
+HG-20924,Freidora de aire AirFry 5L,89.90,2026-08-09,Correos Express
+HG-20925,Freidora de aire AirFry 5L,89.90,2026-08-10,GLS
+HG-20926,Batidora de vaso B1200,69.90,2026-08-10,GLS
+HG-20927,Freidora de aire AirFry 5L,89.90,2026-08-10,SEUR
+HG-20928,Batidora de vaso B1200,69.90,2026-08-10,SEUR
+HG-20929,Robot aspirador R3,249.00,2026-08-10,Correos Express
+HG-20930,Batidora de vaso B1200,69.90,2026-08-10,Correos Express
+HG-20931,Cafetera Expresso 20 bar,129.00,2026-08-10,Correos Express
+HG-20932,Freidora de aire AirFry 5L,89.90,2026-08-10,SEUR
+HG-20933,Cafetera Expresso 20 bar,129.00,2026-08-10,GLS
+HG-20934,Robot aspirador R3,249.00,2026-08-10,GLS
+HG-20935,Robot aspirador R3,249.00,2026-08-10,SEUR
+HG-20936,Robot aspirador R3,249.00,2026-08-10,SEUR
+HG-20937,Freidora de aire AirFry 5L,89.90,2026-08-10,SEUR
+HG-20938,Batidora de vaso B1200,69.90,2026-08-10,Correos Express
+HG-20939,Cafetera Expresso 20 bar,129.00,2026-08-11,SEUR
+HG-20940,Freidora de aire AirFry 5L,89.90,2026-08-11,SEUR
+HG-20941,Freidora de aire AirFry 5L,89.90,2026-08-11,Correos Express
+HG-20942,Batidora de vaso B1200,69.90,2026-08-11,SEUR
+HG-20943,Freidora de aire AirFry 5L,89.90,2026-08-11,GLS
+HG-20944,Cafetera Expresso 20 bar,129.00,2026-08-11,GLS
+HG-20945,Batidora de vaso B1200,69.90,2026-08-11,GLS
+HG-20946,Freidora de aire AirFry 5L,89.90,2026-08-11,Correos Express
+HG-20947,Freidora de aire AirFry 5L,89.90,2026-08-11,SEUR
+HG-20948,Batidora de vaso B1200,69.90,2026-08-11,GLS
+HG-20949,Freidora de aire AirFry 5L,89.90,2026-08-11,Correos Express
+HG-20950,Batidora de vaso B1200,69.90,2026-08-11,SEUR
+HG-20951,Robot aspirador R3,249.00,2026-08-12,GLS
+HG-20952,Robot aspirador R3,249.00,2026-08-12,GLS
+HG-20953,Batidora de vaso B1200,69.90,2026-08-12,SEUR
+HG-20954,Batidora de vaso B1200,69.90,2026-08-12,SEUR
+HG-20955,Cafetera Expresso 20 bar,129.00,2026-08-12,Correos Express
+HG-20956,Freidora de aire AirFry 5L,89.90,2026-08-12,GLS
+HG-20957,Robot aspirador R3,249.00,2026-08-12,Correos Express
+HG-20958,Batidora de vaso B1200,69.90,2026-08-12,SEUR
+HG-20959,Robot aspirador R3,249.00,2026-08-12,SEUR
+HG-20960,Freidora de aire AirFry 5L,89.90,2026-08-13,GLS
+HG-20961,Batidora de vaso B1200,69.90,2026-08-13,GLS
+HG-20962,Batidora de vaso B1200,69.90,2026-08-13,Correos Express
+HG-20963,Cafetera Expresso 20 bar,129.00,2026-08-13,Correos Express
+HG-20964,Freidora de aire AirFry 5L,89.90,2026-08-13,Correos Express
+HG-20965,Batidora de vaso B1200,69.90,2026-08-13,GLS
+HG-20966,Batidora de vaso B1200,69.90,2026-08-13,SEUR
+HG-20967,Freidora de aire AirFry 5L,89.90,2026-08-13,Correos Express
+HG-20968,Freidora de aire AirFry 5L,89.90,2026-08-13,Correos Express
+HG-20969,Freidora de aire AirFry 5L,89.90,2026-08-13,Correos Express
+HG-20970,Robot aspirador R3,249.00,2026-08-13,SEUR
+HG-20971,Freidora de aire AirFry 5L,89.90,2026-08-14,SEUR
+HG-20972,Cafetera Expresso 20 bar,129.00,2026-08-14,GLS
+HG-20973,Batidora de vaso B1200,69.90,2026-08-14,Correos Express
+HG-20974,Freidora de aire AirFry 5L,89.90,2026-08-14,SEUR
+HG-20975,Batidora de vaso B1200,69.90,2026-08-14,Correos Express
+HG-20976,Freidora de aire AirFry 5L,89.90,2026-08-14,SEUR
+HG-20977,Batidora de vaso B1200,69.90,2026-08-14,SEUR
+HG-20978,Robot aspirador R3,249.00,2026-08-14,Correos Express
+HG-20979,Batidora de vaso B1200,69.90,2026-08-14,Correos Express
+HG-20980,Batidora de vaso B1200,69.90,2026-08-14,SEUR
+HG-20981,Robot aspirador R3,249.00,2026-08-14,SEUR
+HG-20982,Batidora de vaso B1200,69.90,2026-08-14,SEUR
+HG-20983,Cafetera Expresso 20 bar,129.00,2026-08-14,Correos Express
+HG-20984,Cafetera Expresso 20 bar,129.00,2026-08-14,SEUR
+HG-20985,Freidora de aire AirFry 5L,89.90,2026-08-14,Correos Express
+HG-20986,Batidora de vaso B1200,69.90,2026-08-14,SEUR
+HG-20987,Robot aspirador R3,249.00,2026-08-15,GLS
+HG-20988,Batidora de vaso B1200,69.90,2026-08-15,Correos Express
+HG-20989,Freidora de aire AirFry 5L,89.90,2026-08-15,GLS
+HG-20990,Cafetera Expresso 20 bar,129.00,2026-08-15,GLS
+HG-20991,Cafetera Expresso 20 bar,129.00,2026-08-15,GLS
+HG-20992,Cafetera Expresso 20 bar,129.00,2026-08-15,GLS
+HG-20993,Cafetera Expresso 20 bar,129.00,2026-08-15,SEUR
+HG-20994,Batidora de vaso B1200,69.90,2026-08-15,GLS
+HG-20995,Batidora de vaso B1200,69.90,2026-08-15,GLS
+HG-20996,Freidora de aire AirFry 5L,89.90,2026-08-15,GLS
+HG-20997,Robot aspirador R3,249.00,2026-08-16,SEUR
+HG-20998,Batidora de vaso B1200,69.90,2026-08-16,GLS
+HG-20999,Freidora de aire AirFry 5L,89.90,2026-08-16,Correos Express
+HG-21000,Cafetera Expresso 20 bar,129.00,2026-08-16,Correos Express
+HG-21001,Cafetera Expresso 20 bar,129.00,2026-08-16,SEUR
+HG-21002,Robot aspirador R3,249.00,2026-08-16,GLS
+HG-21003,Cafetera Expresso 20 bar,129.00,2026-08-16,Correos Express
+HG-21004,Batidora de vaso B1200,69.90,2026-08-16,GLS
+HG-21005,Cafetera Expresso 20 bar,129.00,2026-08-16,Correos Express
+HG-21006,Batidora de vaso B1200,69.90,2026-08-16,SEUR
+HG-21007,Robot aspirador R3,249.00,2026-08-16,GLS
+HG-21008,Batidora de vaso B1200,69.90,2026-08-16,SEUR
+HG-21009,Batidora de vaso B1200,69.90,2026-08-16,SEUR
+HG-21010,Robot aspirador R3,249.00,2026-08-17,SEUR
+HG-21011,Batidora de vaso B1200,69.90,2026-08-17,Correos Express
+HG-21012,Batidora de vaso B1200,69.90,2026-08-17,GLS
+HG-21013,Cafetera Expresso 20 bar,129.00,2026-08-17,SEUR
+HG-21014,Cafetera Expresso 20 bar,129.00,2026-08-17,GLS
+HG-21015,Batidora de vaso B1200,69.90,2026-08-17,SEUR
+HG-21016,Cafetera Expresso 20 bar,129.00,2026-08-17,SEUR
+HG-21017,Cafetera Expresso 20 bar,129.00,2026-08-17,Correos Express
+HG-21018,Batidora de vaso B1200,69.90,2026-08-17,GLS
+HG-21019,Batidora de vaso B1200,69.90,2026-08-17,Correos Express
+HG-21020,Cafetera Expresso 20 bar,129.00,2026-08-17,SEUR
+HG-21021,Cafetera Expresso 20 bar,129.00,2026-08-17,Correos Express
+HG-21022,Batidora de vaso B1200,69.90,2026-08-17,SEUR
+HG-21023,Batidora de vaso B1200,69.90,2026-08-17,SEUR
+HG-21024,Freidora de aire AirFry 5L,89.90,2026-08-18,SEUR
+HG-21025,Freidora de aire AirFry 5L,89.90,2026-08-18,Correos Express
+HG-21026,Batidora de vaso B1200,69.90,2026-08-18,SEUR
+HG-21027,Cafetera Expresso 20 bar,129.00,2026-08-18,SEUR
+HG-21028,Cafetera Expresso 20 bar,129.00,2026-08-18,SEUR
+HG-21029,Robot aspirador R3,249.00,2026-08-18,SEUR
+HG-21030,Robot aspirador R3,249.00,2026-08-18,SEUR
+HG-21031,Robot aspirador R3,249.00,2026-08-18,SEUR
+HG-21032,Freidora de aire AirFry 5L,89.90,2026-08-19,SEUR
+HG-21033,Robot aspirador R3,249.00,2026-08-19,GLS
+HG-21034,Cafetera Expresso 20 bar,129.00,2026-08-19,SEUR
+HG-21035,Robot aspirador R3,249.00,2026-08-19,GLS
+HG-21036,Freidora de aire AirFry 5L,89.90,2026-08-19,SEUR
+HG-21037,Freidora de aire AirFry 5L,89.90,2026-08-19,Correos Express
+HG-21038,Cafetera Expresso 20 bar,129.00,2026-08-19,SEUR
+HG-21039,Robot aspirador R3,249.00,2026-08-19,SEUR
+HG-21040,Freidora de aire AirFry 5L,89.90,2026-08-19,Correos Express
+HG-21041,Cafetera Expresso 20 bar,129.00,2026-08-19,Correos Express
+HG-21042,Robot aspirador R3,249.00,2026-08-20,SEUR
+HG-21043,Robot aspirador R3,249.00,2026-08-20,SEUR
+HG-21044,Freidora de aire AirFry 5L,89.90,2026-08-20,GLS
+HG-21045,Freidora de aire AirFry 5L,89.90,2026-08-20,Correos Express
+HG-21046,Robot aspirador R3,249.00,2026-08-20,Correos Express
+HG-21047,Batidora de vaso B1200,69.90,2026-08-20,SEUR
+HG-21048,Batidora de vaso B1200,69.90,2026-08-20,GLS
+HG-21049,Freidora de aire AirFry 5L,89.90,2026-08-20,Correos Express
+HG-21050,Robot aspirador R3,249.00,2026-08-20,SEUR
+HG-21051,Cafetera Expresso 20 bar,129.00,2026-08-20,GLS
+HG-21052,Freidora de aire AirFry 5L,89.90,2026-08-20,SEUR
+HG-21053,Freidora de aire AirFry 5L,89.90,2026-08-20,SEUR
+HG-21054,Cafetera Expresso 20 bar,129.00,2026-08-20,Correos Express
+HG-21055,Freidora de aire AirFry 5L,89.90,2026-08-20,SEUR
+HG-21056,Cafetera Expresso 20 bar,129.00,2026-08-21,Correos Express
+HG-21057,Freidora de aire AirFry 5L,89.90,2026-08-21,SEUR
+HG-21058,Cafetera Expresso 20 bar,129.00,2026-08-21,Correos Express
+HG-21059,Batidora de vaso B1200,69.90,2026-08-21,Correos Express
+HG-21060,Cafetera Expresso 20 bar,129.00,2026-08-21,GLS
+HG-21061,Freidora de aire AirFry 5L,89.90,2026-08-21,SEUR
+HG-21062,Batidora de vaso B1200,69.90,2026-08-21,Correos Express
+HG-21063,Cafetera Expresso 20 bar,129.00,2026-08-21,SEUR
+HG-21064,Robot aspirador R3,249.00,2026-08-21,GLS
+HG-21065,Cafetera Expresso 20 bar,129.00,2026-08-22,SEUR
+HG-21066,Robot aspirador R3,249.00,2026-08-22,Correos Express
+HG-21067,Batidora de vaso B1200,69.90,2026-08-22,Correos Express
+HG-21068,Freidora de aire AirFry 5L,89.90,2026-08-22,GLS
+HG-21069,Batidora de vaso B1200,69.90,2026-08-22,SEUR
+HG-21070,Batidora de vaso B1200,69.90,2026-08-22,GLS
+HG-21071,Batidora de vaso B1200,69.90,2026-08-22,Correos Express
+HG-21072,Robot aspirador R3,249.00,2026-08-22,SEUR
+HG-21073,Freidora de aire AirFry 5L,89.90,2026-08-22,SEUR
+HG-21074,Cafetera Expresso 20 bar,129.00,2026-08-22,GLS
+HG-21075,Freidora de aire AirFry 5L,89.90,2026-08-22,Correos Express
+HG-21076,Robot aspirador R3,249.00,2026-08-22,SEUR
+HG-21077,Cafetera Expresso 20 bar,129.00,2026-08-22,GLS
+HG-21078,Freidora de aire AirFry 5L,89.90,2026-08-22,Correos Express
+HG-21079,Cafetera Expresso 20 bar,129.00,2026-08-22,GLS
+HG-21080,Cafetera Expresso 20 bar,129.00,2026-08-22,SEUR
+HG-21081,Robot aspirador R3,249.00,2026-08-22,Correos Express
+HG-21082,Batidora de vaso B1200,69.90,2026-08-23,SEUR
+HG-21083,Freidora de aire AirFry 5L,89.90,2026-08-23,SEUR
+HG-21084,Batidora de vaso B1200,69.90,2026-08-23,SEUR
+HG-21085,Freidora de aire AirFry 5L,89.90,2026-08-23,SEUR
+HG-21086,Batidora de vaso B1200,69.90,2026-08-23,SEUR
+HG-21087,Freidora de aire AirFry 5L,89.90,2026-08-23,Correos Express
+HG-21088,Cafetera Expresso 20 bar,129.00,2026-08-23,SEUR
+HG-21089,Freidora de aire AirFry 5L,89.90,2026-08-23,SEUR
+HG-21090,Cafetera Expresso 20 bar,129.00,2026-08-23,GLS
+HG-21091,Freidora de aire AirFry 5L,89.90,2026-08-23,Correos Express
+HG-21092,Robot aspirador R3,249.00,2026-08-23,SEUR
+HG-21093,Batidora de vaso B1200,69.90,2026-08-24,SEUR
+HG-21094,Freidora de aire AirFry 5L,89.90,2026-08-24,SEUR
+HG-21095,Batidora de vaso B1200,69.90,2026-08-24,SEUR
+HG-21096,Robot aspirador R3,249.00,2026-08-24,Correos Express
+HG-21097,Batidora de vaso B1200,69.90,2026-08-24,SEUR
+HG-21098,Freidora de aire AirFry 5L,89.90,2026-08-24,GLS
+HG-21099,Freidora de aire AirFry 5L,89.90,2026-08-24,SEUR
+HG-21100,Robot aspirador R3,249.00,2026-08-24,SEUR
+HG-21101,Robot aspirador R3,249.00,2026-08-24,SEUR
+HG-21102,Batidora de vaso B1200,69.90,2026-08-24,SEUR
+HG-21103,Freidora de aire AirFry 5L,89.90,2026-08-25,SEUR
+HG-21104,Batidora de vaso B1200,69.90,2026-08-25,Correos Express
+HG-21105,Freidora de aire AirFry 5L,89.90,2026-08-25,Correos Express
+HG-21106,Batidora de vaso B1200,69.90,2026-08-25,GLS
+HG-21107,Robot aspirador R3,249.00,2026-08-25,SEUR
+HG-21108,Freidora de aire AirFry 5L,89.90,2026-08-25,Correos Express
+HG-21109,Cafetera Expresso 20 bar,129.00,2026-08-25,SEUR
+HG-21110,Cafetera Expresso 20 bar,129.00,2026-08-25,Correos Express
+HG-21111,Freidora de aire AirFry 5L,89.90,2026-08-25,GLS
+HG-21112,Freidora de aire AirFry 5L,89.90,2026-08-25,GLS
+HG-21113,Freidora de aire AirFry 5L,89.90,2026-08-25,SEUR
+HG-21114,Freidora de aire AirFry 5L,89.90,2026-08-25,SEUR
+HG-21115,Robot aspirador R3,249.00,2026-08-25,GLS
+HG-21116,Freidora de aire AirFry 5L,89.90,2026-08-25,SEUR
+HG-21117,Freidora de aire AirFry 5L,89.90,2026-08-25,SEUR
+HG-21118,Cafetera Expresso 20 bar,129.00,2026-08-26,GLS
+HG-21119,Batidora de vaso B1200,69.90,2026-08-26,SEUR
+HG-21120,Batidora de vaso B1200,69.90,2026-08-26,SEUR
+HG-21121,Cafetera Expresso 20 bar,129.00,2026-08-26,Correos Express
+HG-21122,Robot aspirador R3,249.00,2026-08-26,SEUR
+HG-21123,Batidora de vaso B1200,69.90,2026-08-26,GLS
+HG-21124,Cafetera Expresso 20 bar,129.00,2026-08-26,GLS
+HG-21125,Batidora de vaso B1200,69.90,2026-08-26,SEUR
+HG-21126,Cafetera Expresso 20 bar,129.00,2026-08-26,GLS
+HG-21127,Batidora de vaso B1200,69.90,2026-08-27,SEUR
+HG-21128,Batidora de vaso B1200,69.90,2026-08-27,GLS
+HG-21129,Batidora de vaso B1200,69.90,2026-08-27,GLS
+HG-21130,Freidora de aire AirFry 5L,89.90,2026-08-27,GLS
+HG-21131,Batidora de vaso B1200,69.90,2026-08-27,SEUR
+HG-21132,Robot aspirador R3,249.00,2026-08-27,GLS
+HG-21133,Batidora de vaso B1200,69.90,2026-08-27,SEUR
+HG-21134,Freidora de aire AirFry 5L,89.90,2026-08-27,Correos Express
+HG-21135,Batidora de vaso B1200,69.90,2026-08-27,SEUR
+HG-21136,Robot aspirador R3,249.00,2026-08-27,Correos Express
+HG-21137,Batidora de vaso B1200,69.90,2026-08-27,Correos Express
+HG-21138,Batidora de vaso B1200,69.90,2026-08-27,SEUR
+HG-21139,Batidora de vaso B1200,69.90,2026-08-27,GLS
+HG-21140,Freidora de aire AirFry 5L,89.90,2026-08-28,GLS
+HG-21141,Robot aspirador R3,249.00,2026-08-28,GLS
+HG-21142,Freidora de aire AirFry 5L,89.90,2026-08-28,SEUR
+HG-21143,Cafetera Expresso 20 bar,129.00,2026-08-28,SEUR
+HG-21144,Freidora de aire AirFry 5L,89.90,2026-08-28,Correos Express
+HG-21145,Batidora de vaso B1200,69.90,2026-08-28,Correos Express
+HG-21146,Batidora de vaso B1200,69.90,2026-08-28,Correos Express
+HG-21147,Cafetera Expresso 20 bar,129.00,2026-08-28,GLS
+HG-21148,Freidora de aire AirFry 5L,89.90,2026-08-28,SEUR
+HG-21149,Freidora de aire AirFry 5L,89.90,2026-08-28,SEUR
+HG-21150,Batidora de vaso B1200,69.90,2026-08-28,Correos Express
+HG-21151,Freidora de aire AirFry 5L,89.90,2026-08-28,SEUR
+HG-21152,Cafetera Expresso 20 bar,129.00,2026-08-28,Correos Express
+HG-21153,Freidora de aire AirFry 5L,89.90,2026-08-28,Correos Express
+HG-21154,Freidora de aire AirFry 5L,89.90,2026-08-28,Correos Express
+HG-21155,Robot aspirador R3,249.00,2026-08-28,Correos Express
+HG-21156,Cafetera Expresso 20 bar,129.00,2026-08-28,GLS
+HG-21157,Freidora de aire AirFry 5L,89.90,2026-08-29,GLS
+HG-21158,Batidora de vaso B1200,69.90,2026-08-29,GLS
+HG-21159,Batidora de vaso B1200,69.90,2026-08-29,Correos Express
+HG-21160,Cafetera Expresso 20 bar,129.00,2026-08-29,GLS
+HG-21161,Cafetera Expresso 20 bar,129.00,2026-08-29,GLS
+HG-21162,Cafetera Expresso 20 bar,129.00,2026-08-29,SEUR
+HG-21163,Cafetera Expresso 20 bar,129.00,2026-08-29,Correos Express
+HG-21164,Freidora de aire AirFry 5L,89.90,2026-08-29,Correos Express
+HG-21165,Cafetera Expresso 20 bar,129.00,2026-08-29,SEUR
+HG-21166,Freidora de aire AirFry 5L,89.90,2026-08-30,GLS
+HG-21167,Robot aspirador R3,249.00,2026-08-30,SEUR
+HG-21168,Robot aspirador R3,249.00,2026-08-30,GLS
+HG-21169,Cafetera Expresso 20 bar,129.00,2026-08-30,SEUR
+HG-21170,Freidora de aire AirFry 5L,89.90,2026-08-30,SEUR
+HG-21171,Batidora de vaso B1200,69.90,2026-08-30,GLS
+HG-21172,Batidora de vaso B1200,69.90,2026-08-30,GLS
+HG-21173,Batidora de vaso B1200,69.90,2026-08-30,Correos Express
+HG-21174,Robot aspirador R3,249.00,2026-08-31,Correos Express
+HG-21175,Cafetera Expresso 20 bar,129.00,2026-08-31,Correos Express
+HG-21176,Batidora de vaso B1200,69.90,2026-08-31,GLS
+HG-21177,Robot aspirador R3,249.00,2026-08-31,SEUR
+HG-21178,Freidora de aire AirFry 5L,89.90,2026-08-31,Correos Express
+HG-21179,Batidora de vaso B1200,69.90,2026-08-31,SEUR
+HG-21180,Freidora de aire AirFry 5L,89.90,2026-08-31,Correos Express
+HG-21181,Batidora de vaso B1200,69.90,2026-08-31,GLS
+HG-21182,Cafetera Expresso 20 bar,129.00,2026-08-31,SEUR
+HG-21183,Cafetera Expresso 20 bar,129.00,2026-08-31,Correos Express
+HG-21184,Robot aspirador R3,249.00,2026-08-31,GLS
+HG-21185,Cafetera Expresso 20 bar,129.00,2026-08-31,Correos Express
+HG-21186,Freidora de aire AirFry 5L,89.90,2026-09-01,Correos Express
+HG-21187,Freidora de aire AirFry 5L,89.90,2026-09-01,Correos Express
+HG-21188,Freidora de aire AirFry 5L,89.90,2026-09-01,SEUR
+HG-21189,Batidora de vaso B1200,69.90,2026-09-01,Correos Express
+HG-21190,Freidora de aire AirFry 5L,89.90,2026-09-01,SEUR
+HG-21191,Cafetera Expresso 20 bar,129.00,2026-09-01,SEUR
+HG-21192,Batidora de vaso B1200,69.90,2026-09-01,GLS
+HG-21193,Robot aspirador R3,249.00,2026-09-01,Correos Express
+HG-21194,Freidora de aire AirFry 5L,89.90,2026-09-01,SEUR
+HG-21195,Robot aspirador R3,249.00,2026-09-01,Correos Express
+HG-21196,Robot aspirador R3,249.00,2026-09-01,Correos Express
+HG-21197,Batidora de vaso B1200,69.90,2026-09-01,GLS
+HG-21198,Freidora de aire AirFry 5L,89.90,2026-09-01,SEUR
+HG-21199,Batidora de vaso B1200,69.90,2026-09-01,SEUR
+HG-21200,Batidora de vaso B1200,69.90,2026-09-01,SEUR
+HG-21201,Robot aspirador R3,249.00,2026-09-02,Correos Express
+HG-21202,Batidora de vaso B1200,69.90,2026-09-02,SEUR
+HG-21203,Freidora de aire AirFry 5L,89.90,2026-09-02,SEUR
+HG-21204,Freidora de aire AirFry 5L,89.90,2026-09-02,GLS
+HG-21205,Batidora de vaso B1200,69.90,2026-09-02,SEUR
+HG-21206,Batidora de vaso B1200,69.90,2026-09-02,Correos Express
+HG-21207,Freidora de aire AirFry 5L,89.90,2026-09-02,GLS
+HG-21208,Batidora de vaso B1200,69.90,2026-09-02,GLS
+HG-21209,Freidora de aire AirFry 5L,89.90,2026-09-02,SEUR
+HG-21210,Cafetera Expresso 20 bar,129.00,2026-09-02,SEUR
+HG-21211,Batidora de vaso B1200,69.90,2026-09-02,SEUR
+HG-21212,Robot aspirador R3,249.00,2026-09-02,GLS
+HG-21213,Freidora de aire AirFry 5L,89.90,2026-09-03,SEUR
+HG-21214,Batidora de vaso B1200,69.90,2026-09-03,Correos Express
+HG-21215,Cafetera Expresso 20 bar,129.00,2026-09-03,SEUR
+HG-21216,Cafetera Expresso 20 bar,129.00,2026-09-03,SEUR
+HG-21217,Cafetera Expresso 20 bar,129.00,2026-09-03,Correos Express
+HG-21218,Freidora de aire AirFry 5L,89.90,2026-09-03,GLS
+HG-21219,Freidora de aire AirFry 5L,89.90,2026-09-03,GLS
+HG-21220,Freidora de aire AirFry 5L,89.90,2026-09-03,SEUR
+HG-21221,Cafetera Expresso 20 bar,129.00,2026-09-03,GLS
+HG-21222,Freidora de aire AirFry 5L,89.90,2026-09-04,SEUR
+HG-21223,Batidora de vaso B1200,69.90,2026-09-04,SEUR
+HG-21224,Robot aspirador R3,249.00,2026-09-04,SEUR
+HG-21225,Robot aspirador R3,249.00,2026-09-04,Correos Express
+HG-21226,Cafetera Expresso 20 bar,129.00,2026-09-04,SEUR
+HG-21227,Batidora de vaso B1200,69.90,2026-09-04,SEUR
+HG-21228,Robot aspirador R3,249.00,2026-09-04,GLS
+HG-21229,Cafetera Expresso 20 bar,129.00,2026-09-04,GLS
+HG-21230,Robot aspirador R3,249.00,2026-09-04,GLS
+HG-21231,Cafetera Expresso 20 bar,129.00,2026-09-04,SEUR
+HG-21232,Cafetera Expresso 20 bar,129.00,2026-09-04,SEUR
+HG-21233,Robot aspirador R3,249.00,2026-09-04,SEUR
+HG-21234,Batidora de vaso B1200,69.90,2026-09-04,SEUR
+HG-21235,Freidora de aire AirFry 5L,89.90,2026-09-04,GLS
+HG-21236,Batidora de vaso B1200,69.90,2026-09-04,SEUR
+HG-21237,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21238,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21239,Batidora de vaso B1200,69.90,2026-09-05,SEUR
+HG-21240,Cafetera Expresso 20 bar,129.00,2026-09-05,SEUR
+HG-21241,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21242,Freidora de aire AirFry 5L,89.90,2026-09-05,GLS
+HG-21243,Robot aspirador R3,249.00,2026-09-05,Correos Express
+HG-21244,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21245,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21246,Robot aspirador R3,249.00,2026-09-05,GLS
+HG-21247,Freidora de aire AirFry 5L,89.90,2026-09-05,GLS
+HG-21248,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21249,Freidora de aire AirFry 5L,89.90,2026-09-05,Correos Express
+HG-21250,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21251,Freidora de aire AirFry 5L,89.90,2026-09-05,SEUR
+HG-21252,Freidora de aire AirFry 5L,89.90,2026-09-05,GLS
+HG-21253,Freidora de aire AirFry 5L,89.90,2026-09-05,GLS
+HG-21254,Robot aspirador R3,249.00,2026-09-05,Correos Express
+HG-21255,Freidora de aire AirFry 5L,89.90,2026-09-06,GLS
+HG-21256,Cafetera Expresso 20 bar,129.00,2026-09-06,SEUR
+HG-21257,Freidora de aire AirFry 5L,89.90,2026-09-06,SEUR
+HG-21258,Cafetera Expresso 20 bar,129.00,2026-09-06,SEUR
+HG-21259,Freidora de aire AirFry 5L,89.90,2026-09-06,Correos Express
+HG-21260,Batidora de vaso B1200,69.90,2026-09-06,Correos Express
+HG-21261,Freidora de aire AirFry 5L,89.90,2026-09-06,Correos Express
+HG-21262,Robot aspirador R3,249.00,2026-09-06,GLS
+HG-21263,Freidora de aire AirFry 5L,89.90,2026-09-06,GLS
+HG-21264,Cafetera Expresso 20 bar,129.00,2026-09-06,SEUR
+HG-21265,Freidora de aire AirFry 5L,89.90,2026-09-06,SEUR
+HG-21266,Robot aspirador R3,249.00,2026-09-06,SEUR
+HG-21267,Freidora de aire AirFry 5L,89.90,2026-09-07,SEUR
+HG-21268,Cafetera Expresso 20 bar,129.00,2026-09-07,GLS
+HG-21269,Freidora de aire AirFry 5L,89.90,2026-09-07,SEUR
+HG-21270,Batidora de vaso B1200,69.90,2026-09-07,SEUR
+HG-21271,Freidora de aire AirFry 5L,89.90,2026-09-07,GLS
+HG-21272,Cafetera Expresso 20 bar,129.00,2026-09-07,GLS
+HG-21273,Batidora de vaso B1200,69.90,2026-09-07,GLS
+HG-21274,Freidora de aire AirFry 5L,89.90,2026-09-07,SEUR
+HG-21275,Cafetera Expresso 20 bar,129.00,2026-09-08,Correos Express
+HG-21276,Batidora de vaso B1200,69.90,2026-09-08,Correos Express
+HG-21277,Cafetera Expresso 20 bar,129.00,2026-09-08,GLS
+HG-21278,Batidora de vaso B1200,69.90,2026-09-08,Correos Express
+HG-21279,Cafetera Expresso 20 bar,129.00,2026-09-08,SEUR
+HG-21280,Freidora de aire AirFry 5L,89.90,2026-09-08,SEUR
+HG-21281,Cafetera Expresso 20 bar,129.00,2026-09-08,SEUR
+HG-21282,Freidora de aire AirFry 5L,89.90,2026-09-08,SEUR
+HG-21283,Cafetera Expresso 20 bar,129.00,2026-09-08,Correos Express
+HG-21284,Batidora de vaso B1200,69.90,2026-09-08,Correos Express
+HG-21285,Freidora de aire AirFry 5L,89.90,2026-09-08,Correos Express
+HG-21286,Robot aspirador R3,249.00,2026-09-08,Correos Express
+HG-21287,Robot aspirador R3,249.00,2026-09-08,SEUR
+HG-21288,Freidora de aire AirFry 5L,89.90,2026-09-08,SEUR
+HG-21289,Freidora de aire AirFry 5L,89.90,2026-09-09,Correos Express
+HG-21290,Freidora de aire AirFry 5L,89.90,2026-09-09,SEUR
+HG-21291,Freidora de aire AirFry 5L,89.90,2026-09-09,Correos Express
+HG-21292,Freidora de aire AirFry 5L,89.90,2026-09-09,GLS
+HG-21293,Robot aspirador R3,249.00,2026-09-09,SEUR
+HG-21294,Cafetera Expresso 20 bar,129.00,2026-09-09,GLS
+HG-21295,Cafetera Expresso 20 bar,129.00,2026-09-09,SEUR
+HG-21296,Freidora de aire AirFry 5L,89.90,2026-09-09,Correos Express
+HG-21297,Cafetera Expresso 20 bar,129.00,2026-09-09,GLS
+HG-21298,Robot aspirador R3,249.00,2026-09-09,SEUR
+HG-21299,Robot aspirador R3,249.00,2026-09-09,GLS
+HG-21300,Cafetera Expresso 20 bar,129.00,2026-09-09,Correos Express
+HG-21301,Cafetera Expresso 20 bar,129.00,2026-09-09,SEUR
+HG-21302,Batidora de vaso B1200,69.90,2026-09-09,SEUR
+HG-21303,Robot aspirador R3,249.00,2026-09-09,Correos Express
+HG-21304,Batidora de vaso B1200,69.90,2026-09-10,Correos Express
+HG-21305,Freidora de aire AirFry 5L,89.90,2026-09-10,SEUR
+HG-21306,Freidora de aire AirFry 5L,89.90,2026-09-10,GLS
+HG-21307,Batidora de vaso B1200,69.90,2026-09-10,GLS
+HG-21308,Batidora de vaso B1200,69.90,2026-09-10,GLS
+HG-21309,Batidora de vaso B1200,69.90,2026-09-10,SEUR
+HG-21310,Freidora de aire AirFry 5L,89.90,2026-09-10,Correos Express
+HG-21311,Robot aspirador R3,249.00,2026-09-10,GLS
+HG-21312,Freidora de aire AirFry 5L,89.90,2026-09-10,SEUR
+HG-21313,Freidora de aire AirFry 5L,89.90,2026-09-10,SEUR
+HG-21314,Freidora de aire AirFry 5L,89.90,2026-09-10,SEUR
+HG-21315,Robot aspirador R3,249.00,2026-09-10,Correos Express
+HG-21316,Batidora de vaso B1200,69.90,2026-09-10,GLS
+HG-21317,Freidora de aire AirFry 5L,89.90,2026-09-10,Correos Express
+HG-21318,Robot aspirador R3,249.00,2026-09-11,Correos Express
+HG-21319,Robot aspirador R3,249.00,2026-09-11,GLS
+HG-21320,Cafetera Expresso 20 bar,129.00,2026-09-11,SEUR
+HG-21321,Freidora de aire AirFry 5L,89.90,2026-09-11,Correos Express
+HG-21322,Cafetera Expresso 20 bar,129.00,2026-09-11,SEUR
+HG-21323,Batidora de vaso B1200,69.90,2026-09-11,GLS
+HG-21324,Freidora de aire AirFry 5L,89.90,2026-09-11,SEUR
+HG-21325,Robot aspirador R3,249.00,2026-09-11,GLS
+HG-21326,Robot aspirador R3,249.00,2026-09-11,SEUR
+HG-21327,Cafetera Expresso 20 bar,129.00,2026-09-11,Correos Express
+HG-21328,Robot aspirador R3,249.00,2026-09-11,GLS
+HG-21329,Cafetera Expresso 20 bar,129.00,2026-09-11,SEUR
+HG-21330,Freidora de aire AirFry 5L,89.90,2026-09-11,GLS
+HG-21331,Freidora de aire AirFry 5L,89.90,2026-09-11,SEUR
+HG-21332,Robot aspirador R3,249.00,2026-09-11,GLS
+HG-21333,Batidora de vaso B1200,69.90,2026-09-12,GLS
+HG-21334,Freidora de aire AirFry 5L,89.90,2026-09-12,Correos Express
+HG-21335,Robot aspirador R3,249.00,2026-09-12,GLS
+HG-21336,Cafetera Expresso 20 bar,129.00,2026-09-12,SEUR
+HG-21337,Cafetera Expresso 20 bar,129.00,2026-09-12,GLS
+HG-21338,Freidora de aire AirFry 5L,89.90,2026-09-12,GLS
+HG-21339,Freidora de aire AirFry 5L,89.90,2026-09-12,SEUR
+HG-21340,Freidora de aire AirFry 5L,89.90,2026-09-12,GLS
+HG-21341,Robot aspirador R3,249.00,2026-09-12,GLS
+HG-21342,Cafetera Expresso 20 bar,129.00,2026-09-12,SEUR
+HG-21343,Freidora de aire AirFry 5L,89.90,2026-09-12,GLS
+HG-21344,Freidora de aire AirFry 5L,89.90,2026-09-12,GLS
+HG-21345,Freidora de aire AirFry 5L,89.90,2026-09-12,SEUR
+HG-21346,Freidora de aire AirFry 5L,89.90,2026-09-12,SEUR
+HG-21347,Freidora de aire AirFry 5L,89.90,2026-09-12,SEUR
+HG-21348,Cafetera Expresso 20 bar,129.00,2026-09-12,SEUR
+HG-21349,Cafetera Expresso 20 bar,129.00,2026-09-12,GLS
+HG-21350,Batidora de vaso B1200,69.90,2026-09-13,SEUR
+HG-21351,Freidora de aire AirFry 5L,89.90,2026-09-13,SEUR
+HG-21352,Freidora de aire AirFry 5L,89.90,2026-09-13,SEUR
+HG-21353,Freidora de aire AirFry 5L,89.90,2026-09-13,GLS
+HG-21354,Freidora de aire AirFry 5L,89.90,2026-09-13,SEUR
+HG-21355,Freidora de aire AirFry 5L,89.90,2026-09-13,Correos Express
+HG-21356,Batidora de vaso B1200,69.90,2026-09-13,SEUR
+HG-21357,Robot aspirador R3,249.00,2026-09-13,SEUR
+HG-21358,Batidora de vaso B1200,69.90,2026-09-13,GLS
+HG-21359,Batidora de vaso B1200,69.90,2026-09-13,SEUR
+HG-21360,Robot aspirador R3,249.00,2026-09-13,SEUR
+HG-21361,Freidora de aire AirFry 5L,89.90,2026-09-13,GLS
+HG-21362,Freidora de aire AirFry 5L,89.90,2026-09-13,Correos Express
+HG-21363,Freidora de aire AirFry 5L,89.90,2026-09-13,SEUR
+HG-21364,Freidora de aire AirFry 5L,89.90,2026-09-13,Correos Express
+HG-21365,Robot aspirador R3,249.00,2026-09-14,GLS
+HG-21366,Freidora de aire AirFry 5L,89.90,2026-09-14,SEUR
+HG-21367,Batidora de vaso B1200,69.90,2026-09-14,SEUR
+HG-21368,Batidora de vaso B1200,69.90,2026-09-14,SEUR
+HG-21369,Cafetera Expresso 20 bar,129.00,2026-09-14,SEUR
+HG-21370,Cafetera Expresso 20 bar,129.00,2026-09-14,Correos Express
+HG-21371,Freidora de aire AirFry 5L,89.90,2026-09-14,GLS
+HG-21372,Robot aspirador R3,249.00,2026-09-14,GLS
+HG-21373,Freidora de aire AirFry 5L,89.90,2026-09-14,SEUR
+HG-21374,Freidora de aire AirFry 5L,89.90,2026-09-14,SEUR
+HG-21375,Cafetera Expresso 20 bar,129.00,2026-09-14,SEUR
+HG-21376,Freidora de aire AirFry 5L,89.90,2026-09-14,GLS
+HG-21377,Freidora de aire AirFry 5L,89.90,2026-09-14,SEUR
+HG-21378,Batidora de vaso B1200,69.90,2026-09-14,Correos Express
+HG-21379,Robot aspirador R3,249.00,2026-09-14,SEUR
+HG-21380,Freidora de aire AirFry 5L,89.90,2026-09-14,SEUR
+HG-21381,Batidora de vaso B1200,69.90,2026-09-15,SEUR
+HG-21382,Cafetera Expresso 20 bar,129.00,2026-09-15,GLS
+HG-21383,Batidora de vaso B1200,69.90,2026-09-15,GLS
+HG-21384,Freidora de aire AirFry 5L,89.90,2026-09-15,GLS
+HG-21385,Batidora de vaso B1200,69.90,2026-09-15,Correos Express
+HG-21386,Robot aspirador R3,249.00,2026-09-15,Correos Express
+HG-21387,Batidora de vaso B1200,69.90,2026-09-15,Correos Express
+HG-21388,Batidora de vaso B1200,69.90,2026-09-15,Correos Express
+HG-21389,Freidora de aire AirFry 5L,89.90,2026-09-15,Correos Express
+HG-21390,Freidora de aire AirFry 5L,89.90,2026-09-15,Correos Express
+HG-21391,Freidora de aire AirFry 5L,89.90,2026-09-15,GLS
+HG-21392,Batidora de vaso B1200,69.90,2026-09-15,GLS
+HG-21393,Robot aspirador R3,249.00,2026-09-16,SEUR
+HG-21394,Cafetera Expresso 20 bar,129.00,2026-09-16,Correos Express
+HG-21395,Cafetera Expresso 20 bar,129.00,2026-09-16,Correos Express
+HG-21396,Freidora de aire AirFry 5L,89.90,2026-09-16,Correos Express
+HG-21397,Batidora de vaso B1200,69.90,2026-09-16,GLS
+HG-21398,Robot aspirador R3,249.00,2026-09-16,Correos Express
+HG-21399,Robot aspirador R3,249.00,2026-09-16,SEUR
+HG-21400,Cafetera Expresso 20 bar,129.00,2026-09-16,Correos Express
+HG-21401,Freidora de aire AirFry 5L,89.90,2026-09-16,Correos Express
+HG-21402,Freidora de aire AirFry 5L,89.90,2026-09-16,Correos Express
+HG-21403,Batidora de vaso B1200,69.90,2026-09-16,GLS
+HG-21404,Cafetera Expresso 20 bar,129.00,2026-09-16,Correos Express
+HG-21405,Robot aspirador R3,249.00,2026-09-16,SEUR
+HG-21406,Freidora de aire AirFry 5L,89.90,2026-09-16,Correos Express
+HG-21407,Batidora de vaso B1200,69.90,2026-09-17,GLS
+HG-21408,Freidora de aire AirFry 5L,89.90,2026-09-17,Correos Express
+HG-21409,Batidora de vaso B1200,69.90,2026-09-17,Correos Express
+HG-21410,Freidora de aire AirFry 5L,89.90,2026-09-17,GLS
+HG-21411,Cafetera Expresso 20 bar,129.00,2026-09-17,Correos Express
+HG-21412,Freidora de aire AirFry 5L,89.90,2026-09-17,SEUR
+HG-21413,Batidora de vaso B1200,69.90,2026-09-17,GLS
+HG-21414,Freidora de aire AirFry 5L,89.90,2026-09-17,Correos Express
+HG-21415,Cafetera Expresso 20 bar,129.00,2026-09-18,Correos Express
+HG-21416,Cafetera Expresso 20 bar,129.00,2026-09-18,GLS
+HG-21417,Batidora de vaso B1200,69.90,2026-09-18,SEUR
+HG-21418,Batidora de vaso B1200,69.90,2026-09-18,SEUR
+HG-21419,Robot aspirador R3,249.00,2026-09-18,GLS
+HG-21420,Robot aspirador R3,249.00,2026-09-18,Correos Express
+HG-21421,Batidora de vaso B1200,69.90,2026-09-18,Correos Express
+HG-21422,Freidora de aire AirFry 5L,89.90,2026-09-18,SEUR
+HG-21423,Batidora de vaso B1200,69.90,2026-09-18,GLS
+HG-21424,Freidora de aire AirFry 5L,89.90,2026-09-18,Correos Express
+HG-21425,Batidora de vaso B1200,69.90,2026-09-19,Correos Express
+HG-21426,Freidora de aire AirFry 5L,89.90,2026-09-19,GLS
+HG-21427,Freidora de aire AirFry 5L,89.90,2026-09-19,SEUR
+HG-21428,Freidora de aire AirFry 5L,89.90,2026-09-19,SEUR
+HG-21429,Batidora de vaso B1200,69.90,2026-09-19,Correos Express
+HG-21430,Freidora de aire AirFry 5L,89.90,2026-09-19,SEUR
+HG-21431,Cafetera Expresso 20 bar,129.00,2026-09-19,Correos Express
+HG-21432,Batidora de vaso B1200,69.90,2026-09-19,SEUR
+HG-21433,Robot aspirador R3,249.00,2026-09-19,GLS
+HG-21434,Freidora de aire AirFry 5L,89.90,2026-09-20,SEUR
+HG-21435,Robot aspirador R3,249.00,2026-09-20,SEUR
+HG-21436,Batidora de vaso B1200,69.90,2026-09-20,GLS
+HG-21437,Freidora de aire AirFry 5L,89.90,2026-09-20,Correos Express
+HG-21438,Freidora de aire AirFry 5L,89.90,2026-09-20,GLS
+HG-21439,Robot aspirador R3,249.00,2026-09-20,SEUR
+HG-21440,Freidora de aire AirFry 5L,89.90,2026-09-20,GLS
+HG-21441,Robot aspirador R3,249.00,2026-09-20,SEUR
+HG-21442,Cafetera Expresso 20 bar,129.00,2026-09-20,SEUR
+HG-21443,Cafetera Expresso 20 bar,129.00,2026-09-20,GLS
+HG-21444,Freidora de aire AirFry 5L,89.90,2026-09-20,GLS
+HG-21445,Robot aspirador R3,249.00,2026-09-20,GLS
+HG-21446,Batidora de vaso B1200,69.90,2026-09-20,SEUR
+HG-21447,Freidora de aire AirFry 5L,89.90,2026-09-20,Correos Express
+HG-21448,Freidora de aire AirFry 5L,89.90,2026-09-20,Correos Express
+HG-21449,Freidora de aire AirFry 5L,89.90,2026-09-20,SEUR
+HG-21450,Batidora de vaso B1200,69.90,2026-09-21,SEUR
+HG-21451,Freidora de aire AirFry 5L,89.90,2026-09-21,Correos Express
+HG-21452,Freidora de aire AirFry 5L,89.90,2026-09-21,GLS
+HG-21453,Cafetera Expresso 20 bar,129.00,2026-09-21,GLS
+HG-21454,Batidora de vaso B1200,69.90,2026-09-21,GLS
+HG-21455,Freidora de aire AirFry 5L,89.90,2026-09-21,GLS
+HG-21456,Batidora de vaso B1200,69.90,2026-09-21,SEUR
+HG-21457,Cafetera Expresso 20 bar,129.00,2026-09-21,GLS
+HG-21458,Cafetera Expresso 20 bar,129.00,2026-09-21,SEUR
+HG-21459,Robot aspirador R3,249.00,2026-09-21,GLS
+HG-21460,Robot aspirador R3,249.00,2026-09-21,SEUR
+HG-21461,Freidora de aire AirFry 5L,89.90,2026-09-22,SEUR
+HG-21462,Robot aspirador R3,249.00,2026-09-22,SEUR
+HG-21463,Batidora de vaso B1200,69.90,2026-09-22,Correos Express
+HG-21464,Freidora de aire AirFry 5L,89.90,2026-09-22,SEUR
+HG-21465,Batidora de vaso B1200,69.90,2026-09-22,GLS
+HG-21466,Freidora de aire AirFry 5L,89.90,2026-09-22,SEUR
+HG-21467,Cafetera Expresso 20 bar,129.00,2026-09-22,SEUR
+HG-21468,Robot aspirador R3,249.00,2026-09-22,Correos Express
+HG-21469,Freidora de aire AirFry 5L,89.90,2026-09-22,Correos Express
+HG-21470,Freidora de aire AirFry 5L,89.90,2026-09-22,SEUR
+HG-21471,Batidora de vaso B1200,69.90,2026-09-22,Correos Express
+HG-21472,Batidora de vaso B1200,69.90,2026-09-22,Correos Express
+HG-21473,Robot aspirador R3,249.00,2026-09-23,SEUR
+HG-21474,Batidora de vaso B1200,69.90,2026-09-23,SEUR
+HG-21475,Robot aspirador R3,249.00,2026-09-23,SEUR
+HG-21476,Batidora de vaso B1200,69.90,2026-09-23,SEUR
+HG-21477,Batidora de vaso B1200,69.90,2026-09-23,SEUR
+HG-21478,Cafetera Expresso 20 bar,129.00,2026-09-23,SEUR
+HG-21479,Robot aspirador R3,249.00,2026-09-23,SEUR
+HG-21480,Batidora de vaso B1200,69.90,2026-09-23,SEUR
+HG-21481,Batidora de vaso B1200,69.90,2026-09-23,Correos Express
+HG-21482,Batidora de vaso B1200,69.90,2026-09-23,GLS
+HG-21483,Freidora de aire AirFry 5L,89.90,2026-09-24,SEUR
+HG-21484,Robot aspirador R3,249.00,2026-09-24,SEUR
+HG-21485,Batidora de vaso B1200,69.90,2026-09-24,SEUR
+HG-21486,Freidora de aire AirFry 5L,89.90,2026-09-24,Correos Express
+HG-21487,Robot aspirador R3,249.00,2026-09-24,Correos Express
+HG-21488,Cafetera Expresso 20 bar,129.00,2026-09-24,Correos Express
+HG-21489,Cafetera Expresso 20 bar,129.00,2026-09-24,Correos Express
+HG-21490,Freidora de aire AirFry 5L,89.90,2026-09-24,Correos Express
+HG-21491,Batidora de vaso B1200,69.90,2026-09-25,GLS
+HG-21492,Robot aspirador R3,249.00,2026-09-25,GLS
+HG-21493,Freidora de aire AirFry 5L,89.90,2026-09-25,SEUR
+HG-21494,Freidora de aire AirFry 5L,89.90,2026-09-25,Correos Express
+HG-21495,Batidora de vaso B1200,69.90,2026-09-25,SEUR
+HG-21496,Batidora de vaso B1200,69.90,2026-09-25,GLS
+HG-21497,Freidora de aire AirFry 5L,89.90,2026-09-25,Correos Express
+HG-21498,Batidora de vaso B1200,69.90,2026-09-25,SEUR
+HG-21499,Cafetera Expresso 20 bar,129.00,2026-09-25,SEUR
+HG-21500,Cafetera Expresso 20 bar,129.00,2026-09-25,SEUR
+HG-21501,Batidora de vaso B1200,69.90,2026-09-25,SEUR
+HG-21502,Freidora de aire AirFry 5L,89.90,2026-09-25,Correos Express
+HG-21503,Freidora de aire AirFry 5L,89.90,2026-09-25,Correos Express
+HG-21504,Freidora de aire AirFry 5L,89.90,2026-09-25,SEUR
+HG-21505,Cafetera Expresso 20 bar,129.00,2026-09-25,Correos Express
+HG-21506,Robot aspirador R3,249.00,2026-09-25,GLS
+HG-21507,Freidora de aire AirFry 5L,89.90,2026-09-25,SEUR
+HG-21508,Cafetera Expresso 20 bar,129.00,2026-09-26,SEUR
+HG-21509,Cafetera Expresso 20 bar,129.00,2026-09-26,Correos Express
+HG-21510,Batidora de vaso B1200,69.90,2026-09-26,GLS
+HG-21511,Batidora de vaso B1200,69.90,2026-09-26,SEUR
+HG-21512,Cafetera Expresso 20 bar,129.00,2026-09-26,SEUR
+HG-21513,Robot aspirador R3,249.00,2026-09-26,Correos Express
+HG-21514,Freidora de aire AirFry 5L,89.90,2026-09-26,Correos Express
+HG-21515,Batidora de vaso B1200,69.90,2026-09-26,SEUR
+HG-21516,Robot aspirador R3,249.00,2026-09-26,SEUR
+HG-21517,Robot aspirador R3,249.00,2026-09-26,SEUR
+HG-21518,Cafetera Expresso 20 bar,129.00,2026-09-26,SEUR
+HG-21519,Robot aspirador R3,249.00,2026-09-27,SEUR
+HG-21520,Batidora de vaso B1200,69.90,2026-09-27,GLS
+HG-21521,Cafetera Expresso 20 bar,129.00,2026-09-27,SEUR
+HG-21522,Batidora de vaso B1200,69.90,2026-09-27,SEUR
+HG-21523,Cafetera Expresso 20 bar,129.00,2026-09-27,Correos Express
+HG-21524,Cafetera Expresso 20 bar,129.00,2026-09-27,Correos Express
+HG-21525,Freidora de aire AirFry 5L,89.90,2026-09-27,SEUR
+HG-21526,Robot aspirador R3,249.00,2026-09-27,Correos Express
+HG-21527,Cafetera Expresso 20 bar,129.00,2026-09-27,SEUR
+HG-21528,Cafetera Expresso 20 bar,129.00,2026-09-27,Correos Express
+HG-21529,Batidora de vaso B1200,69.90,2026-09-27,GLS
+HG-21530,Cafetera Expresso 20 bar,129.00,2026-09-27,GLS
+HG-21531,Freidora de aire AirFry 5L,89.90,2026-09-28,GLS
+HG-21532,Freidora de aire AirFry 5L,89.90,2026-09-28,GLS
+HG-21533,Robot aspirador R3,249.00,2026-09-28,Correos Express
+HG-21534,Freidora de aire AirFry 5L,89.90,2026-09-28,SEUR
+HG-21535,Batidora de vaso B1200,69.90,2026-09-28,SEUR
+HG-21536,Cafetera Expresso 20 bar,129.00,2026-09-28,Correos Express
+HG-21537,Cafetera Expresso 20 bar,129.00,2026-09-28,SEUR
+HG-21538,Freidora de aire AirFry 5L,89.90,2026-09-28,Correos Express
+HG-21539,Freidora de aire AirFry 5L,89.90,2026-09-28,GLS
+HG-21540,Batidora de vaso B1200,69.90,2026-09-28,Correos Express
+HG-21541,Freidora de aire AirFry 5L,89.90,2026-09-29,GLS
+HG-21542,Freidora de aire AirFry 5L,89.90,2026-09-29,GLS
+HG-21543,Robot aspirador R3,249.00,2026-09-29,SEUR
+HG-21544,Robot aspirador R3,249.00,2026-09-29,SEUR
+HG-21545,Freidora de aire AirFry 5L,89.90,2026-09-29,Correos Express
+HG-21546,Batidora de vaso B1200,69.90,2026-09-29,GLS
+HG-21547,Robot aspirador R3,249.00,2026-09-29,Correos Express
+HG-21548,Freidora de aire AirFry 5L,89.90,2026-09-29,SEUR
+HG-21549,Batidora de vaso B1200,69.90,2026-09-29,GLS
+HG-21550,Batidora de vaso B1200,69.90,2026-09-29,Correos Express
+HG-21551,Freidora de aire AirFry 5L,89.90,2026-09-29,SEUR
+HG-21552,Batidora de vaso B1200,69.90,2026-09-29,SEUR
+HG-21553,Robot aspirador R3,249.00,2026-09-29,GLS
+HG-21554,Cafetera Expresso 20 bar,129.00,2026-09-29,GLS
+HG-21555,Robot aspirador R3,249.00,2026-09-29,SEUR
+HG-21556,Freidora de aire AirFry 5L,89.90,2026-09-29,Correos Express
+HG-21557,Cafetera Expresso 20 bar,129.00,2026-09-29,SEUR
+HG-21558,Cafetera Expresso 20 bar,129.00,2026-09-30,SEUR
+HG-21559,Robot aspirador R3,249.00,2026-09-30,Correos Express
+HG-21560,Batidora de vaso B1200,69.90,2026-09-30,SEUR
+HG-21561,Freidora de aire AirFry 5L,89.90,2026-09-30,SEUR
+HG-21562,Batidora de vaso B1200,69.90,2026-09-30,SEUR
+HG-21563,Cafetera Expresso 20 bar,129.00,2026-09-30,GLS
+HG-21564,Robot aspirador R3,249.00,2026-09-30,Correos Express
+HG-21565,Cafetera Expresso 20 bar,129.00,2026-09-30,SEUR
+HG-21566,Freidora de aire AirFry 5L,89.90,2026-09-30,SEUR
+HG-21567,Cafetera Expresso 20 bar,129.00,2026-09-30,SEUR
+HG-21568,Batidora de vaso B1200,69.90,2026-09-30,SEUR
+HG-21569,Cafetera Expresso 20 bar,129.00,2026-09-30,Correos Express
+HG-21570,Batidora de vaso B1200,69.90,2026-09-30,SEUR
+HG-21571,Batidora de vaso B1200,69.90,2026-09-30,SEUR
+HG-21572,Freidora de aire AirFry 5L,89.90,2026-09-30,SEUR
+HG-21573,Batidora de vaso B1200,69.90,2026-09-30,SEUR
+HG-21574,Batidora de vaso B1200,69.90,2026-09-30,Correos Express
+HG-21575,Cafetera Expresso 20 bar,129.00,2026-10-01,SEUR
+HG-21576,Batidora de vaso B1200,69.90,2026-10-01,GLS
+HG-21577,Robot aspirador R3,249.00,2026-10-01,GLS
+HG-21578,Freidora de aire AirFry 5L,89.90,2026-10-01,SEUR
+HG-21579,Batidora de vaso B1200,69.90,2026-10-01,SEUR
+HG-21580,Robot aspirador R3,249.00,2026-10-01,SEUR
+HG-21581,Cafetera Expresso 20 bar,129.00,2026-10-01,GLS
+HG-21582,Cafetera Expresso 20 bar,129.00,2026-10-01,GLS
+HG-21583,Freidora de aire AirFry 5L,89.90,2026-10-01,GLS
+HG-21584,Batidora de vaso B1200,69.90,2026-10-01,SEUR
+HG-21585,Cafetera Expresso 20 bar,129.00,2026-10-01,GLS
+HG-21586,Robot aspirador R3,249.00,2026-10-01,Correos Express
+HG-21587,Cafetera Expresso 20 bar,129.00,2026-10-01,SEUR
+HG-21588,Batidora de vaso B1200,69.90,2026-10-01,SEUR
+HG-21589,Freidora de aire AirFry 5L,89.90,2026-10-01,GLS
+HG-21590,Freidora de aire AirFry 5L,89.90,2026-10-02,Correos Express
+HG-21591,Freidora de aire AirFry 5L,89.90,2026-10-02,GLS
+HG-21592,Robot aspirador R3,249.00,2026-10-02,SEUR
+HG-21593,Freidora de aire AirFry 5L,89.90,2026-10-02,GLS
+HG-21594,Batidora de vaso B1200,69.90,2026-10-02,Correos Express
+HG-21595,Batidora de vaso B1200,69.90,2026-10-02,GLS
+HG-21596,Batidora de vaso B1200,69.90,2026-10-02,SEUR
+HG-21597,Batidora de vaso B1200,69.90,2026-10-02,SEUR
+HG-21598,Cafetera Expresso 20 bar,129.00,2026-10-02,SEUR
+HG-21599,Robot aspirador R3,249.00,2026-10-02,Correos Express
+HG-21600,Robot aspirador R3,249.00,2026-10-02,Correos Express
+HG-21601,Cafetera Expresso 20 bar,129.00,2026-10-02,SEUR
+HG-21602,Cafetera Expresso 20 bar,129.00,2026-10-02,GLS
+HG-21603,Freidora de aire AirFry 5L,89.90,2026-10-02,Correos Express
+HG-21604,Cafetera Expresso 20 bar,129.00,2026-10-02,SEUR
+HG-21605,Cafetera Expresso 20 bar,129.00,2026-10-03,SEUR
+HG-21606,Batidora de vaso B1200,69.90,2026-10-03,GLS
+HG-21607,Freidora de aire AirFry 5L,89.90,2026-10-03,SEUR
+HG-21608,Batidora de vaso B1200,69.90,2026-10-03,GLS
+HG-21609,Freidora de aire AirFry 5L,89.90,2026-10-03,SEUR
+HG-21610,Freidora de aire AirFry 5L,89.90,2026-10-03,SEUR
+HG-21611,Freidora de aire AirFry 5L,89.90,2026-10-03,GLS
+HG-21612,Cafetera Expresso 20 bar,129.00,2026-10-03,SEUR
+HG-21613,Robot aspirador R3,249.00,2026-10-03,SEUR
+HG-21614,Freidora de aire AirFry 5L,89.90,2026-10-03,SEUR
+HG-21615,Batidora de vaso B1200,69.90,2026-10-04,GLS
+HG-21616,Robot aspirador R3,249.00,2026-10-04,GLS
+HG-21617,Batidora de vaso B1200,69.90,2026-10-04,Correos Express
+HG-21618,Batidora de vaso B1200,69.90,2026-10-04,SEUR
+HG-21619,Robot aspirador R3,249.00,2026-10-04,SEUR
+HG-21620,Batidora de vaso B1200,69.90,2026-10-04,Correos Express
+HG-21621,Freidora de aire AirFry 5L,89.90,2026-10-04,SEUR
+HG-21622,Robot aspirador R3,249.00,2026-10-04,SEUR
+HG-21623,Freidora de aire AirFry 5L,89.90,2026-10-04,SEUR
+HG-21624,Robot aspirador R3,249.00,2026-10-04,GLS
+HG-21625,Robot aspirador R3,249.00,2026-10-04,SEUR
+HG-21626,Cafetera Expresso 20 bar,129.00,2026-10-04,GLS
+HG-21627,Cafetera Expresso 20 bar,129.00,2026-10-04,SEUR
+HG-21628,Freidora de aire AirFry 5L,89.90,2026-10-04,SEUR
+HG-21629,Cafetera Expresso 20 bar,129.00,2026-10-04,SEUR
+HG-21630,Freidora de aire AirFry 5L,89.90,2026-10-04,SEUR
+HG-21631,Freidora de aire AirFry 5L,89.90,2026-10-05,Correos Express
+HG-21632,Cafetera Expresso 20 bar,129.00,2026-10-05,SEUR
+HG-21633,Batidora de vaso B1200,69.90,2026-10-05,SEUR
+HG-21634,Batidora de vaso B1200,69.90,2026-10-05,SEUR
+HG-21635,Cafetera Expresso 20 bar,129.00,2026-10-05,GLS
+HG-21636,Freidora de aire AirFry 5L,89.90,2026-10-05,SEUR
+HG-21637,Robot aspirador R3,249.00,2026-10-05,Correos Express
+HG-21638,Cafetera Expresso 20 bar,129.00,2026-10-05,GLS
+HG-21639,Freidora de aire AirFry 5L,89.90,2026-10-05,SEUR
+HG-21640,Batidora de vaso B1200,69.90,2026-10-06,GLS
+HG-21641,Freidora de aire AirFry 5L,89.90,2026-10-06,SEUR
+HG-21642,Batidora de vaso B1200,69.90,2026-10-06,Correos Express
+HG-21643,Freidora de aire AirFry 5L,89.90,2026-10-06,SEUR
+HG-21644,Batidora de vaso B1200,69.90,2026-10-06,SEUR
+HG-21645,Freidora de aire AirFry 5L,89.90,2026-10-06,GLS
+HG-21646,Batidora de vaso B1200,69.90,2026-10-06,Correos Express
+HG-21647,Freidora de aire AirFry 5L,89.90,2026-10-06,SEUR
+HG-21648,Robot aspirador R3,249.00,2026-10-06,SEUR
+HG-21649,Batidora de vaso B1200,69.90,2026-10-06,SEUR
+HG-21650,Batidora de vaso B1200,69.90,2026-10-06,GLS
+HG-21651,Freidora de aire AirFry 5L,89.90,2026-10-06,SEUR
+HG-21652,Batidora de vaso B1200,69.90,2026-10-06,SEUR
+HG-21653,Cafetera Expresso 20 bar,129.00,2026-10-06,Correos Express
+HG-21654,Freidora de aire AirFry 5L,89.90,2026-10-06,Correos Express
+HG-21655,Freidora de aire AirFry 5L,89.90,2026-10-07,SEUR
+HG-21656,Batidora de vaso B1200,69.90,2026-10-07,Correos Express
+HG-21657,Robot aspirador R3,249.00,2026-10-07,SEUR
+HG-21658,Batidora de vaso B1200,69.90,2026-10-07,GLS
+HG-21659,Robot aspirador R3,249.00,2026-10-07,SEUR
+HG-21660,Freidora de aire AirFry 5L,89.90,2026-10-07,Correos Express
+HG-21661,Batidora de vaso B1200,69.90,2026-10-07,SEUR
+HG-21662,Freidora de aire AirFry 5L,89.90,2026-10-07,Correos Express
+HG-21663,Cafetera Expresso 20 bar,129.00,2026-10-07,GLS
+HG-21664,Cafetera Expresso 20 bar,129.00,2026-10-07,SEUR
+HG-21665,Robot aspirador R3,249.00,2026-10-08,Correos Express
+HG-21666,Batidora de vaso B1200,69.90,2026-10-08,SEUR
+HG-21667,Freidora de aire AirFry 5L,89.90,2026-10-08,GLS
+HG-21668,Cafetera Expresso 20 bar,129.00,2026-10-08,Correos Express
+HG-21669,Robot aspirador R3,249.00,2026-10-08,SEUR
+HG-21670,Cafetera Expresso 20 bar,129.00,2026-10-08,GLS
+HG-21671,Robot aspirador R3,249.00,2026-10-08,GLS
+HG-21672,Freidora de aire AirFry 5L,89.90,2026-10-08,SEUR
+HG-21673,Robot aspirador R3,249.00,2026-10-08,Correos Express
+HG-21674,Cafetera Expresso 20 bar,129.00,2026-10-08,Correos Express
+HG-21675,Batidora de vaso B1200,69.90,2026-10-08,Correos Express
+HG-21676,Freidora de aire AirFry 5L,89.90,2026-10-08,Correos Express
+HG-21677,Freidora de aire AirFry 5L,89.90,2026-10-08,GLS
+HG-21678,Robot aspirador R3,249.00,2026-10-09,GLS
+HG-21679,Freidora de aire AirFry 5L,89.90,2026-10-09,Correos Express
+HG-21680,Robot aspirador R3,249.00,2026-10-09,GLS
+HG-21681,Robot aspirador R3,249.00,2026-10-09,GLS
+HG-21682,Robot aspirador R3,249.00,2026-10-09,SEUR
+HG-21683,Batidora de vaso B1200,69.90,2026-10-09,SEUR
+HG-21684,Cafetera Expresso 20 bar,129.00,2026-10-09,SEUR
+HG-21685,Freidora de aire AirFry 5L,89.90,2026-10-09,SEUR
+HG-21686,Batidora de vaso B1200,69.90,2026-10-09,SEUR
+HG-21687,Robot aspirador R3,249.00,2026-10-09,SEUR
+HG-21688,Batidora de vaso B1200,69.90,2026-10-09,Correos Express
+HG-21689,Freidora de aire AirFry 5L,89.90,2026-10-09,Correos Express
+HG-21690,Cafetera Expresso 20 bar,129.00,2026-10-09,GLS
+HG-21691,Robot aspirador R3,249.00,2026-10-09,GLS
+HG-21692,Freidora de aire AirFry 5L,89.90,2026-10-09,Correos Express
+HG-21693,Cafetera Expresso 20 bar,129.00,2026-10-09,SEUR
+HG-21694,Batidora de vaso B1200,69.90,2026-10-09,Correos Express
+HG-21695,Robot aspirador R3,249.00,2026-10-10,SEUR
+HG-21696,Cafetera Expresso 20 bar,129.00,2026-10-10,Correos Express
+HG-21697,Batidora de vaso B1200,69.90,2026-10-10,Correos Express
+HG-21698,Freidora de aire AirFry 5L,89.90,2026-10-10,SEUR
+HG-21699,Robot aspirador R3,249.00,2026-10-10,SEUR
+HG-21700,Cafetera Expresso 20 bar,129.00,2026-10-10,Correos Express
+HG-21701,Cafetera Expresso 20 bar,129.00,2026-10-10,Correos Express
+HG-21702,Freidora de aire AirFry 5L,89.90,2026-10-10,SEUR
+HG-21703,Batidora de vaso B1200,69.90,2026-10-10,Correos Express
+HG-21704,Freidora de aire AirFry 5L,89.90,2026-10-10,Correos Express
+HG-21705,Freidora de aire AirFry 5L,89.90,2026-10-10,GLS
+HG-21706,Cafetera Expresso 20 bar,129.00,2026-10-10,SEUR
+HG-21707,Freidora de aire AirFry 5L,89.90,2026-10-10,SEUR
+HG-21708,Freidora de aire AirFry 5L,89.90,2026-10-10,SEUR
+HG-21709,Freidora de aire AirFry 5L,89.90,2026-10-11,GLS
+HG-21710,Freidora de aire AirFry 5L,89.90,2026-10-11,GLS
+HG-21711,Batidora de vaso B1200,69.90,2026-10-11,SEUR
+HG-21712,Cafetera Expresso 20 bar,129.00,2026-10-11,SEUR
+HG-21713,Robot aspirador R3,249.00,2026-10-11,SEUR
+HG-21714,Robot aspirador R3,249.00,2026-10-11,SEUR
+HG-21715,Robot aspirador R3,249.00,2026-10-11,SEUR
+HG-21716,Robot aspirador R3,249.00,2026-10-11,SEUR
+HG-21717,Freidora de aire AirFry 5L,89.90,2026-10-11,GLS
+HG-21718,Freidora de aire AirFry 5L,89.90,2026-10-11,SEUR
+HG-21719,Freidora de aire AirFry 5L,89.90,2026-10-11,SEUR
+HG-21720,Cafetera Expresso 20 bar,129.00,2026-10-11,Correos Express
+HG-21721,Robot aspirador R3,249.00,2026-10-11,SEUR
+HG-21722,Cafetera Expresso 20 bar,129.00,2026-10-11,GLS
+HG-21723,Batidora de vaso B1200,69.90,2026-10-11,SEUR
+HG-21724,Cafetera Expresso 20 bar,129.00,2026-10-11,GLS
+HG-21725,Cafetera Expresso 20 bar,129.00,2026-10-12,SEUR
+HG-21726,Freidora de aire AirFry 5L,89.90,2026-10-12,SEUR
+HG-21727,Batidora de vaso B1200,69.90,2026-10-12,Correos Express
+HG-21728,Cafetera Expresso 20 bar,129.00,2026-10-12,SEUR
+HG-21729,Cafetera Expresso 20 bar,129.00,2026-10-12,GLS
+HG-21730,Robot aspirador R3,249.00,2026-10-12,SEUR
+HG-21731,Freidora de aire AirFry 5L,89.90,2026-10-12,SEUR
+HG-21732,Batidora de vaso B1200,69.90,2026-10-12,GLS
+HG-21733,Cafetera Expresso 20 bar,129.00,2026-10-12,SEUR
+HG-21734,Robot aspirador R3,249.00,2026-10-12,Correos Express
+HG-21735,Freidora de aire AirFry 5L,89.90,2026-10-12,SEUR
+HG-21736,Robot aspirador R3,249.00,2026-10-12,SEUR
+HG-21737,Robot aspirador R3,249.00,2026-10-12,Correos Express
+HG-21738,Freidora de aire AirFry 5L,89.90,2026-10-12,SEUR
+HG-21739,Batidora de vaso B1200,69.90,2026-10-13,Correos Express
+HG-21740,Freidora de aire AirFry 5L,89.90,2026-10-13,Correos Express
+HG-21741,Cafetera Expresso 20 bar,129.00,2026-10-13,GLS
+HG-21742,Freidora de aire AirFry 5L,89.90,2026-10-13,Correos Express
+HG-21743,Freidora de aire AirFry 5L,89.90,2026-10-13,SEUR
+HG-21744,Robot aspirador R3,249.00,2026-10-13,Correos Express
+HG-21745,Batidora de vaso B1200,69.90,2026-10-13,SEUR
+HG-21746,Batidora de vaso B1200,69.90,2026-10-13,GLS
+HG-21747,Freidora de aire AirFry 5L,89.90,2026-10-13,Correos Express
+HG-21748,Freidora de aire AirFry 5L,89.90,2026-10-13,GLS
+HG-21749,Cafetera Expresso 20 bar,129.00,2026-10-14,Correos Express
+HG-21750,Freidora de aire AirFry 5L,89.90,2026-10-14,Correos Express
+HG-21751,Batidora de vaso B1200,69.90,2026-10-14,SEUR
+HG-21752,Cafetera Expresso 20 bar,129.00,2026-10-14,Correos Express
+HG-21753,Robot aspirador R3,249.00,2026-10-14,GLS
+HG-21754,Batidora de vaso B1200,69.90,2026-10-14,GLS
+HG-21755,Freidora de aire AirFry 5L,89.90,2026-10-14,Correos Express
+HG-21756,Batidora de vaso B1200,69.90,2026-10-14,Correos Express
+HG-21757,Freidora de aire AirFry 5L,89.90,2026-10-14,Correos Express
+HG-21758,Robot aspirador R3,249.00,2026-10-14,SEUR
+HG-21759,Batidora de vaso B1200,69.90,2026-10-14,Correos Express
+HG-21760,Cafetera Expresso 20 bar,129.00,2026-10-15,SEUR
+HG-21761,Freidora de aire AirFry 5L,89.90,2026-10-15,SEUR
+HG-21762,Freidora de aire AirFry 5L,89.90,2026-10-15,GLS
+HG-21763,Freidora de aire AirFry 5L,89.90,2026-10-15,SEUR
+HG-21764,Robot aspirador R3,249.00,2026-10-15,Correos Express
+HG-21765,Freidora de aire AirFry 5L,89.90,2026-10-15,Correos Express
+HG-21766,Freidora de aire AirFry 5L,89.90,2026-10-15,SEUR
+HG-21767,Robot aspirador R3,249.00,2026-10-15,GLS
+HG-21768,Batidora de vaso B1200,69.90,2026-10-15,SEUR
+HG-21769,Batidora de vaso B1200,69.90,2026-10-15,GLS
+HG-21770,Freidora de aire AirFry 5L,89.90,2026-10-15,Correos Express
+HG-21771,Batidora de vaso B1200,69.90,2026-10-15,Correos Express
+HG-21772,Batidora de vaso B1200,69.90,2026-10-15,SEUR
+HG-21773,Freidora de aire AirFry 5L,89.90,2026-10-15,GLS
+HG-21774,Robot aspirador R3,249.00,2026-10-15,SEUR
+HG-21775,Batidora de vaso B1200,69.90,2026-10-15,SEUR
+HG-21776,Robot aspirador R3,249.00,2026-10-15,Correos Express
+HG-21777,Freidora de aire AirFry 5L,89.90,2026-10-15,GLS
+HG-21778,Cafetera Expresso 20 bar,129.00,2026-10-16,SEUR
+HG-21779,Cafetera Expresso 20 bar,129.00,2026-10-16,GLS
+HG-21780,Batidora de vaso B1200,69.90,2026-10-16,SEUR
+HG-21781,Cafetera Expresso 20 bar,129.00,2026-10-16,GLS
+HG-21782,Freidora de aire AirFry 5L,89.90,2026-10-16,GLS
+HG-21783,Freidora de aire AirFry 5L,89.90,2026-10-16,Correos Express
+HG-21784,Cafetera Expresso 20 bar,129.00,2026-10-16,SEUR
+HG-21785,Freidora de aire AirFry 5L,89.90,2026-10-16,GLS
+HG-21786,Freidora de aire AirFry 5L,89.90,2026-10-16,Correos Express
+HG-21787,Batidora de vaso B1200,69.90,2026-10-16,Correos Express
+HG-21788,Robot aspirador R3,249.00,2026-10-16,SEUR
+HG-21789,Freidora de aire AirFry 5L,89.90,2026-10-16,Correos Express
+HG-21790,Cafetera Expresso 20 bar,129.00,2026-10-16,Correos Express
+HG-21791,Freidora de aire AirFry 5L,89.90,2026-10-16,Correos Express
+HG-21792,Freidora de aire AirFry 5L,89.90,2026-10-16,Correos Express
+HG-21793,Cafetera Expresso 20 bar,129.00,2026-10-16,SEUR
+HG-21794,Batidora de vaso B1200,69.90,2026-10-16,SEUR
+HG-21795,Cafetera Expresso 20 bar,129.00,2026-10-16,SEUR
+HG-21796,Freidora de aire AirFry 5L,89.90,2026-10-17,SEUR
+HG-21797,Robot aspirador R3,249.00,2026-10-17,Correos Express
+HG-21798,Cafetera Expresso 20 bar,129.00,2026-10-17,SEUR
+HG-21799,Batidora de vaso B1200,69.90,2026-10-17,SEUR
+HG-21800,Batidora de vaso B1200,69.90,2026-10-17,SEUR
+HG-21801,Freidora de aire AirFry 5L,89.90,2026-10-17,SEUR
+HG-21802,Cafetera Expresso 20 bar,129.00,2026-10-17,SEUR
+HG-21803,Freidora de aire AirFry 5L,89.90,2026-10-17,SEUR
+HG-21804,Robot aspirador R3,249.00,2026-10-17,Correos Express
+HG-21805,Freidora de aire AirFry 5L,89.90,2026-10-17,Correos Express
+HG-21806,Freidora de aire AirFry 5L,89.90,2026-10-17,Correos Express
+HG-21807,Cafetera Expresso 20 bar,129.00,2026-10-17,SEUR
+HG-21808,Batidora de vaso B1200,69.90,2026-10-17,GLS
+HG-21809,Robot aspirador R3,249.00,2026-10-17,SEUR
+HG-21810,Cafetera Expresso 20 bar,129.00,2026-10-17,SEUR
+HG-21811,Robot aspirador R3,249.00,2026-10-17,SEUR
+HG-21812,Batidora de vaso B1200,69.90,2026-10-17,GLS
+HG-21813,Cafetera Expresso 20 bar,129.00,2026-10-18,SEUR
+HG-21814,Batidora de vaso B1200,69.90,2026-10-18,Correos Express
+HG-21815,Robot aspirador R3,249.00,2026-10-18,GLS
+HG-21816,Batidora de vaso B1200,69.90,2026-10-18,SEUR
+HG-21817,Batidora de vaso B1200,69.90,2026-10-18,SEUR
+HG-21818,Robot aspirador R3,249.00,2026-10-18,GLS
+HG-21819,Robot aspirador R3,249.00,2026-10-18,GLS
+HG-21820,Freidora de aire AirFry 5L,89.90,2026-10-18,Correos Express
+HG-21821,Robot aspirador R3,249.00,2026-10-18,SEUR
+HG-21822,Cafetera Expresso 20 bar,129.00,2026-10-19,Correos Express
+HG-21823,Cafetera Expresso 20 bar,129.00,2026-10-19,Correos Express
+HG-21824,Batidora de vaso B1200,69.90,2026-10-19,SEUR
+HG-21825,Batidora de vaso B1200,69.90,2026-10-19,SEUR
+HG-21826,Freidora de aire AirFry 5L,89.90,2026-10-19,SEUR
+HG-21827,Cafetera Expresso 20 bar,129.00,2026-10-19,GLS
+HG-21828,Freidora de aire AirFry 5L,89.90,2026-10-19,SEUR
+HG-21829,Cafetera Expresso 20 bar,129.00,2026-10-19,Correos Express
+HG-21830,Cafetera Expresso 20 bar,129.00,2026-10-20,SEUR
+HG-21831,Robot aspirador R3,249.00,2026-10-20,SEUR
+HG-21832,Cafetera Expresso 20 bar,129.00,2026-10-20,SEUR
+HG-21833,Cafetera Expresso 20 bar,129.00,2026-10-20,Correos Express
+HG-21834,Freidora de aire AirFry 5L,89.90,2026-10-20,GLS
+HG-21835,Cafetera Expresso 20 bar,129.00,2026-10-20,SEUR
+HG-21836,Freidora de aire AirFry 5L,89.90,2026-10-20,SEUR
+HG-21837,Freidora de aire AirFry 5L,89.90,2026-10-20,GLS
+HG-21838,Robot aspirador R3,249.00,2026-10-20,SEUR
+HG-21839,Robot aspirador R3,249.00,2026-10-20,Correos Express
+HG-21840,Robot aspirador R3,249.00,2026-10-20,Correos Express
+HG-21841,Freidora de aire AirFry 5L,89.90,2026-10-20,Correos Express
+HG-21842,Batidora de vaso B1200,69.90,2026-10-20,GLS
+HG-21843,Batidora de vaso B1200,69.90,2026-10-20,SEUR
+HG-21844,Batidora de vaso B1200,69.90,2026-10-20,GLS
+HG-21845,Batidora de vaso B1200,69.90,2026-10-21,SEUR
+HG-21846,Batidora de vaso B1200,69.90,2026-10-21,SEUR
+HG-21847,Batidora de vaso B1200,69.90,2026-10-21,GLS
+HG-21848,Robot aspirador R3,249.00,2026-10-21,Correos Express
+HG-21849,Batidora de vaso B1200,69.90,2026-10-21,GLS
+HG-21850,Batidora de vaso B1200,69.90,2026-10-21,Correos Express
+HG-21851,Batidora de vaso B1200,69.90,2026-10-21,SEUR
+HG-21852,Robot aspirador R3,249.00,2026-10-21,Correos Express
+HG-21853,Cafetera Expresso 20 bar,129.00,2026-10-21,GLS
+HG-21854,Cafetera Expresso 20 bar,129.00,2026-10-21,GLS
+HG-21855,Cafetera Expresso 20 bar,129.00,2026-10-22,Correos Express
+HG-21856,Freidora de aire AirFry 5L,89.90,2026-10-22,SEUR
+HG-21857,Freidora de aire AirFry 5L,89.90,2026-10-22,SEUR
+HG-21858,Freidora de aire AirFry 5L,89.90,2026-10-22,SEUR
+HG-21859,Robot aspirador R3,249.00,2026-10-22,Correos Express
+HG-21860,Freidora de aire AirFry 5L,89.90,2026-10-22,GLS
+HG-21861,Freidora de aire AirFry 5L,89.90,2026-10-22,SEUR
+HG-21862,Freidora de aire AirFry 5L,89.90,2026-10-22,Correos Express
+HG-21863,Freidora de aire AirFry 5L,89.90,2026-10-22,Correos Express
+HG-21864,Robot aspirador R3,249.00,2026-10-22,Correos Express
+HG-21865,Cafetera Expresso 20 bar,129.00,2026-10-22,SEUR
+HG-21866,Batidora de vaso B1200,69.90,2026-10-22,GLS
+HG-21867,Freidora de aire AirFry 5L,89.90,2026-10-22,Correos Express
+HG-21868,Batidora de vaso B1200,69.90,2026-10-22,GLS
+HG-21869,Batidora de vaso B1200,69.90,2026-10-23,SEUR
+HG-21870,Freidora de aire AirFry 5L,89.90,2026-10-23,Correos Express
+HG-21871,Freidora de aire AirFry 5L,89.90,2026-10-23,SEUR
+HG-21872,Cafetera Expresso 20 bar,129.00,2026-10-23,Correos Express
+HG-21873,Freidora de aire AirFry 5L,89.90,2026-10-23,Correos Express
+HG-21874,Batidora de vaso B1200,69.90,2026-10-23,SEUR
+HG-21875,Freidora de aire AirFry 5L,89.90,2026-10-23,SEUR
+HG-21876,Robot aspirador R3,249.00,2026-10-23,GLS
+HG-21877,Batidora de vaso B1200,69.90,2026-10-23,SEUR
+HG-21878,Batidora de vaso B1200,69.90,2026-10-23,SEUR
+HG-21879,Freidora de aire AirFry 5L,89.90,2026-10-24,Correos Express
+HG-21880,Robot aspirador R3,249.00,2026-10-24,SEUR
+HG-21881,Robot aspirador R3,249.00,2026-10-24,GLS
+HG-21882,Cafetera Expresso 20 bar,129.00,2026-10-24,SEUR
+HG-21883,Freidora de aire AirFry 5L,89.90,2026-10-24,Correos Express
+HG-21884,Robot aspirador R3,249.00,2026-10-24,SEUR
+HG-21885,Freidora de aire AirFry 5L,89.90,2026-10-24,SEUR
+HG-21886,Robot aspirador R3,249.00,2026-10-24,SEUR
+HG-21887,Robot aspirador R3,249.00,2026-10-24,Correos Express
+HG-21888,Freidora de aire AirFry 5L,89.90,2026-10-24,SEUR
+HG-21889,Cafetera Expresso 20 bar,129.00,2026-10-24,Correos Express
+HG-21890,Batidora de vaso B1200,69.90,2026-10-24,GLS
+HG-21891,Cafetera Expresso 20 bar,129.00,2026-10-24,SEUR
+HG-21892,Freidora de aire AirFry 5L,89.90,2026-10-24,SEUR
+HG-21893,Robot aspirador R3,249.00,2026-10-24,SEUR
+HG-21894,Batidora de vaso B1200,69.90,2026-10-24,Correos Express
+HG-21895,Batidora de vaso B1200,69.90,2026-10-24,SEUR
+HG-21896,Freidora de aire AirFry 5L,89.90,2026-10-24,SEUR
+HG-21897,Freidora de aire AirFry 5L,89.90,2026-10-25,SEUR
+HG-21898,Cafetera Expresso 20 bar,129.00,2026-10-25,GLS
+HG-21899,Cafetera Expresso 20 bar,129.00,2026-10-25,Correos Express
+HG-21900,Batidora de vaso B1200,69.90,2026-10-25,GLS
+HG-21901,Freidora de aire AirFry 5L,89.90,2026-10-25,Correos Express
+HG-21902,Freidora de aire AirFry 5L,89.90,2026-10-25,GLS
+HG-21903,Batidora de vaso B1200,69.90,2026-10-25,SEUR
+HG-21904,Robot aspirador R3,249.00,2026-10-25,SEUR
+HG-21905,Batidora de vaso B1200,69.90,2026-10-25,GLS
+HG-21906,Cafetera Expresso 20 bar,129.00,2026-10-25,GLS
+HG-21907,Cafetera Expresso 20 bar,129.00,2026-10-25,SEUR
+HG-21908,Batidora de vaso B1200,69.90,2026-10-25,SEUR
+HG-21909,Batidora de vaso B1200,69.90,2026-10-25,Correos Express
+HG-21910,Cafetera Expresso 20 bar,129.00,2026-10-25,GLS
+HG-21911,Batidora de vaso B1200,69.90,2026-10-26,SEUR
+HG-21912,Batidora de vaso B1200,69.90,2026-10-26,Correos Express
+HG-21913,Cafetera Expresso 20 bar,129.00,2026-10-26,SEUR
+HG-21914,Freidora de aire AirFry 5L,89.90,2026-10-26,SEUR
+HG-21915,Robot aspirador R3,249.00,2026-10-26,GLS
+HG-21916,Batidora de vaso B1200,69.90,2026-10-26,GLS
+HG-21917,Robot aspirador R3,249.00,2026-10-26,SEUR
+HG-21918,Robot aspirador R3,249.00,2026-10-26,SEUR
+HG-21919,Freidora de aire AirFry 5L,89.90,2026-10-26,SEUR
+HG-21920,Cafetera Expresso 20 bar,129.00,2026-10-26,GLS
+HG-21921,Batidora de vaso B1200,69.90,2026-10-26,SEUR
+HG-21922,Freidora de aire AirFry 5L,89.90,2026-10-26,Correos Express
+HG-21923,Robot aspirador R3,249.00,2026-10-26,SEUR
+HG-21924,Freidora de aire AirFry 5L,89.90,2026-10-26,Correos Express
+HG-21925,Freidora de aire AirFry 5L,89.90,2026-10-26,GLS
+HG-21926,Freidora de aire AirFry 5L,89.90,2026-10-26,Correos Express
+HG-21927,Cafetera Expresso 20 bar,129.00,2026-10-26,SEUR
+HG-21928,Robot aspirador R3,249.00,2026-10-26,GLS
+HG-21929,Batidora de vaso B1200,69.90,2026-10-27,Correos Express
+HG-21930,Cafetera Expresso 20 bar,129.00,2026-10-27,Correos Express
+HG-21931,Cafetera Expresso 20 bar,129.00,2026-10-27,GLS
+HG-21932,Batidora de vaso B1200,69.90,2026-10-27,SEUR
+HG-21933,Robot aspirador R3,249.00,2026-10-27,Correos Express
+HG-21934,Freidora de aire AirFry 5L,89.90,2026-10-27,Correos Express
+HG-21935,Cafetera Expresso 20 bar,129.00,2026-10-27,GLS
+HG-21936,Robot aspirador R3,249.00,2026-10-27,SEUR
+HG-21937,Batidora de vaso B1200,69.90,2026-10-27,GLS
+HG-21938,Cafetera Expresso 20 bar,129.00,2026-10-27,SEUR
+HG-21939,Freidora de aire AirFry 5L,89.90,2026-10-27,Correos Express
+HG-21940,Freidora de aire AirFry 5L,89.90,2026-10-27,SEUR
+HG-21941,Freidora de aire AirFry 5L,89.90,2026-10-27,Correos Express
+HG-21942,Cafetera Expresso 20 bar,129.00,2026-10-27,SEUR
+HG-21943,Freidora de aire AirFry 5L,89.90,2026-10-28,Correos Express
+HG-21944,Freidora de aire AirFry 5L,89.90,2026-10-28,Correos Express
+HG-21945,Batidora de vaso B1200,69.90,2026-10-28,SEUR
+HG-21946,Freidora de aire AirFry 5L,89.90,2026-10-28,SEUR
+HG-21947,Freidora de aire AirFry 5L,89.90,2026-10-28,Correos Express
+HG-21948,Batidora de vaso B1200,69.90,2026-10-28,SEUR
+HG-21949,Robot aspirador R3,249.00,2026-10-28,SEUR
+HG-21950,Freidora de aire AirFry 5L,89.90,2026-10-28,GLS
+HG-21951,Freidora de aire AirFry 5L,89.90,2026-10-28,SEUR
+HG-21952,Freidora de aire AirFry 5L,89.90,2026-10-28,SEUR
+HG-21953,Batidora de vaso B1200,69.90,2026-10-28,SEUR
+HG-21954,Freidora de aire AirFry 5L,89.90,2026-10-28,SEUR
+HG-21955,Freidora de aire AirFry 5L,89.90,2026-10-28,SEUR
+HG-21956,Freidora de aire AirFry 5L,89.90,2026-10-28,GLS
+HG-21957,Cafetera Expresso 20 bar,129.00,2026-10-28,SEUR
+HG-21958,Freidora de aire AirFry 5L,89.90,2026-10-28,SEUR
+HG-21959,Cafetera Expresso 20 bar,129.00,2026-10-29,Correos Express
+HG-21960,Freidora de aire AirFry 5L,89.90,2026-10-29,SEUR
+HG-21961,Freidora de aire AirFry 5L,89.90,2026-10-29,Correos Express
+HG-21962,Batidora de vaso B1200,69.90,2026-10-29,Correos Express
+HG-21963,Robot aspirador R3,249.00,2026-10-29,Correos Express
+HG-21964,Robot aspirador R3,249.00,2026-10-29,GLS
+HG-21965,Cafetera Expresso 20 bar,129.00,2026-10-29,SEUR
+HG-21966,Freidora de aire AirFry 5L,89.90,2026-10-29,GLS
+HG-21967,Freidora de aire AirFry 5L,89.90,2026-10-29,Correos Express
+HG-21968,Robot aspirador R3,249.00,2026-10-30,SEUR
+HG-21969,Cafetera Expresso 20 bar,129.00,2026-10-30,SEUR
+HG-21970,Robot aspirador R3,249.00,2026-10-30,SEUR
+HG-21971,Batidora de vaso B1200,69.90,2026-10-30,SEUR
+HG-21972,Freidora de aire AirFry 5L,89.90,2026-10-30,GLS
+HG-21973,Freidora de aire AirFry 5L,89.90,2026-10-30,SEUR
+HG-21974,Cafetera Expresso 20 bar,129.00,2026-10-30,SEUR
+HG-21975,Batidora de vaso B1200,69.90,2026-10-30,Correos Express
+HG-21976,Batidora de vaso B1200,69.90,2026-10-30,Correos Express
+HG-21977,Cafetera Expresso 20 bar,129.00,2026-10-30,SEUR
+HG-21978,Batidora de vaso B1200,69.90,2026-10-30,Correos Express
+HG-21979,Freidora de aire AirFry 5L,89.90,2026-10-30,SEUR
+HG-21980,Freidora de aire AirFry 5L,89.90,2026-10-30,SEUR
+HG-21981,Freidora de aire AirFry 5L,89.90,2026-10-30,SEUR
+HG-21982,Robot aspirador R3,249.00,2026-10-31,SEUR
+HG-21983,Robot aspirador R3,249.00,2026-10-31,SEUR
+HG-21984,Cafetera Expresso 20 bar,129.00,2026-10-31,Correos Express
+HG-21985,Freidora de aire AirFry 5L,89.90,2026-10-31,Correos Express
+HG-21986,Robot aspirador R3,249.00,2026-10-31,GLS
+HG-21987,Batidora de vaso B1200,69.90,2026-10-31,GLS
+HG-21988,Cafetera Expresso 20 bar,129.00,2026-10-31,SEUR
+HG-21989,Freidora de aire AirFry 5L,89.90,2026-10-31,SEUR
+HG-21990,Batidora de vaso B1200,69.90,2026-10-31,Correos Express
+HG-21991,Cafetera Expresso 20 bar,129.00,2026-10-31,GLS
+HG-21992,Cafetera Expresso 20 bar,129.00,2026-10-31,GLS
+HG-21993,Batidora de vaso B1200,69.90,2026-10-31,Correos Express
+HG-21994,Cafetera Expresso 20 bar,129.00,2026-10-31,Correos Express
+HG-21995,Freidora de aire AirFry 5L,89.90,2026-10-31,Correos Express
+HG-21996,Robot aspirador R3,249.00,2026-10-31,SEUR
+HG-21997,Robot aspirador R3,249.00,2026-10-31,SEUR
+HG-21998,Batidora de vaso B1200,69.90,2026-10-31,Correos Express
+HG-21999,Cafetera Expresso 20 bar,129.00,2026-10-31,GLS
+HG-22000,Robot aspirador R3,249.00,2026-11-01,SEUR
+HG-22001,Batidora de vaso B1200,69.90,2026-11-01,GLS
+HG-22002,Batidora de vaso B1200,69.90,2026-11-01,SEUR
+HG-22003,Batidora de vaso B1200,69.90,2026-11-01,SEUR
+HG-22004,Freidora de aire AirFry 5L,89.90,2026-11-01,GLS
+HG-22005,Freidora de aire AirFry 5L,89.90,2026-11-01,GLS
+HG-22006,Robot aspirador R3,249.00,2026-11-01,SEUR
+HG-22007,Cafetera Expresso 20 bar,129.00,2026-11-01,Correos Express
+HG-22008,Cafetera Expresso 20 bar,129.00,2026-11-01,Correos Express
+HG-22009,Cafetera Expresso 20 bar,129.00,2026-11-01,Correos Express
+HG-22010,Batidora de vaso B1200,69.90,2026-11-01,GLS
+HG-22011,Freidora de aire AirFry 5L,89.90,2026-11-01,SEUR
+HG-22012,Freidora de aire AirFry 5L,89.90,2026-11-01,SEUR
+HG-22013,Robot aspirador R3,249.00,2026-11-02,Correos Express
+HG-22014,Cafetera Expresso 20 bar,129.00,2026-11-02,SEUR
+HG-22015,Batidora de vaso B1200,69.90,2026-11-02,GLS
+HG-22016,Cafetera Expresso 20 bar,129.00,2026-11-02,Correos Express
+HG-22017,Freidora de aire AirFry 5L,89.90,2026-11-02,GLS
+HG-22018,Freidora de aire AirFry 5L,89.90,2026-11-02,SEUR
+HG-22019,Freidora de aire AirFry 5L,89.90,2026-11-02,SEUR
+HG-22020,Cafetera Expresso 20 bar,129.00,2026-11-02,GLS
+HG-22021,Freidora de aire AirFry 5L,89.90,2026-11-02,SEUR
+HG-22022,Batidora de vaso B1200,69.90,2026-11-03,Correos Express
+HG-22023,Batidora de vaso B1200,69.90,2026-11-03,Correos Express
+HG-22024,Cafetera Expresso 20 bar,129.00,2026-11-03,SEUR
+HG-22025,Freidora de aire AirFry 5L,89.90,2026-11-03,SEUR
+HG-22026,Robot aspirador R3,249.00,2026-11-03,SEUR
+HG-22027,Cafetera Expresso 20 bar,129.00,2026-11-03,Correos Express
+HG-22028,Freidora de aire AirFry 5L,89.90,2026-11-03,Correos Express
+HG-22029,Freidora de aire AirFry 5L,89.90,2026-11-03,SEUR
+HG-22030,Batidora de vaso B1200,69.90,2026-11-04,SEUR
+HG-22031,Freidora de aire AirFry 5L,89.90,2026-11-04,SEUR
+HG-22032,Cafetera Expresso 20 bar,129.00,2026-11-04,SEUR
+HG-22033,Freidora de aire AirFry 5L,89.90,2026-11-04,GLS
+HG-22034,Freidora de aire AirFry 5L,89.90,2026-11-04,GLS
+HG-22035,Batidora de vaso B1200,69.90,2026-11-04,Correos Express
+HG-22036,Batidora de vaso B1200,69.90,2026-11-04,SEUR
+HG-22037,Robot aspirador R3,249.00,2026-11-04,SEUR
+HG-22038,Cafetera Expresso 20 bar,129.00,2026-11-04,SEUR
+HG-22039,Cafetera Expresso 20 bar,129.00,2026-11-04,SEUR
+HG-22040,Robot aspirador R3,249.00,2026-11-04,SEUR
+HG-22041,Cafetera Expresso 20 bar,129.00,2026-11-04,SEUR
+HG-22042,Robot aspirador R3,249.00,2026-11-04,GLS
+HG-22043,Freidora de aire AirFry 5L,89.90,2026-11-04,GLS
+HG-22044,Robot aspirador R3,249.00,2026-11-04,Correos Express
+HG-22045,Freidora de aire AirFry 5L,89.90,2026-11-04,GLS
+HG-22046,Robot aspirador R3,249.00,2026-11-04,SEUR
+HG-22047,Freidora de aire AirFry 5L,89.90,2026-11-04,Correos Express
+HG-22048,Freidora de aire AirFry 5L,89.90,2026-11-05,SEUR
+HG-22049,Robot aspirador R3,249.00,2026-11-05,GLS
+HG-22050,Freidora de aire AirFry 5L,89.90,2026-11-05,SEUR
+HG-22051,Robot aspirador R3,249.00,2026-11-05,GLS
+HG-22052,Robot aspirador R3,249.00,2026-11-05,SEUR
+HG-22053,Freidora de aire AirFry 5L,89.90,2026-11-05,GLS
+HG-22054,Batidora de vaso B1200,69.90,2026-11-05,SEUR
+HG-22055,Freidora de aire AirFry 5L,89.90,2026-11-05,SEUR
+HG-22056,Freidora de aire AirFry 5L,89.90,2026-11-05,Correos Express
+HG-22057,Freidora de aire AirFry 5L,89.90,2026-11-05,Correos Express
+HG-22058,Freidora de aire AirFry 5L,89.90,2026-11-05,SEUR
+HG-22059,Batidora de vaso B1200,69.90,2026-11-05,GLS
+HG-22060,Cafetera Expresso 20 bar,129.00,2026-11-05,Correos Express
+HG-22061,Cafetera Expresso 20 bar,129.00,2026-11-06,Correos Express
+HG-22062,Freidora de aire AirFry 5L,89.90,2026-11-06,SEUR
+HG-22063,Robot aspirador R3,249.00,2026-11-06,SEUR
+HG-22064,Robot aspirador R3,249.00,2026-11-06,SEUR
+HG-22065,Cafetera Expresso 20 bar,129.00,2026-11-06,SEUR
+HG-22066,Robot aspirador R3,249.00,2026-11-06,SEUR
+HG-22067,Cafetera Expresso 20 bar,129.00,2026-11-06,Correos Express
+HG-22068,Cafetera Expresso 20 bar,129.00,2026-11-06,Correos Express
+HG-22069,Freidora de aire AirFry 5L,89.90,2026-11-06,GLS
+HG-22070,Freidora de aire AirFry 5L,89.90,2026-11-06,GLS
+HG-22071,Freidora de aire AirFry 5L,89.90,2026-11-07,Correos Express
+HG-22072,Cafetera Expresso 20 bar,129.00,2026-11-07,SEUR
+HG-22073,Cafetera Expresso 20 bar,129.00,2026-11-07,Correos Express
+HG-22074,Batidora de vaso B1200,69.90,2026-11-07,Correos Express
+HG-22075,Freidora de aire AirFry 5L,89.90,2026-11-07,Correos Express
+HG-22076,Freidora de aire AirFry 5L,89.90,2026-11-07,SEUR
+HG-22077,Batidora de vaso B1200,69.90,2026-11-07,SEUR
+HG-22078,Freidora de aire AirFry 5L,89.90,2026-11-07,SEUR
+HG-22079,Batidora de vaso B1200,69.90,2026-11-07,SEUR
+HG-22080,Batidora de vaso B1200,69.90,2026-11-07,Correos Express
+HG-22081,Batidora de vaso B1200,69.90,2026-11-08,GLS
+HG-22082,Cafetera Expresso 20 bar,129.00,2026-11-08,SEUR
+HG-22083,Batidora de vaso B1200,69.90,2026-11-08,SEUR
+HG-22084,Robot aspirador R3,249.00,2026-11-08,GLS
+HG-22085,Freidora de aire AirFry 5L,89.90,2026-11-08,Correos Express
+HG-22086,Robot aspirador R3,249.00,2026-11-08,Correos Express
+HG-22087,Freidora de aire AirFry 5L,89.90,2026-11-08,GLS
+HG-22088,Freidora de aire AirFry 5L,89.90,2026-11-08,Correos Express
+HG-22089,Batidora de vaso B1200,69.90,2026-11-08,Correos Express
+HG-22090,Freidora de aire AirFry 5L,89.90,2026-11-08,GLS
+HG-22091,Batidora de vaso B1200,69.90,2026-11-08,Correos Express
+HG-22092,Robot aspirador R3,249.00,2026-11-08,Correos Express
+HG-22093,Batidora de vaso B1200,69.90,2026-11-08,Correos Express
+HG-22094,Freidora de aire AirFry 5L,89.90,2026-11-08,Correos Express
+HG-22095,Cafetera Expresso 20 bar,129.00,2026-11-08,Correos Express
+HG-22096,Cafetera Expresso 20 bar,129.00,2026-11-08,Correos Express
+HG-22097,Cafetera Expresso 20 bar,129.00,2026-11-08,SEUR
+HG-22098,Batidora de vaso B1200,69.90,2026-11-09,SEUR
+HG-22099,Batidora de vaso B1200,69.90,2026-11-09,GLS
+HG-22100,Cafetera Expresso 20 bar,129.00,2026-11-09,SEUR
+HG-22101,Cafetera Expresso 20 bar,129.00,2026-11-09,Correos Express
+HG-22102,Freidora de aire AirFry 5L,89.90,2026-11-09,Correos Express
+HG-22103,Freidora de aire AirFry 5L,89.90,2026-11-09,GLS
+HG-22104,Freidora de aire AirFry 5L,89.90,2026-11-09,GLS
+HG-22105,Cafetera Expresso 20 bar,129.00,2026-11-09,GLS
+HG-22106,Freidora de aire AirFry 5L,89.90,2026-11-09,SEUR
+HG-22107,Batidora de vaso B1200,69.90,2026-11-09,GLS
+HG-22108,Batidora de vaso B1200,69.90,2026-11-09,SEUR
+HG-22109,Batidora de vaso B1200,69.90,2026-11-09,Correos Express
+HG-22110,Freidora de aire AirFry 5L,89.90,2026-11-09,SEUR
+HG-22111,Freidora de aire AirFry 5L,89.90,2026-11-09,SEUR
+HG-22112,Batidora de vaso B1200,69.90,2026-11-09,SEUR
+HG-22113,Cafetera Expresso 20 bar,129.00,2026-11-09,GLS
+HG-22114,Cafetera Expresso 20 bar,129.00,2026-11-09,GLS
+HG-22115,Freidora de aire AirFry 5L,89.90,2026-11-10,Correos Express
+HG-22116,Freidora de aire AirFry 5L,89.90,2026-11-10,SEUR
+HG-22117,Cafetera Expresso 20 bar,129.00,2026-11-10,SEUR
+HG-22118,Cafetera Expresso 20 bar,129.00,2026-11-10,SEUR
+HG-22119,Cafetera Expresso 20 bar,129.00,2026-11-10,GLS
+HG-22120,Freidora de aire AirFry 5L,89.90,2026-11-10,SEUR
+HG-22121,Freidora de aire AirFry 5L,89.90,2026-11-10,GLS
+HG-22122,Freidora de aire AirFry 5L,89.90,2026-11-10,SEUR
+HG-22123,Robot aspirador R3,249.00,2026-11-11,Correos Express
+HG-22124,Freidora de aire AirFry 5L,89.90,2026-11-11,SEUR
+HG-22125,Freidora de aire AirFry 5L,89.90,2026-11-11,Correos Express
+HG-22126,Robot aspirador R3,249.00,2026-11-11,SEUR
+HG-22127,Batidora de vaso B1200,69.90,2026-11-11,Correos Express
+HG-22128,Freidora de aire AirFry 5L,89.90,2026-11-11,Correos Express
+HG-22129,Robot aspirador R3,249.00,2026-11-11,SEUR
+HG-22130,Robot aspirador R3,249.00,2026-11-11,SEUR
+HG-22131,Robot aspirador R3,249.00,2026-11-11,Correos Express
+HG-22132,Batidora de vaso B1200,69.90,2026-11-11,SEUR
+HG-22133,Robot aspirador R3,249.00,2026-11-11,GLS
+HG-22134,Cafetera Expresso 20 bar,129.00,2026-11-11,SEUR
+HG-22135,Cafetera Expresso 20 bar,129.00,2026-11-12,Correos Express
+HG-22136,Robot aspirador R3,249.00,2026-11-12,GLS
+HG-22137,Freidora de aire AirFry 5L,89.90,2026-11-12,Correos Express
+HG-22138,Freidora de aire AirFry 5L,89.90,2026-11-12,SEUR
+HG-22139,Freidora de aire AirFry 5L,89.90,2026-11-12,GLS
+HG-22140,Freidora de aire AirFry 5L,89.90,2026-11-12,SEUR
+HG-22141,Freidora de aire AirFry 5L,89.90,2026-11-12,Correos Express
+HG-22142,Freidora de aire AirFry 5L,89.90,2026-11-12,GLS
+HG-22143,Cafetera Expresso 20 bar,129.00,2026-11-12,SEUR
+HG-22144,Robot aspirador R3,249.00,2026-11-12,SEUR
+HG-22145,Cafetera Expresso 20 bar,129.00,2026-11-12,SEUR
+HG-22146,Freidora de aire AirFry 5L,89.90,2026-11-12,SEUR
+HG-22147,Batidora de vaso B1200,69.90,2026-11-12,GLS
+HG-22148,Cafetera Expresso 20 bar,129.00,2026-11-12,SEUR
+HG-22149,Cafetera Expresso 20 bar,129.00,2026-11-12,SEUR
+HG-22150,Freidora de aire AirFry 5L,89.90,2026-11-13,SEUR
+HG-22151,Cafetera Expresso 20 bar,129.00,2026-11-13,Correos Express
+HG-22152,Freidora de aire AirFry 5L,89.90,2026-11-13,SEUR
+HG-22153,Batidora de vaso B1200,69.90,2026-11-13,SEUR
+HG-22154,Batidora de vaso B1200,69.90,2026-11-13,SEUR
+HG-22155,Cafetera Expresso 20 bar,129.00,2026-11-13,Correos Express
+HG-22156,Batidora de vaso B1200,69.90,2026-11-13,SEUR
+HG-22157,Batidora de vaso B1200,69.90,2026-11-13,SEUR
+HG-22158,Freidora de aire AirFry 5L,89.90,2026-11-13,GLS
+HG-22159,Batidora de vaso B1200,69.90,2026-11-13,GLS
+HG-22160,Freidora de aire AirFry 5L,89.90,2026-11-13,GLS
+HG-22161,Robot aspirador R3,249.00,2026-11-13,Correos Express
+HG-22162,Freidora de aire AirFry 5L,89.90,2026-11-13,GLS
+HG-22163,Robot aspirador R3,249.00,2026-11-13,GLS
+HG-22164,Batidora de vaso B1200,69.90,2026-11-14,SEUR
+HG-22165,Freidora de aire AirFry 5L,89.90,2026-11-14,Correos Express
+HG-22166,Robot aspirador R3,249.00,2026-11-14,SEUR
+HG-22167,Cafetera Expresso 20 bar,129.00,2026-11-14,GLS
+HG-22168,Cafetera Expresso 20 bar,129.00,2026-11-14,SEUR
+HG-22169,Robot aspirador R3,249.00,2026-11-14,GLS
+HG-22170,Cafetera Expresso 20 bar,129.00,2026-11-14,GLS
+HG-22171,Freidora de aire AirFry 5L,89.90,2026-11-14,SEUR
+HG-22172,Robot aspirador R3,249.00,2026-11-14,SEUR
+HG-22173,Cafetera Expresso 20 bar,129.00,2026-11-14,SEUR
+HG-22174,Batidora de vaso B1200,69.90,2026-11-14,SEUR
+HG-22175,Batidora de vaso B1200,69.90,2026-11-14,SEUR
+HG-22176,Batidora de vaso B1200,69.90,2026-11-14,GLS
+HG-22177,Robot aspirador R3,249.00,2026-11-14,Correos Express
+HG-22178,Robot aspirador R3,249.00,2026-11-14,SEUR
+HG-22179,Robot aspirador R3,249.00,2026-11-14,SEUR
+HG-22180,Robot aspirador R3,249.00,2026-11-14,SEUR
+HG-22181,Robot aspirador R3,249.00,2026-11-15,GLS
+HG-22182,Cafetera Expresso 20 bar,129.00,2026-11-15,SEUR
+HG-22183,Freidora de aire AirFry 5L,89.90,2026-11-15,SEUR
+HG-22184,Freidora de aire AirFry 5L,89.90,2026-11-15,GLS
+HG-22185,Robot aspirador R3,249.00,2026-11-15,SEUR
+HG-22186,Freidora de aire AirFry 5L,89.90,2026-11-15,Correos Express
+HG-22187,Freidora de aire AirFry 5L,89.90,2026-11-15,SEUR
+HG-22188,Freidora de aire AirFry 5L,89.90,2026-11-15,Correos Express
+HG-22189,Robot aspirador R3,249.00,2026-11-15,SEUR
+HG-22190,Batidora de vaso B1200,69.90,2026-11-15,GLS
+HG-22191,Batidora de vaso B1200,69.90,2026-11-15,Correos Express
+HG-22192,Batidora de vaso B1200,69.90,2026-11-16,Correos Express
+HG-22193,Batidora de vaso B1200,69.90,2026-11-16,SEUR
+HG-22194,Robot aspirador R3,249.00,2026-11-16,SEUR
+HG-22195,Freidora de aire AirFry 5L,89.90,2026-11-16,SEUR
+HG-22196,Cafetera Expresso 20 bar,129.00,2026-11-16,Correos Express
+HG-22197,Batidora de vaso B1200,69.90,2026-11-16,GLS
+HG-22198,Cafetera Expresso 20 bar,129.00,2026-11-16,GLS
+HG-22199,Batidora de vaso B1200,69.90,2026-11-16,GLS
+HG-22200,Robot aspirador R3,249.00,2026-11-17,Correos Express
+HG-22201,Freidora de aire AirFry 5L,89.90,2026-11-17,GLS
+HG-22202,Batidora de vaso B1200,69.90,2026-11-17,SEUR
+HG-22203,Cafetera Expresso 20 bar,129.00,2026-11-17,SEUR
+HG-22204,Batidora de vaso B1200,69.90,2026-11-17,Correos Express
+HG-22205,Batidora de vaso B1200,69.90,2026-11-17,SEUR
+HG-22206,Batidora de vaso B1200,69.90,2026-11-17,Correos Express
+HG-22207,Robot aspirador R3,249.00,2026-11-17,SEUR
+HG-22208,Cafetera Expresso 20 bar,129.00,2026-11-18,SEUR
+HG-22209,Robot aspirador R3,249.00,2026-11-18,Correos Express
+HG-22210,Batidora de vaso B1200,69.90,2026-11-18,SEUR
+HG-22211,Robot aspirador R3,249.00,2026-11-18,SEUR
+HG-22212,Robot aspirador R3,249.00,2026-11-18,Correos Express
+HG-22213,Robot aspirador R3,249.00,2026-11-18,GLS
+HG-22214,Batidora de vaso B1200,69.90,2026-11-18,SEUR
+HG-22215,Cafetera Expresso 20 bar,129.00,2026-11-18,Correos Express
+HG-22216,Freidora de aire AirFry 5L,89.90,2026-11-18,GLS
+HG-22217,Freidora de aire AirFry 5L,89.90,2026-11-18,GLS
+HG-22218,Cafetera Expresso 20 bar,129.00,2026-11-18,Correos Express
+HG-22219,Cafetera Expresso 20 bar,129.00,2026-11-18,SEUR
+HG-22220,Robot aspirador R3,249.00,2026-11-18,GLS
+HG-22221,Freidora de aire AirFry 5L,89.90,2026-11-19,Correos Express
+HG-22222,Freidora de aire AirFry 5L,89.90,2026-11-19,SEUR
+HG-22223,Cafetera Expresso 20 bar,129.00,2026-11-19,SEUR
+HG-22224,Freidora de aire AirFry 5L,89.90,2026-11-19,SEUR
+HG-22225,Cafetera Expresso 20 bar,129.00,2026-11-19,Correos Express
+HG-22226,Batidora de vaso B1200,69.90,2026-11-19,Correos Express
+HG-22227,Cafetera Expresso 20 bar,129.00,2026-11-19,SEUR
+HG-22228,Robot aspirador R3,249.00,2026-11-19,SEUR
+HG-22229,Batidora de vaso B1200,69.90,2026-11-19,SEUR
+HG-22230,Batidora de vaso B1200,69.90,2026-11-19,SEUR
+HG-22231,Freidora de aire AirFry 5L,89.90,2026-11-20,Correos Express
+HG-22232,Robot aspirador R3,249.00,2026-11-20,SEUR
+HG-22233,Cafetera Expresso 20 bar,129.00,2026-11-20,GLS
+HG-22234,Freidora de aire AirFry 5L,89.90,2026-11-20,GLS
+HG-22235,Freidora de aire AirFry 5L,89.90,2026-11-20,GLS
+HG-22236,Freidora de aire AirFry 5L,89.90,2026-11-20,SEUR
+HG-22237,Cafetera Expresso 20 bar,129.00,2026-11-20,Correos Express
+HG-22238,Batidora de vaso B1200,69.90,2026-11-20,Correos Express
+HG-22239,Freidora de aire AirFry 5L,89.90,2026-11-20,SEUR
+HG-22240,Freidora de aire AirFry 5L,89.90,2026-11-20,SEUR
+HG-22241,Robot aspirador R3,249.00,2026-11-20,Correos Express
+HG-22242,Freidora de aire AirFry 5L,89.90,2026-11-20,SEUR
+HG-22243,Freidora de aire AirFry 5L,89.90,2026-11-20,Correos Express
+HG-22244,Batidora de vaso B1200,69.90,2026-11-20,SEUR
+HG-22245,Freidora de aire AirFry 5L,89.90,2026-11-20,SEUR
+HG-22246,Freidora de aire AirFry 5L,89.90,2026-11-20,SEUR
+HG-22247,Cafetera Expresso 20 bar,129.00,2026-11-20,GLS
+HG-22248,Freidora de aire AirFry 5L,89.90,2026-11-20,GLS
+HG-22249,Freidora de aire AirFry 5L,89.90,2026-11-21,GLS
+HG-22250,Robot aspirador R3,249.00,2026-11-21,SEUR
+HG-22251,Robot aspirador R3,249.00,2026-11-21,GLS
+HG-22252,Freidora de aire AirFry 5L,89.90,2026-11-21,Correos Express
+HG-22253,Batidora de vaso B1200,69.90,2026-11-21,GLS
+HG-22254,Cafetera Expresso 20 bar,129.00,2026-11-21,Correos Express
+HG-22255,Batidora de vaso B1200,69.90,2026-11-21,SEUR
+HG-22256,Freidora de aire AirFry 5L,89.90,2026-11-21,SEUR
+HG-22257,Freidora de aire AirFry 5L,89.90,2026-11-21,SEUR
+HG-22258,Freidora de aire AirFry 5L,89.90,2026-11-21,Correos Express
+HG-22259,Freidora de aire AirFry 5L,89.90,2026-11-21,SEUR
+HG-22260,Batidora de vaso B1200,69.90,2026-11-22,SEUR
+HG-22261,Robot aspirador R3,249.00,2026-11-22,Correos Express
+HG-22262,Cafetera Expresso 20 bar,129.00,2026-11-22,SEUR
+HG-22263,Robot aspirador R3,249.00,2026-11-22,GLS
+HG-22264,Robot aspirador R3,249.00,2026-11-22,Correos Express
+HG-22265,Robot aspirador R3,249.00,2026-11-22,SEUR
+HG-22266,Freidora de aire AirFry 5L,89.90,2026-11-22,Correos Express
+HG-22267,Freidora de aire AirFry 5L,89.90,2026-11-22,Correos Express
+HG-22268,Batidora de vaso B1200,69.90,2026-11-23,GLS
+HG-22269,Batidora de vaso B1200,69.90,2026-11-23,Correos Express
+HG-22270,Robot aspirador R3,249.00,2026-11-23,SEUR
+HG-22271,Freidora de aire AirFry 5L,89.90,2026-11-23,SEUR
+HG-22272,Freidora de aire AirFry 5L,89.90,2026-11-23,SEUR
+HG-22273,Cafetera Expresso 20 bar,129.00,2026-11-23,SEUR
+HG-22274,Freidora de aire AirFry 5L,89.90,2026-11-23,Correos Express
+HG-22275,Freidora de aire AirFry 5L,89.90,2026-11-23,SEUR
+HG-22276,Cafetera Expresso 20 bar,129.00,2026-11-24,SEUR
+HG-22277,Freidora de aire AirFry 5L,89.90,2026-11-24,SEUR
+HG-22278,Robot aspirador R3,249.00,2026-11-24,Correos Express
+HG-22279,Freidora de aire AirFry 5L,89.90,2026-11-24,Correos Express
+HG-22280,Freidora de aire AirFry 5L,89.90,2026-11-24,GLS
+HG-22281,Batidora de vaso B1200,69.90,2026-11-24,SEUR
+HG-22282,Cafetera Expresso 20 bar,129.00,2026-11-24,SEUR
+HG-22283,Freidora de aire AirFry 5L,89.90,2026-11-24,Correos Express
+HG-22284,Batidora de vaso B1200,69.90,2026-11-24,GLS
+HG-22285,Freidora de aire AirFry 5L,89.90,2026-11-24,SEUR
+HG-22286,Robot aspirador R3,249.00,2026-11-24,Correos Express
+HG-22287,Freidora de aire AirFry 5L,89.90,2026-11-24,Correos Express
+HG-22288,Batidora de vaso B1200,69.90,2026-11-24,GLS
+HG-22289,Batidora de vaso B1200,69.90,2026-11-24,SEUR
+HG-22290,Batidora de vaso B1200,69.90,2026-11-25,SEUR
+HG-22291,Freidora de aire AirFry 5L,89.90,2026-11-25,GLS
+HG-22292,Robot aspirador R3,249.00,2026-11-25,Correos Express
+HG-22293,Cafetera Expresso 20 bar,129.00,2026-11-25,Correos Express
+HG-22294,Cafetera Expresso 20 bar,129.00,2026-11-25,Correos Express
+HG-22295,Freidora de aire AirFry 5L,89.90,2026-11-25,SEUR
+HG-22296,Robot aspirador R3,249.00,2026-11-25,GLS
+HG-22297,Freidora de aire AirFry 5L,89.90,2026-11-25,SEUR
+HG-22298,Batidora de vaso B1200,69.90,2026-11-25,Correos Express
+HG-22299,Cafetera Expresso 20 bar,129.00,2026-11-25,Correos Express
+HG-22300,Robot aspirador R3,249.00,2026-11-25,SEUR
+HG-22301,Robot aspirador R3,249.00,2026-11-25,SEUR
+HG-22302,Batidora de vaso B1200,69.90,2026-11-26,GLS
+HG-22303,Freidora de aire AirFry 5L,89.90,2026-11-26,SEUR
+HG-22304,Cafetera Expresso 20 bar,129.00,2026-11-26,GLS
+HG-22305,Freidora de aire AirFry 5L,89.90,2026-11-26,SEUR
+HG-22306,Batidora de vaso B1200,69.90,2026-11-26,Correos Express
+HG-22307,Freidora de aire AirFry 5L,89.90,2026-11-26,Correos Express
+HG-22308,Freidora de aire AirFry 5L,89.90,2026-11-26,GLS
+HG-22309,Batidora de vaso B1200,69.90,2026-11-26,SEUR
+HG-22310,Batidora de vaso B1200,69.90,2026-11-26,Correos Express
+HG-22311,Freidora de aire AirFry 5L,89.90,2026-11-26,GLS
+HG-22312,Freidora de aire AirFry 5L,89.90,2026-11-26,SEUR
+HG-22313,Robot aspirador R3,249.00,2026-11-26,Correos Express
+HG-22314,Robot aspirador R3,249.00,2026-11-26,Correos Express
+HG-22315,Batidora de vaso B1200,69.90,2026-11-26,Correos Express
+HG-22316,Batidora de vaso B1200,69.90,2026-11-26,SEUR
+HG-22317,Freidora de aire AirFry 5L,89.90,2026-11-26,GLS
+HG-22318,Freidora de aire AirFry 5L,89.90,2026-11-26,SEUR
+HG-22319,Robot aspirador R3,249.00,2026-11-26,GLS
+HG-22320,Freidora de aire AirFry 5L,89.90,2026-11-27,Correos Express
+HG-22321,Freidora de aire AirFry 5L,89.90,2026-11-27,Correos Express
+HG-22322,Cafetera Expresso 20 bar,129.00,2026-11-27,Correos Express
+HG-22323,Cafetera Expresso 20 bar,129.00,2026-11-27,SEUR
+HG-22324,Freidora de aire AirFry 5L,89.90,2026-11-27,SEUR
+HG-22325,Batidora de vaso B1200,69.90,2026-11-27,SEUR
+HG-22326,Cafetera Expresso 20 bar,129.00,2026-11-27,Correos Express
+HG-22327,Robot aspirador R3,249.00,2026-11-27,Correos Express
+HG-22328,Cafetera Expresso 20 bar,129.00,2026-11-27,SEUR
+HG-22329,Freidora de aire AirFry 5L,89.90,2026-11-27,Correos Express
+HG-22330,Freidora de aire AirFry 5L,89.90,2026-11-27,SEUR
+HG-22331,Batidora de vaso B1200,69.90,2026-11-27,SEUR
+HG-22332,Batidora de vaso B1200,69.90,2026-11-27,Correos Express
+HG-22333,Robot aspirador R3,249.00,2026-11-27,GLS
+HG-22334,Freidora de aire AirFry 5L,89.90,2026-11-27,SEUR
+HG-22335,Cafetera Expresso 20 bar,129.00,2026-11-27,Correos Express
+HG-22336,Batidora de vaso B1200,69.90,2026-11-28,SEUR
+HG-22337,Freidora de aire AirFry 5L,89.90,2026-11-28,SEUR
+HG-22338,Freidora de aire AirFry 5L,89.90,2026-11-28,GLS
+HG-22339,Freidora de aire AirFry 5L,89.90,2026-11-28,SEUR
+HG-22340,Freidora de aire AirFry 5L,89.90,2026-11-28,GLS
+HG-22341,Freidora de aire AirFry 5L,89.90,2026-11-28,Correos Express
+HG-22342,Robot aspirador R3,249.00,2026-11-28,Correos Express
+HG-22343,Robot aspirador R3,249.00,2026-11-28,GLS
+HG-22344,Batidora de vaso B1200,69.90,2026-11-28,Correos Express
+HG-22345,Cafetera Expresso 20 bar,129.00,2026-11-28,SEUR
+HG-22346,Freidora de aire AirFry 5L,89.90,2026-11-28,SEUR
+HG-22347,Freidora de aire AirFry 5L,89.90,2026-11-29,GLS
+HG-22348,Freidora de aire AirFry 5L,89.90,2026-11-29,SEUR
+HG-22349,Cafetera Expresso 20 bar,129.00,2026-11-29,Correos Express
+HG-22350,Freidora de aire AirFry 5L,89.90,2026-11-29,Correos Express
+HG-22351,Cafetera Expresso 20 bar,129.00,2026-11-29,SEUR
+HG-22352,Cafetera Expresso 20 bar,129.00,2026-11-29,SEUR
+HG-22353,Freidora de aire AirFry 5L,89.90,2026-11-29,SEUR
+HG-22354,Batidora de vaso B1200,69.90,2026-11-29,SEUR
+HG-22355,Robot aspirador R3,249.00,2026-11-29,SEUR
+HG-22356,Freidora de aire AirFry 5L,89.90,2026-11-29,SEUR
+HG-22357,Freidora de aire AirFry 5L,89.90,2026-11-29,SEUR
+HG-22358,Robot aspirador R3,249.00,2026-11-29,SEUR
+HG-22359,Batidora de vaso B1200,69.90,2026-11-29,GLS
+HG-22360,Freidora de aire AirFry 5L,89.90,2026-11-29,SEUR
+HG-22361,Robot aspirador R3,249.00,2026-11-29,GLS
+HG-22362,Robot aspirador R3,249.00,2026-11-29,Correos Express
+HG-22363,Batidora de vaso B1200,69.90,2026-11-29,SEUR
+HG-22364,Robot aspirador R3,249.00,2026-11-29,GLS
+HG-22365,Cafetera Expresso 20 bar,129.00,2026-11-30,SEUR
+HG-22366,Cafetera Expresso 20 bar,129.00,2026-11-30,Correos Express
+HG-22367,Freidora de aire AirFry 5L,89.90,2026-11-30,Correos Express
+HG-22368,Freidora de aire AirFry 5L,89.90,2026-11-30,SEUR
+HG-22369,Cafetera Expresso 20 bar,129.00,2026-11-30,GLS
+HG-22370,Cafetera Expresso 20 bar,129.00,2026-11-30,SEUR
+HG-22371,Freidora de aire AirFry 5L,89.90,2026-11-30,Correos Express
+HG-22372,Cafetera Expresso 20 bar,129.00,2026-11-30,Correos Express
+HG-22373,Freidora de aire AirFry 5L,89.90,2026-11-30,SEUR
+HG-22374,Batidora de vaso B1200,69.90,2026-11-30,SEUR
+HG-22375,Freidora de aire AirFry 5L,89.90,2026-11-30,GLS
+HG-22376,Cafetera Expresso 20 bar,129.00,2026-11-30,SEUR
+HG-22377,Freidora de aire AirFry 5L,89.90,2026-11-30,Correos Express
+HG-22378,Robot aspirador R3,249.00,2026-11-30,GLS
+HG-22379,Freidora de aire AirFry 5L,89.90,2026-11-30,GLS
+HG-22380,Robot aspirador R3,249.00,2026-11-30,SEUR
+HG-22381,Freidora de aire AirFry 5L,89.90,2026-11-30,Correos Express
+HG-22382,Cafetera Expresso 20 bar,129.00,2026-11-30,GLS

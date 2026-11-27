@@ -174,17 +174,34 @@ La mezcla de tareas de una tienda real es una **[ESTIMACIÓN]**.
 | `app/evaluar_rag.py` | acierto@3 (con `--completo`: cobertura y abstención) |
 | `app/informe_tokens.py` | Tokens medios (última ejecución de cada petición, solo con el modelo actual) |
 | `app/vigilar.py` | Tarea en bucle |
+| `app/analisis.py` | Análisis de incidencias (bonus); `data/demo/generar_historico.py` crea su histórico de demo |
+| `finanzas/modelo_financiero.py` | Todas las cifras del plan de negocio, a partir de `finanzas/supuestos.json` |
 | `app/autorizar.py`, `app/google_auth.py` | Modo Google |
 | `logs/` | Trazas (no se suben). Las de desarrollo están separadas en `trazas_pruebas_desarrollo.jsonl`, `trazas_contexto_4096.jsonl` y `trazas_orquestador_v1.jsonl` |
 
 ---
 
-## 9. Lo que queda
+## 9. Plan de negocio y bonus de análisis (27-11-2026)
+
+| Qué hicimos | Por qué |
+|---|---|
+| **Análisis de incidencias dentro del producto** (`app/analisis.py`, tarjeta en la web): tasa por producto y transportista, IC de Wilson, prueba z | Bonus del enunciado (+0,15): «el dato, el método y la decisión que cambia». Sin modelo: son cuentas. No se añadió como herramienta del agente para no tocar la batería 20/20 |
+| Histórico ficticio de 6 meses con semilla (`data/demo/generar_historico.py`) | Con 5 pedidos no se puede analizar nada; los patrones están puestos a propósito para comprobar que el método los encuentra |
+| `medicion/probar_fallo_plataforma.py` | El enunciado pide documentar «qué pasa cuando una falla»: ahora hay una prueba que lo enseña |
+| TAM/SAM/SOM con el DIRCE 2025 (418.000 → 31.000 → 268) | Pendiente de la guía del grupo |
+| **Modelo financiero como script** (`finanzas/modelo_financiero.py` + `supuestos.json`) | Si una cifra no se puede reproducir, se suspende: el script lee los tokens medidos y regenera todo. Resultado: margen 89 %, inversión 90.186 €, recuperación en el mes 30, ROI 1,09 |
+| memoria.pdf (10 páginas) y slides.pdf (15) | Entregables del enunciado |
+
+**Lo que aprendimos del modelo financiero:** el coste del modelo es solo el 2,7 % del precio. Una subida del 50 % del servidor apenas mueve el ROI (1,09 → 0,93); lo que lo rompe es el precio y el coste de captar tiendas. Por eso el roadmap empieza midiendo eso.
+
+---
+
+## 10. Lo que queda
 
 - [x] Subido a GitHub (privado): https://github.com/iriagarciamarquez/atiendeia. Revisado antes de subir: 59 archivos, sin secretos.
 - [ ] Modo Google real con evidencias (`docs/modo-real-google.md`).
 - [ ] Mover `proyecto-deep` fuera de `claude-course-iria`: el `CLAUDE.md` de la carpeta padre (otro curso) se carga si se abre Claude Code dentro.
 - [ ] Tokens de construcción, leídos del registro de uso de la herramienta de desarrollo, no estimados.
-- [ ] Número de empresas por tamaño (tabla DIRCE 2025) para TAM, SAM y SOM.
-- [ ] Modelo financiero, `memoria.pdf`, `slides.pdf` y `trazabilidad.md` completos.
+- [x] Número de empresas por tamaño (DIRCE 2025) para TAM, SAM y SOM (comprobar el desglose en INEbase).
+- [x] Modelo financiero, `memoria.pdf` y `slides.pdf`. Falta el coste de construcción leído del usage.
 - [ ] Ensayar el pitch (15 min) y la defensa (`defensa/preguntas.md`) sin ordenador, rotando quién responde.

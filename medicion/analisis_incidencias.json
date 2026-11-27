@@ -1,0 +1,269 @@
+{
+  "fuente": "histórico ficticio de Hogaria, junio-noviembre de 2026 (data/demo/sheets/historico_*.csv)",
+  "pedidos": 2382,
+  "incidencias": 218,
+  "meses": 6,
+  "tasa_global": 0.0915,
+  "por_tipo": {
+    "devolución": 98,
+    "retraso": 49,
+    "garantía": 38,
+    "paquete dañado": 24,
+    "facturación": 9
+  },
+  "tablas": {
+    "garantía": {
+      "dimension": "producto",
+      "filas": [
+        {
+          "grupo": "Freidora de aire AirFry 5L",
+          "pedidos": 818,
+          "incidencias": 10,
+          "tasa": 0.0122,
+          "ic95": [
+            0.0067,
+            0.0224
+          ],
+          "tasa_resto": 0.0179,
+          "p_valor": 0.293616,
+          "senalado": false
+        },
+        {
+          "grupo": "Batidora de vaso B1200",
+          "pedidos": 602,
+          "incidencias": 3,
+          "tasa": 0.005,
+          "ic95": [
+            0.0017,
+            0.0145
+          ],
+          "tasa_resto": 0.0197,
+          "p_valor": 0.012956,
+          "senalado": false
+        },
+        {
+          "grupo": "Cafetera Expresso 20 bar",
+          "pedidos": 518,
+          "incidencias": 5,
+          "tasa": 0.0097,
+          "ic95": [
+            0.0041,
+            0.0224
+          ],
+          "tasa_resto": 0.0177,
+          "p_valor": 0.195745,
+          "senalado": false
+        },
+        {
+          "grupo": "Robot aspirador R3",
+          "pedidos": 444,
+          "incidencias": 20,
+          "tasa": 0.045,
+          "ic95": [
+            0.0293,
+            0.0685
+          ],
+          "tasa_resto": 0.0093,
+          "p_valor": 0.0,
+          "senalado": true
+        }
+      ]
+    },
+    "devolución": {
+      "dimension": "producto",
+      "filas": [
+        {
+          "grupo": "Freidora de aire AirFry 5L",
+          "pedidos": 818,
+          "incidencias": 36,
+          "tasa": 0.044,
+          "ic95": [
+            0.032,
+            0.0603
+          ],
+          "tasa_resto": 0.0396,
+          "p_valor": 0.610297,
+          "senalado": false
+        },
+        {
+          "grupo": "Batidora de vaso B1200",
+          "pedidos": 602,
+          "incidencias": 26,
+          "tasa": 0.0432,
+          "ic95": [
+            0.0296,
+            0.0625
+          ],
+          "tasa_resto": 0.0404,
+          "p_valor": 0.769837,
+          "senalado": false
+        },
+        {
+          "grupo": "Cafetera Expresso 20 bar",
+          "pedidos": 518,
+          "incidencias": 18,
+          "tasa": 0.0347,
+          "ic95": [
+            0.0221,
+            0.0543
+          ],
+          "tasa_resto": 0.0429,
+          "p_valor": 0.407607,
+          "senalado": false
+        },
+        {
+          "grupo": "Robot aspirador R3",
+          "pedidos": 444,
+          "incidencias": 18,
+          "tasa": 0.0405,
+          "ic95": [
+            0.0258,
+            0.0632
+          ],
+          "tasa_resto": 0.0413,
+          "p_valor": 0.943613,
+          "senalado": false
+        }
+      ]
+    },
+    "paquete dañado": {
+      "dimension": "producto",
+      "filas": [
+        {
+          "grupo": "Freidora de aire AirFry 5L",
+          "pedidos": 818,
+          "incidencias": 5,
+          "tasa": 0.0061,
+          "ic95": [
+            0.0026,
+            0.0142
+          ],
+          "tasa_resto": 0.0121,
+          "p_valor": 0.16132,
+          "senalado": false
+        },
+        {
+          "grupo": "Batidora de vaso B1200",
+          "pedidos": 602,
+          "incidencias": 5,
+          "tasa": 0.0083,
+          "ic95": [
+            0.0036,
+            0.0193
+          ],
+          "tasa_resto": 0.0107,
+          "p_valor": 0.614957,
+          "senalado": false
+        },
+        {
+          "grupo": "Cafetera Expresso 20 bar",
+          "pedidos": 518,
+          "incidencias": 12,
+          "tasa": 0.0232,
+          "ic95": [
+            0.0133,
+            0.0401
+          ],
+          "tasa_resto": 0.0064,
+          "p_valor": 0.000745,
+          "senalado": true
+        },
+        {
+          "grupo": "Robot aspirador R3",
+          "pedidos": 444,
+          "incidencias": 2,
+          "tasa": 0.0045,
+          "ic95": [
+            0.0012,
+            0.0163
+          ],
+          "tasa_resto": 0.0114,
+          "p_valor": 0.19253,
+          "senalado": false
+        }
+      ]
+    },
+    "retraso": {
+      "dimension": "transportista",
+      "filas": [
+        {
+          "grupo": "SEUR",
+          "pedidos": 1089,
+          "incidencias": 15,
+          "tasa": 0.0138,
+          "ic95": [
+            0.0084,
+            0.0226
+          ],
+          "tasa_resto": 0.0263,
+          "p_valor": 0.031972,
+          "senalado": false
+        },
+        {
+          "grupo": "Correos Express",
+          "pedidos": 701,
+          "incidencias": 11,
+          "tasa": 0.0157,
+          "ic95": [
+            0.0088,
+            0.0279
+          ],
+          "tasa_resto": 0.0226,
+          "p_valor": 0.278651,
+          "senalado": false
+        },
+        {
+          "grupo": "GLS",
+          "pedidos": 592,
+          "incidencias": 23,
+          "tasa": 0.0389,
+          "ic95": [
+            0.026,
+            0.0576
+          ],
+          "tasa_resto": 0.0145,
+          "p_valor": 0.000301,
+          "senalado": true
+        }
+      ]
+    }
+  },
+  "hallazgos": [
+    {
+      "tipo": "garantía",
+      "dimension": "producto",
+      "grupo": "Robot aspirador R3",
+      "tasa": 0.045,
+      "tasa_resto": 0.0093,
+      "p_valor": 0.0,
+      "veces": 4.8,
+      "evitables_mes": 2.6,
+      "decision": "reclamar al fabricante una revisión del lote y añadir a la ficha y a las políticas cómo resolver la avería más repetida",
+      "frase": "Robot aspirador R3: 4.5% de pedidos con incidencia de garantía (IC95 2.9%–6.9%) frente a 0.9% del resto (p = 5.8e-08). Si bajara a la tasa del resto se evitarían unas 2.6 incidencias al mes. Decisión: reclamar al fabricante una revisión del lote y añadir a la ficha y a las políticas cómo resolver la avería más repetida."
+    },
+    {
+      "tipo": "retraso",
+      "dimension": "transportista",
+      "grupo": "GLS",
+      "tasa": 0.0389,
+      "tasa_resto": 0.0145,
+      "p_valor": 0.000301,
+      "veces": 2.7,
+      "evitables_mes": 2.4,
+      "decision": "renegociar el nivel de servicio con este transportista o pasar parte de sus envíos al de mejor tasa",
+      "frase": "GLS: 3.9% de pedidos con incidencia de retraso (IC95 2.6%–5.8%) frente a 1.5% del resto (p = 0.0003). Si bajara a la tasa del resto se evitarían unas 2.4 incidencias al mes. Decisión: renegociar el nivel de servicio con este transportista o pasar parte de sus envíos al de mejor tasa."
+    },
+    {
+      "tipo": "paquete dañado",
+      "dimension": "producto",
+      "grupo": "Cafetera Expresso 20 bar",
+      "tasa": 0.0232,
+      "tasa_resto": 0.0064,
+      "p_valor": 0.000745,
+      "veces": 3.6,
+      "evitables_mes": 1.5,
+      "decision": "cambiar el embalaje de este producto o reclamar al transportista los daños",
+      "frase": "Cafetera Expresso 20 bar: 2.3% de pedidos con incidencia de paquete dañado (IC95 1.3%–4.0%) frente a 0.6% del resto (p = 0.00075). Si bajara a la tasa del resto se evitarían unas 1.5 incidencias al mes. Decisión: cambiar el embalaje de este producto o reclamar al transportista los daños."
+    }
+  ]
+}

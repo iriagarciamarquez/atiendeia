@@ -1,0 +1,219 @@
+id,fecha,pedido,tipo,descripcion,estado
+H-0001,2026-06-11,HG-20005,devolución,Regalo repetido,cerrada
+H-0002,2026-06-08,HG-20016,facturación,Pide factura a nombre de empresa,cerrada
+H-0003,2026-07-12,HG-20019,garantía,No carga en la base,cerrada
+H-0004,2026-06-05,HG-20023,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0005,2026-06-06,HG-20029,devolución,No le convence el producto,cerrada
+H-0006,2026-06-14,HG-20039,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0007,2026-06-11,HG-20044,devolución,Regalo repetido,cerrada
+H-0008,2026-06-14,HG-20049,devolución,No le convence el producto,cerrada
+H-0009,2026-06-11,HG-20052,devolución,No le convence el producto,cerrada
+H-0010,2026-06-16,HG-20053,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0011,2026-07-09,HG-20076,garantía,Hace ruido al funcionar,cerrada
+H-0012,2026-06-14,HG-20131,devolución,Regalo repetido,cerrada
+H-0013,2026-06-17,HG-20148,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0014,2026-06-18,HG-20163,retraso,Entregado en dirección equivocada,cerrada
+H-0015,2026-06-17,HG-20166,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0016,2026-06-17,HG-20171,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0017,2026-06-25,HG-20200,devolución,Regalo repetido,cerrada
+H-0018,2026-06-22,HG-20228,retraso,Entregado en dirección equivocada,cerrada
+H-0019,2026-07-19,HG-20232,garantía,Hace ruido al funcionar,cerrada
+H-0020,2026-06-27,HG-20247,devolución,Regalo repetido,cerrada
+H-0021,2026-06-26,HG-20263,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0022,2026-08-07,HG-20265,garantía,Hace ruido al funcionar,cerrada
+H-0023,2026-06-28,HG-20278,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0024,2026-06-29,HG-20283,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0025,2026-06-27,HG-20303,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0026,2026-07-04,HG-20322,retraso,El seguimiento no se actualiza,cerrada
+H-0027,2026-07-02,HG-20362,retraso,Entregado en dirección equivocada,cerrada
+H-0028,2026-07-04,HG-20372,retraso,El seguimiento no se actualiza,cerrada
+H-0029,2026-07-04,HG-20389,devolución,No le convence el producto,cerrada
+H-0030,2026-07-09,HG-20396,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0031,2026-07-07,HG-20398,retraso,Entregado en dirección equivocada,cerrada
+H-0032,2026-07-08,HG-20406,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0033,2026-07-15,HG-20420,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0034,2026-10-30,HG-20463,garantía,Hace ruido al funcionar,cerrada
+H-0035,2026-07-14,HG-20478,devolución,No le convence el producto,cerrada
+H-0036,2026-07-13,HG-20484,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0037,2026-09-08,HG-20501,garantía,Deja de funcionar a los pocos minutos,cerrada
+H-0038,2026-07-14,HG-20512,devolución,Regalo repetido,cerrada
+H-0039,2026-07-22,HG-20528,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0040,2026-07-16,HG-20539,devolución,No le convence el producto,cerrada
+H-0041,2026-07-19,HG-20552,devolución,No le convence el producto,cerrada
+H-0042,2026-07-22,HG-20562,devolución,No le convence el producto,cerrada
+H-0043,2026-07-20,HG-20565,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0044,2026-07-18,HG-20568,devolución,No le convence el producto,cerrada
+H-0045,2026-07-22,HG-20570,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0046,2026-07-24,HG-20575,facturación,Cobro duplicado,cerrada
+H-0047,2026-09-25,HG-20579,garantía,Hace ruido al funcionar,cerrada
+H-0048,2026-10-11,HG-20596,garantía,No enciende,cerrada
+H-0049,2026-07-23,HG-20604,retraso,El seguimiento no se actualiza,cerrada
+H-0050,2026-07-22,HG-20610,devolución,Regalo repetido,cerrada
+H-0051,2026-07-24,HG-20625,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0052,2026-07-23,HG-20631,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0053,2026-07-29,HG-20643,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0054,2026-07-30,HG-20644,devolución,Regalo repetido,cerrada
+H-0055,2026-10-23,HG-20685,garantía,No enciende,cerrada
+H-0056,2026-08-03,HG-20700,devolución,Regalo repetido,cerrada
+H-0057,2026-10-17,HG-20709,garantía,No carga en la base,cerrada
+H-0058,2026-10-25,HG-20711,garantía,No enciende,cerrada
+H-0059,2026-08-04,HG-20713,devolución,No le convence el producto,cerrada
+H-0060,2026-08-02,HG-20715,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0061,2026-07-30,HG-20721,devolución,Regalo repetido,cerrada
+H-0062,2026-08-01,HG-20725,retraso,El seguimiento no se actualiza,cerrada
+H-0063,2026-08-05,HG-20734,devolución,Regalo repetido,cerrada
+H-0064,2026-09-07,HG-20735,garantía,Hace ruido al funcionar,cerrada
+H-0065,2026-07-31,HG-20740,devolución,No le convence el producto,cerrada
+H-0066,2026-09-24,HG-20753,garantía,No enciende,cerrada
+H-0067,2026-08-09,HG-20767,retraso,Entregado en dirección equivocada,cerrada
+H-0068,2026-08-04,HG-20781,retraso,Entregado en dirección equivocada,cerrada
+H-0069,2026-11-30,HG-20792,garantía,No carga en la base,cerrada
+H-0070,2026-08-04,HG-20798,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0071,2026-09-13,HG-20807,garantía,Hace ruido al funcionar,cerrada
+H-0072,2026-10-21,HG-20810,garantía,No enciende,cerrada
+H-0073,2026-08-12,HG-20822,devolución,Regalo repetido,cerrada
+H-0074,2026-08-07,HG-20828,facturación,Cobro duplicado,cerrada
+H-0075,2026-08-12,HG-20829,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0076,2026-08-15,HG-20847,retraso,Entregado en dirección equivocada,cerrada
+H-0077,2026-08-12,HG-20857,retraso,El seguimiento no se actualiza,cerrada
+H-0078,2026-08-12,HG-20863,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0079,2026-09-19,HG-20875,garantía,No carga en la base,cerrada
+H-0080,2026-08-12,HG-20894,devolución,Regalo repetido,cerrada
+H-0081,2026-08-16,HG-20901,devolución,Regalo repetido,cerrada
+H-0082,2026-08-17,HG-20902,devolución,Regalo repetido,cerrada
+H-0083,2026-08-16,HG-20915,devolución,Regalo repetido,cerrada
+H-0084,2026-08-22,HG-20944,devolución,Regalo repetido,cerrada
+H-0085,2026-08-24,HG-20971,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0086,2026-08-23,HG-20977,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0087,2026-11-15,HG-20981,garantía,No enciende,cerrada
+H-0088,2026-08-19,HG-20987,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0089,2026-08-19,HG-20991,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0090,2026-08-21,HG-20998,retraso,Entregado en dirección equivocada,cerrada
+H-0091,2026-08-23,HG-21000,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0092,2026-08-29,HG-21033,facturación,Cobro duplicado,cerrada
+H-0093,2026-08-22,HG-21039,retraso,Entregado en dirección equivocada,cerrada
+H-0094,2026-11-19,HG-21043,garantía,Hace ruido al funcionar,cerrada
+H-0095,2026-08-29,HG-21045,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0096,2026-08-30,HG-21059,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0097,2026-08-25,HG-21070,devolución,No le convence el producto,cerrada
+H-0098,2026-11-30,HG-21093,garantía,Hace ruido al funcionar,cerrada
+H-0099,2026-09-07,HG-21138,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0100,2026-09-02,HG-21148,retraso,El seguimiento no se actualiza,cerrada
+H-0101,2026-09-09,HG-21154,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0102,2026-09-05,HG-21156,retraso,El seguimiento no se actualiza,cerrada
+H-0103,2026-09-06,HG-21159,devolución,No le convence el producto,cerrada
+H-0104,2026-09-08,HG-21163,devolución,No le convence el producto,cerrada
+H-0105,2026-09-02,HG-21171,retraso,Entregado en dirección equivocada,cerrada
+H-0106,2026-09-11,HG-21193,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0107,2026-09-08,HG-21195,facturación,Pide factura a nombre de empresa,cerrada
+H-0108,2026-11-30,HG-21204,garantía,No enciende,cerrada
+H-0109,2026-09-13,HG-21208,retraso,Entregado en dirección equivocada,cerrada
+H-0110,2026-09-13,HG-21221,devolución,Regalo repetido,cerrada
+H-0111,2026-09-10,HG-21227,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0112,2026-09-10,HG-21230,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0113,2026-11-30,HG-21249,garantía,Hace ruido al funcionar,cerrada
+H-0114,2026-11-30,HG-21252,garantía,Hace ruido al funcionar,cerrada
+H-0115,2026-09-13,HG-21254,devolución,No le convence el producto,cerrada
+H-0116,2026-11-28,HG-21262,garantía,No carga en la base,cerrada
+H-0117,2026-09-10,HG-21263,retraso,Entregado en dirección equivocada,cerrada
+H-0118,2026-09-17,HG-21282,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0119,2026-09-12,HG-21284,devolución,No le convence el producto,cerrada
+H-0120,2026-09-20,HG-21330,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0121,2026-09-24,HG-21339,devolución,No le convence el producto,cerrada
+H-0122,2026-11-30,HG-21344,garantía,No carga en la base,cerrada
+H-0123,2026-09-23,HG-21345,devolución,No le convence el producto,cerrada
+H-0124,2026-09-16,HG-21354,devolución,Regalo repetido,cerrada
+H-0125,2026-11-30,HG-21379,garantía,No enciende,cerrada
+H-0126,2026-09-20,HG-21381,facturación,Cobro duplicado,cerrada
+H-0127,2026-09-22,HG-21383,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0128,2026-09-23,HG-21384,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0129,2026-09-21,HG-21394,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0130,2026-09-24,HG-21399,devolución,No le convence el producto,cerrada
+H-0131,2026-09-28,HG-21412,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0132,2026-09-28,HG-21417,devolución,No le convence el producto,cerrada
+H-0133,2026-11-30,HG-21441,garantía,No enciende,cerrada
+H-0134,2026-09-23,HG-21442,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0135,2026-09-27,HG-21453,devolución,Regalo repetido,cerrada
+H-0136,2026-10-03,HG-21458,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0137,2026-10-06,HG-21488,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0138,2026-10-05,HG-21490,devolución,Regalo repetido,cerrada
+H-0139,2026-09-29,HG-21513,retraso,El seguimiento no se actualiza,cerrada
+H-0140,2026-10-08,HG-21530,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0141,2026-11-17,HG-21532,garantía,Deja de funcionar a los pocos minutos,cerrada
+H-0142,2026-10-04,HG-21538,retraso,El seguimiento no se actualiza,cerrada
+H-0143,2026-10-06,HG-21550,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0144,2026-10-02,HG-21554,devolución,Regalo repetido,cerrada
+H-0145,2026-10-09,HG-21558,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0146,2026-10-12,HG-21573,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0147,2026-10-12,HG-21576,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0148,2026-10-06,HG-21579,devolución,No le convence el producto,cerrada
+H-0149,2026-10-12,HG-21594,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0150,2026-10-09,HG-21601,devolución,Regalo repetido,cerrada
+H-0151,2026-10-11,HG-21606,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0152,2026-10-11,HG-21608,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0153,2026-10-10,HG-21612,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0154,2026-10-07,HG-21625,retraso,Entregado en dirección equivocada,cerrada
+H-0155,2026-10-14,HG-21627,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0156,2026-10-16,HG-21658,devolución,No le convence el producto,cerrada
+H-0157,2026-11-30,HG-21676,garantía,Deja de funcionar a los pocos minutos,cerrada
+H-0158,2026-10-19,HG-21681,devolución,No le convence el producto,cerrada
+H-0159,2026-10-15,HG-21694,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0160,2026-10-15,HG-21718,retraso,Entregado en dirección equivocada,cerrada
+H-0161,2026-10-19,HG-21743,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0162,2026-10-24,HG-21761,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0163,2026-10-26,HG-21783,devolución,No le convence el producto,cerrada
+H-0164,2026-10-27,HG-21789,devolución,No le convence el producto,cerrada
+H-0165,2026-10-19,HG-21795,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0166,2026-10-20,HG-21810,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0167,2026-11-30,HG-21815,garantía,Deja de funcionar a los pocos minutos,cerrada
+H-0168,2026-10-26,HG-21816,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0169,2026-10-24,HG-21827,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0170,2026-10-25,HG-21847,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0171,2026-10-29,HG-21860,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0172,2026-10-29,HG-21870,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0173,2026-10-30,HG-21872,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0174,2026-10-27,HG-21880,devolución,No le convence el producto,cerrada
+H-0175,2026-11-30,HG-21887,garantía,No enciende,cerrada
+H-0176,2026-10-31,HG-21891,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0177,2026-10-27,HG-21892,devolución,Regalo repetido,cerrada
+H-0178,2026-11-05,HG-21904,devolución,No le convence el producto,cerrada
+H-0179,2026-11-05,HG-21911,devolución,No le convence el producto,cerrada
+H-0180,2026-10-31,HG-21914,devolución,Regalo repetido,cerrada
+H-0181,2026-11-30,HG-21918,garantía,Deja de funcionar a los pocos minutos,cerrada
+H-0182,2026-10-29,HG-21926,devolución,Regalo repetido,cerrada
+H-0183,2026-10-31,HG-21927,retraso,El seguimiento no se actualiza,cerrada
+H-0184,2026-11-30,HG-21950,garantía,Hace ruido al funcionar,cerrada
+H-0185,2026-11-04,HG-21970,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0186,2026-11-09,HG-21973,facturación,Cobro duplicado,cerrada
+H-0187,2026-11-05,HG-21979,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0188,2026-11-12,HG-22002,retraso,El seguimiento no se actualiza,cerrada
+H-0189,2026-11-06,HG-22003,facturación,Pide factura a nombre de empresa,cerrada
+H-0190,2026-11-16,HG-22036,devolución,No le convence el producto,cerrada
+H-0191,2026-11-12,HG-22041,retraso,No ha llegado tras 7 días laborables,cerrada
+H-0192,2026-11-11,HG-22045,retraso,Entregado en dirección equivocada,cerrada
+H-0193,2026-11-15,HG-22053,devolución,No le convence el producto,cerrada
+H-0194,2026-11-12,HG-22062,facturación,Pide factura a nombre de empresa,cerrada
+H-0195,2026-11-12,HG-22102,devolución,No le convence el producto,cerrada
+H-0196,2026-11-16,HG-22108,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0197,2026-11-30,HG-22130,garantía,No carga en la base,cerrada
+H-0198,2026-11-15,HG-22133,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0199,2026-11-23,HG-22148,retraso,El seguimiento no se actualiza,cerrada
+H-0200,2026-11-23,HG-22152,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0201,2026-11-25,HG-22169,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0202,2026-11-30,HG-22178,garantía,No carga en la base,cerrada
+H-0203,2026-11-19,HG-22181,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0204,2026-11-20,HG-22187,devolución,Regalo repetido,cerrada
+H-0205,2026-11-26,HG-22218,paquete dañado,Depósito roto al abrir el paquete,cerrada
+H-0206,2026-11-30,HG-22219,garantía,No carga en la base,cerrada
+H-0207,2026-11-23,HG-22233,devolución,No le convence el producto,cerrada
+H-0208,2026-11-26,HG-22236,devolución,Regalo repetido,cerrada
+H-0209,2026-11-27,HG-22242,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0210,2026-11-30,HG-22275,devolución,Regalo repetido,cerrada
+H-0211,2026-11-30,HG-22276,garantía,No enciende,cerrada
+H-0212,2026-11-30,HG-22284,devolución,No le convence el producto,cerrada
+H-0213,2026-11-30,HG-22292,garantía,No carga en la base,cerrada
+H-0214,2026-11-30,HG-22295,devolución,Lo ha comprado más barato en otra tienda,cerrada
+H-0215,2026-11-30,HG-22304,paquete dañado,Caja aplastada y producto golpeado,cerrada
+H-0216,2026-11-30,HG-22329,retraso,El seguimiento no se actualiza,cerrada
+H-0217,2026-11-30,HG-22336,devolución,No le convence el producto,cerrada
+H-0218,2026-11-30,HG-22350,paquete dañado,Depósito roto al abrir el paquete,cerrada

@@ -1,0 +1,3 @@
+# Solo para regenerar el plan de negocio (no los necesita la app)
+matplotlib==3.11.2   # gráficos del modelo financiero
+markdown==3.11.4     # memoria/construir.py: memoria.md → memoria.html

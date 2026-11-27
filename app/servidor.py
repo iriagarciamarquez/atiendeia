@@ -5,6 +5,7 @@ import urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import guardia
+from analisis import analizar
 from config import APP, MODELO_CHAT, MODELO_EMBED, MODO_PLATAFORMAS, PUERTO, UMBRAL
 from plataformas import Plataformas
 from rag import indice_listo
@@ -51,6 +52,11 @@ class Manejador(BaseHTTPRequestHandler):
         elif self.path == "/api/estado":
             self._json(200, {"modelo_chat": MODELO_CHAT, "modelo_embed": MODELO_EMBED,
                              "plataformas": MODO_PLATAFORMAS, "indice": indice_listo(), "umbral": UMBRAL})
+        elif self.path == "/api/analisis":  # análisis de incidencias: solo cuentas, sin modelo
+            try:
+                self._json(200, analizar())
+            except Exception as e:
+                self._json(500, {"error": f"No se ha podido hacer el análisis: {e}"})
         else:
             self.send_error(404)
 

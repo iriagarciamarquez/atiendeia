@@ -147,3 +147,23 @@ Cada petición deja una línea en `logs/trazas.jsonl` y se ve en la web: plan de
 - **Condición de parada:** 12 vueltas (`MAX_VUELTAS`), un presupuesto de 200.000 tokens (`PRESUPUESTO_TOKENS`), 3 errores seguidos o Ctrl+C.
 - **Qué cuesta cada vuelta:** lo imprime el script (tokens de la vuelta).
 - **Si se desboca:** los límites anteriores; además nunca escribe nada, solo deja incidencias y borradores pendientes de confirmar. Los correos ya vistos se guardan en `data/procesados.json` para no repetirlos.
+
+---
+
+## 12. Análisis de datos dentro del producto (`app/analisis.py`, bonus +0,15)
+El enunciado pide «el dato, el método y la decisión que cambia». En la web hay una tarjeta **Análisis de incidencias** (botón «Analizar», ruta `/api/analisis`); también se ejecuta con `python analisis.py`, que guarda `medicion/analisis_incidencias.json`.
+
+- **El dato:** la hoja de pedidos y la de incidencias de la tienda. En modo demo, seis meses de histórico ficticio de Hogaria (2.382 pedidos y 218 incidencias) que genera `data/demo/generar_historico.py` con semilla 42. En modo Google, las pestañas reales `Pedidos` e `Incidencias`.
+- **El método:** para cada tipo de incidencia se mira la dimensión que la explica (garantía, devolución y paquete dañado → producto; retraso → transportista). Para cada grupo se calcula la **tasa** = incidencias / pedidos, su **intervalo de confianza del 95 % de Wilson** y una **prueba z de dos proporciones** contra el resto de pedidos. Solo se señala un grupo si su tasa es mayor, la diferencia es significativa (p < 0,05) y hay al menos 10 casos.
+- **La decisión que cambia:** a quién reclamar (fabricante, transportista, embalaje) y cuántas incidencias al mes se evitarían si el grupo señalado bajara a la tasa del resto.
+- **Resultado en la demo:** Robot aspirador R3 con 4,5 % de garantías frente al 0,9 % del resto (≈ 2,6 incidencias al mes evitables); GLS con 3,9 % de retrasos frente al 1,5 % (≈ 2,4 al mes); Cafetera con 2,3 % de paquetes dañados frente al 0,6 % (≈ 1,5 al mes).
+
+**Por qué Wilson y no p ± 1,96·√(p(1−p)/n):** con tasas pequeñas (1-5 %) el intervalo «normal» puede dar valores negativos y es demasiado estrecho; Wilson se comporta bien con proporciones cercanas a 0.
+
+**Por qué una prueba de significación:** con 444 pedidos del robot, 20 garantías podrían salir por casualidad. El p-valor responde «si el robot fallara igual que el resto, ¿qué probabilidad habría de ver una diferencia tan grande?». Si es menor que 0,05, no lo atribuimos a la casualidad.
+
+**Atención, lo honesto:** en la demo los patrones los pusimos nosotras a propósito en el generador (el robot falla un 6 %, GLS se retrasa un 6 %, la cafetera llega dañada un 2,5 %). Sirve como **prueba del método**: el análisis tiene que encontrarlos, y los encuentra (y no señala nada en las devoluciones, donde no pusimos diferencias significativas). Con los datos reales de una tienda nadie conoce el patrón de antemano.
+
+**Por qué no lo hace el modelo:** son cuentas, y las cuentas se hacen con código (misma regla que `hueco_libre`). Además el análisis solo usa datos agregados: no envía nombres ni correos de clientes al modelo.
+
+**Cómo decirlo:** «El panel de análisis cruza pedidos e incidencias y calcula la tasa de cada producto y transportista con su intervalo de confianza; si la diferencia con el resto es significativa, propone la decisión: reclamar al fabricante del robot o renegociar con GLS, y dice cuántas incidencias al mes ahorraría.»

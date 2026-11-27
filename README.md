@@ -51,7 +51,11 @@ Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con da
 | `python probar_casos.py` | Batería de 20 peticiones típicas del equipo de atención con comprobación automática de cada resultado (herramientas usadas, datos del borrador, abstención). Guarda `medicion/prueba_casos.json`; sus trazas sirven para la medición de tokens |
 | `python informe_tokens.py` | Tokens medios por sesión y por agente a partir de las trazas. Guarda `medicion/tokens_ejecucion.json` |
 | `python vigilar.py --una` | Tarea en bucle: revisa la bandeja y prepara cada caso (una vuelta; sin `--una` repite cada 10 min con límites) |
+| `python analisis.py` | Análisis de incidencias por producto y transportista (también en la web, tarjeta «Análisis de incidencias»). Guarda `medicion/analisis_incidencias.json` |
+| `python ../medicion/probar_fallo_plataforma.py` | Qué pasa cuando una plataforma MCP no arranca o su API falla (sin modelo) |
 | `python autorizar.py` | Solo modo Google: autoriza la app en la cuenta (una vez) |
+
+Plan de negocio (desde la raíz, con `pip install -r finanzas/requirements.txt`): `python finanzas/modelo_financiero.py` regenera todas las cifras financieras y `python memoria/construir.py` la memoria en HTML (imprimir a PDF). Entregables: **`memoria.pdf`** y **`slides.pdf`** en la raíz.
 
 ## Arquitectura (detalle en docs/guia-tecnica.md)
 ```
@@ -90,3 +94,4 @@ Permisos pedidos: hojas de cálculo, leer Gmail y crear borradores (**no enviar*
 - `medicion/` cifras medidas · `docs/guia-tecnica.md` cómo funciona todo, explicado · `docs/referencia/` enunciado
 - `DECISIONES.md` decisiones y alternativas descartadas · `defensa/` preparación de la defensa
 - `memoria/`, `pitch/`, `finanzas/`, `mercado/` plan de negocio · `trazabilidad.md` uso de IA
+- `memoria.pdf` y `slides.pdf`: los entregables

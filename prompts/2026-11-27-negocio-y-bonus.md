@@ -1,0 +1,12 @@
+# Plan de negocio, análisis de datos y entregables (27-11-2026)
+- Herramienta: Claude Code (claude.ai/code), con el repositorio, el enunciado y la guía del grupo como contexto.
+- Objetivo: terminar lo pendiente de la guía del grupo para sacar la máxima nota.
+- Prompt (resumen fiel): «Necesito que me ayudes a hacer un trabajo [enunciado + guía del grupo + zip del repositorio]. Necesito sacar un 10, sigue todo.»
+- Resultado:
+  - Bonus de análisis de datos: `app/analisis.py` (tasas, IC de Wilson, prueba z) + tarjeta en la web + histórico ficticio con semilla (`data/demo/generar_historico.py`).
+  - `medicion/probar_fallo_plataforma.py`: evidencia de qué pasa cuando una plataforma falla.
+  - Modelo financiero reproducible (`finanzas/modelo_financiero.py` + `supuestos.json`), TAM/SAM/SOM con el DIRCE 2025.
+  - `memoria/memoria.md` → `memoria.pdf` (10 páginas) y `pitch/slides.html` → `slides.pdf` (15 diapositivas).
+  - Respuestas de negocio de la defensa.
+- Qué se aceptó o se descartó y por qué: se descartó añadir el análisis como herramienta del agente (cambiaría la batería 20/20, que no se pudo volver a pasar sin Ollama) y se hizo como ruta aparte, sin modelo. El desglose del DIRCE por estratos viene de una fuente secundaria: hay que comprobarlo en INEbase.
+- Pendiente de revisar por el grupo: coste de construcción (usage), aceleración real de la GPU, comprobar el DIRCE.

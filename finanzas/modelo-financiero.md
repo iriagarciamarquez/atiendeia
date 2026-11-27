@@ -1,40 +1,33 @@
 # Modelo financiero
 
-Todas las cifras de coste de modelo y de tokens vienen de medicion/tokens.md. Las de negocio (precio, conversión, volumen) son ESTIMACIONES con su supuesto.
+**Todo lo calcula un script.** No se edita ninguna cifra a mano: se cambia un supuesto en `finanzas/supuestos.json` y se vuelve a ejecutar.
 
-## Supuestos
-| Concepto | Valor | Tipo | Fuente o supuesto |
-|---|---|---|---|
-| Precio mensual al usuario | [ ] € | ESTIMACIÓN | [supuesto] |
-| Usuarios al mes (año 1 / 2 / 3) | [ ] | ESTIMACIÓN | [supuesto] |
-| Sesiones por usuario y mes | [ ] | ESTIMACIÓN | [supuesto] |
-| Tokens entrada / salida por sesión | [ ] | MEDIDO | medicion/tokens.md, parte B |
-| Fracción cacheada | [ ] | MEDIDO | medicion/tokens.md, parte B |
+```powershell
+pip install -r finanzas/requirements.txt
+python finanzas/modelo_financiero.py
+```
 
-## Coste del modelo
-- Opción A, API cerrada: precio por millón de tokens [ ] → coste por usuario y mes [ ] €
-- Opción B, servidor propio con modelo abierto (Ollama):
-  - GPU y VRAM necesarias: [ ]
-  - Horas de servidor al mes: [ ]
-  - Coste al mes (alquiler o amortización + electricidad): [ ] €
-
-## Costes fijos mensuales
-| Concepto | € / mes |
+| Archivo | Qué contiene |
 |---|---|
-| Servidor / hosting | |
-| Dominio y herramientas | |
-| [otro] | |
-| **Total** | |
+| `supuestos.json` | Cada supuesto con su tipo (MEDIDO, PRECIO PÚBLICO o ESTIMACIÓN) y su motivo |
+| `modelo_financiero.py` | El cálculo, comentado paso a paso |
+| `resultados.json` / `resultados.md` | Todas las cifras de la memoria y del pitch, con la simulación mes a mes |
+| `graficos/` | Caja acumulada, ingresos y costes, y margen por tienda |
 
-## Margen y punto de equilibrio
-- Margen por usuario y mes = precio − coste variable por usuario: [ ] €
-- Punto de equilibrio en usuarios = costes fijos / margen por usuario: [ ]
-- Meses hasta el punto de equilibrio (con la curva de usuarios): [ ]
+## Cómo calcula (para explicarlo sin ordenador)
+1. **Lo medido:** tokens y segundos de cada tipo de sesión, de `medicion/prueba_casos.json` (batería de 20).
+2. **Consumo por tienda** = sesiones de cada tipo al mes [ESTIMACIÓN] × lo medido → 5,76 M tokens de entrada, 0,25 M de salida, 85 % en caché, 2,31 h de GPU.
+3. **Capacidad del servidor** = 10 h × 22 días × 60 % = 132 h útiles ÷ 2,31 h = **57 tiendas por servidor** → 232,30 € ÷ 57 = **4,08 €/tienda**.
+4. **Margen por tienda** = 149 € − 4,08 € − 12,48 € (soporte y cobro) = **132,44 € (89 %)**.
+5. **Simulación de 36 meses:** meses 1–3 de piloto sin ingresos; después altas (3, 4, 5… hasta 14 al mes), bajas del 3 % mensual, un servidor más cada 57 tiendas, CAC de 450 € por alta, equipo fijo y dos contrataciones (meses 13 y 25).
+6. **Inversión necesaria** = la caja acumulada más negativa (lo que el inversor tiene que poner): **90.186 €** (mes 17).
+7. **Recuperación** = el mes en que la caja acumulada vuelve a ser ≥ 0: **mes 30**.
+8. **ROI a 3 años** = caja acumulada en el mes 36 ÷ inversión = 98.520 ÷ 90.186 = **1,09**.
+9. **Punto de equilibrio en usuarios** = costes fijos ÷ margen por tienda = **66 tiendas** (año 2) y **86** (año 3).
 
-## Inversión inicial y ROI
-- Gasto de construcción (medicion/tokens.md, parte A): [ ] €
-- Otra inversión inicial: [ ] €
-- Inversión total antes del primer ingreso: [ ] €
-- Meses para recuperar la inversión: [ ]
-- Beneficio acumulado a 36 meses: [ ] €
-- ROI a tres años = (beneficio acumulado a 36 meses − inversión total) / inversión total: [ ]
+## Resumen de resultados
+Ver `resultados.md` (generado). Escenarios: GPU +50 % → ROI 0,93; GPU la mitad de rápida → 0,85; bajas del 5 % → 0,12; precio −20 % → −0,31; CAC doble → −0,49.
+
+## Pendiente
+- `coste_construccion_eur` en `supuestos.json`: leerlo del usage de la herramienta (medicion/tokens.md, parte A) y volver a ejecutar.
+- Medir la aceleración real de la GPU (`aceleracion_gpu`) en el servidor con la batería de 20 casos.

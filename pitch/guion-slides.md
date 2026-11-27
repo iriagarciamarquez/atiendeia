@@ -1,23 +1,25 @@
-# Pitch de 15 minutos: guion y diapositivas
+# Pitch de 15 minutos: guion
 
-Narrativa de inversor. Slides legibles, con diagramas. Ensayar cronometrado.
+Diapositivas: `pitch/slides.html` → `slides.pdf` (Chrome/Edge → Imprimir → Guardar como PDF, márgenes «Ninguno», «Gráficos de fondo» activado). Las imágenes salen de `memoria/img/` y `finanzas/graficos/`.
 
-| Min | Diapositiva | Contenido |
-|---|---|---|
-| 0:00–1:00 | 1. Problema | Quién sufre el problema y cuánto le cuesta hoy |
-| 1:00–2:00 | 2. Solución | Qué hace el agente que un formulario no haría |
-| 2:00–5:00 | 3. Demo en vivo | Un caso real de principio a fin |
-| 5:00–7:00 | 4. Arquitectura | Diagrama de agentes y plataformas MCP |
-| 7:00–8:30 | 5. Resultados medidos | Tokens por sesión, latencia, aciertos |
-| 8:30–10:00 | 6. Mercado y competencia | Frameworks resumidos y posicionamiento |
-| 10:00–11:30 | 7. Costes y ROI | Coste por usuario, punto de equilibrio, inversión y ROI a tres años |
-| 11:30–12:30 | 8. Cumplimiento | Clasificación AI Act, artículo y medidas |
-| 12:30–13:30 | 9. Riesgos | Tarifa +50 %, retirada del modelo, plan B |
-| 13:30–14:30 | 10. Roadmap | Hitos medibles |
-| 14:30–15:00 | 11. Cierre | Qué pedimos y por qué |
-
-Obligatorias: diapositiva de costes (7) y de cumplimiento (8).
+| Min | Slide | Mensaje en una frase | Quién |
+|---|---|---|---|
+| 0:00–0:45 | 1. Portada | Pedimos 90.186 € para AtiendeIA | [ ] |
+| 0:45–2:00 | 2. Problema | 37 h al mes de trabajo mecánico ≈ 555 € (estimación con supuestos) | [ ] |
+| 2:00–3:00 | 3. Solución | Resuelve el caso entero; tú confirmas | [ ] |
+| 3:00–6:00 | 4. Demo en vivo | Correo M001 (devolución) y correo trampa M003; enseñar pendientes y traza. Plan B si Ollama va lento: la traza grabada | [ ] |
+| 6:00–7:00 | 5. Arquitectura | 4 agentes, por qué no uno solo | [ ] |
+| 7:00–8:00 | 6. Resultados medidos | 20/20, acierto@3 = 1, abstención 6/6, tokens por sesión | [ ] |
+| 8:00–9:00 | 7. Mercado | 418.000 → 31.000 → 268; competencia por resolución | [ ] |
+| 9:00–9:45 | 8. ¿Y si es gratis? | Vendemos el proceso; un modelo mejor nos abarata | [ ] |
+| 9:45–11:00 | 9. Costes (obligatoria) | El modelo es 4,08 €/tienda, el 2,7 % del precio; margen 89 % | [ ] |
+| 11:00–12:00 | 10. Inversión y ROI | 90.186 €, equilibrio en el mes 18, recuperada en el 30, ROI 109 % | [ ] |
+| 12:00–12:45 | 11. Cumplimiento (obligatoria) | Riesgo limitado, art. 50; RGPD art. 28 | [ ] |
+| 12:45–13:30 | 12. Riesgos | GPU +50 % casi no mueve; lo que importa es vender y retener | [ ] |
+| 13:30–14:00 | 13. Análisis de incidencias | A quién reclamar, con IC y p-valor | [ ] |
+| 14:00–14:30 | 14. Roadmap | Hitos medibles | [ ] |
+| 14:30–15:00 | 15. Cierre | Qué pedimos y por qué | [ ] |
 
 Notas del ensayo:
 - Tiempo medido en cada ensayo: [ ]
-- Quién presenta cada parte: [ ]
+- Antes de la demo: Ollama abierto, `python indexar.py` hecho, la app ya arrancada y una primera pregunta lanzada para que el modelo esté cargado en memoria.

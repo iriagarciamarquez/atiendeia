@@ -25,7 +25,7 @@ button.sec { background:#eef1f8; color:var(--tinta); } button:disabled { opacity
 .fuente { font-size:.85rem; border-top:1px solid var(--linea); padding:.5rem 0; color:var(--suave); }
 .fuente b { color:var(--tinta); }
 table { width:100%; border-collapse:collapse; font-size:.85rem; } th, td { text-align:left; padding:.35rem .4rem; border-bottom:1px solid var(--linea); }
-th { color:var(--suave); font-weight:600; } td.num { text-align:right; font-variant-numeric: tabular-nums; }
+th { color:var(--suave); font-weight:600; } td.num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
 .paso { font-size:.85rem; padding:.45rem 0; border-bottom:1px solid var(--linea); }
 .et { display:inline-block; font-size:.72rem; padding:.1rem .45rem; border-radius:6px; margin-left:.3rem; background:#eef1f8; }
 .et.ejecutada { background:#e3f4ea; color:var(--ok); } .et.pendiente { background:#fff1dc; color:var(--aviso); }
@@ -34,6 +34,10 @@ th { color:var(--suave); font-weight:600; } td.num { text-align:right; font-vari
 .pend pre { white-space:pre-wrap; margin:.4rem 0; font-size:.8rem; background:var(--fondo); padding:.4rem; border-radius:6px; }
 .pend .botones { display:flex; gap:.4rem; }
 .vacio { color:var(--suave); font-size:.85rem; }
+.hallazgo { border-left:4px solid var(--mal); padding:.4rem .7rem; margin:.6rem 0; font-size:.85rem; line-height:1.45; background:#fdf6f5; border-radius:0 8px 8px 0; }
+.barra { height:8px; background:#eef1f8; border-radius:4px; position:relative; min-width:80px; }
+.barra span { position:absolute; left:0; top:0; bottom:0; background:var(--acento); border-radius:4px; }
+tr.senalado td { color:var(--mal); font-weight:600; } tr.senalado .barra span { background:var(--mal); }
 </style>
 </head>
 <body>
@@ -73,6 +77,12 @@ th { color:var(--suave); font-weight:600; } td.num { text-align:right; font-vari
     <div class="tarjeta">
       <h2>Pendiente de tu confirmación</h2>
       <div id="pendientes"></div>
+    </div>
+    <div class="tarjeta">
+      <h2>Análisis de incidencias</h2>
+      <p class="vacio">¿Qué producto o qué transportista nos da más trabajo? Cuentas sobre la hoja de pedidos e incidencias, sin modelo de IA.</p>
+      <button id="analizar" class="sec">Analizar</button>
+      <div id="analisis"></div>
     </div>
   </aside>
 </main>
@@ -170,6 +180,35 @@ async function cargarPendientes() {
     botones.append(ok, no); div.append(botones); c.append(div);
   }
 }
+
+async function analizar() {
+  const c = $("analisis"); c.textContent = "Calculando…"; $("analizar").disabled = true;
+  try {
+    const r = await (await fetch("/api/analisis")).json();
+    c.textContent = "";
+    if (r.error) { c.append(el("div", "vacio", r.error)); return; }
+    const pct = (x) => (x * 100).toFixed(1).replace(".", ",") + " %";
+    c.append(el("p", "vacio", `${r.pedidos} pedidos y ${r.incidencias} incidencias (${pct(r.tasa_global)}) en ${r.meses} meses. Fuente: ${r.fuente}.`));
+    if (!r.hallazgos.length) c.append(el("p", "vacio", "Ninguna diferencia es estadísticamente significativa."));
+    for (const h of r.hallazgos) {
+      const d = el("div", "hallazgo");
+      d.append(el("b", null, `${h.grupo} · ${h.tipo}`), el("div", null, `${pct(h.tasa)} frente a ${pct(h.tasa_resto)} del resto (×${String(h.veces).replace(".", ",")}, ${h.p_valor < 0.001 ? "p < 0,001" : "p = " + String(h.p_valor.toPrecision(2)).replace(".", ",")}). Unas ${h.evitables_mes.toString().replace(".", ",")} incidencias al mes evitables.`), el("div", null, "Decisión: " + h.decision));
+      c.append(d);
+    }
+    for (const [tipo, t] of Object.entries(r.tablas)) {
+      const tabla = el("table"); const max = Math.max(...t.filas.map(f => f.ic95[1]));
+      tabla.append(el("caption", "vacio", `${tipo} por ${t.dimension}`));
+      for (const f of t.filas) {
+        const tr = el("tr", f.senalado ? "senalado" : ""); const b = el("div", "barra"); const s = el("span"); s.style.width = (100 * f.tasa / max) + "%"; b.append(s);
+        const td = el("td"); td.append(b);
+        tr.append(el("td", null, f.grupo), td, el("td", "num", pct(f.tasa))); tabla.append(tr);
+      }
+      c.append(tabla);
+    }
+  } catch (e) { c.textContent = "No se ha podido hacer el análisis."; }
+  finally { $("analizar").disabled = false; }
+}
+$("analizar").onclick = analizar;
 
 document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("pregunta").value = b.dataset.p; $("pregunta").focus(); });
 $("enviar").onclick = preguntar;
