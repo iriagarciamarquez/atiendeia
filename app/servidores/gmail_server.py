@@ -13,12 +13,15 @@ try:  # mcp 1.x (la versión fijada en requirements.txt)
 except ImportError:  # mcp 2.x renombró FastMCP a MCPServer con la misma forma de uso; así un pip sin versión fijada no rompe el arranque
     from mcp.server.mcpserver import MCPServer as FastMCP
 
-from config import DEMO, MODO_PLATAFORMAS
+from config import DEMO, MODELO_CHAT, MODO_PLATAFORMAS
 
 BANDEJA_DEMO = DEMO / "gmail" / "bandeja.json"
 BORRADORES_DEMO = DEMO / "gmail" / "borradores.jsonl"
 mcp = FastMCP("gmail", log_level="WARNING")
 GOOGLE = MODO_PLATAFORMAS == "google"
+# AI Act art. 50(2): el texto generado por IA lleva una marca legible por máquina. Va en las cabeceras del correo,
+# así que la conserva el borrador de Gmail y viaja con el correo cuando la persona lo envía.
+MARCA_IA = {"X-AI-Generated": "true", "X-AI-Generator": f"AtiendeIA ({MODELO_CHAT})"}
 
 
 def _gmail():
@@ -99,11 +102,13 @@ def crear_borrador(para: str, asunto: str, cuerpo: str) -> str:
         if GOOGLE:
             msg = EmailMessage()
             msg["To"], msg["Subject"] = para, asunto
+            for cabecera, valor in MARCA_IA.items():
+                msg[cabecera] = valor
             msg.set_content(cuerpo)
             raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
             r = _gmail().users().drafts().create(userId="me", body={"message": {"raw": raw}}).execute()
             return f"Borrador creado en Gmail (id {r['id']})"
-        borrador = {"id": f"B{datetime.now():%Y%m%d%H%M%S}", "para": para, "asunto": asunto, "cuerpo": cuerpo}
+        borrador = {"id": f"B{datetime.now():%Y%m%d%H%M%S}", "para": para, "asunto": asunto, "cuerpo": cuerpo, "cabeceras": MARCA_IA}
         with open(BORRADORES_DEMO, "a", encoding="utf-8") as f:
             f.write(json.dumps(borrador, ensure_ascii=False) + "\n")
         return f"Borrador creado (id {borrador['id']})"

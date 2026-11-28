@@ -90,6 +90,12 @@ def registrar_incidencia(pedido: str, tipo: str, descripcion: str) -> str:
     tipo = tipo.strip().lower() if tipo.strip().lower() in TIPOS else "otro"
     try:
         existentes = _filas("Incidencias")
+        # Barandilla: si el pedido ya tiene una incidencia abierta del mismo tipo, no se abre otra (el 28-11, dos pruebas
+        # con Google dejaron INC-013 e INC-014 para la misma devolución).
+        repetida = next((f for f in existentes if f["pedido"].strip().upper() == pedido.strip().upper()
+                         and f["tipo"].strip().lower() == tipo and f["estado"].strip().lower() == "abierta"), None)
+        if repetida:
+            return f"No se ha registrado: el pedido {pedido.strip().upper()} ya tiene abierta la incidencia {repetida['id']} ({tipo})"
         fila = {"id": f"INC-{len(existentes) + 1:03d}", "fecha": date.today().isoformat(), "pedido": pedido.strip().upper(),
                 "tipo": tipo, "descripcion": descripcion[:300], "estado": "abierta"}
         if GOOGLE:

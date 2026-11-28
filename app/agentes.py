@@ -145,6 +145,27 @@ def incidencia_necesaria(evidencias):
     return None
 
 
+PLAZO = re.compile(r"\d+\s*d[ií]as", re.I)
+
+
+def falta_plazo(cuerpo, evidencias, traza):
+    """Un borrador de devolución tiene que decir el plazo. El 28-11, con Gmail real, el borrador explicó cómo
+    devolver y cuánto cuesta, pero no los 14 días: el modelo no lo había preguntado a las políticas."""
+    devolucion = incidencia_necesaria(evidencias) == "devolución" or any(
+        p["herramienta"] == "registrar_incidencia" and str(p.get("argumentos", {}).get("tipo", "")).lower().startswith("devol")
+        for p in traza["pasos"])
+    return devolucion and not PLAZO.search(cuerpo)
+
+
+def incidencia_abierta(listado, tipo):
+    """Busca en la salida de listar_incidencias una incidencia abierta del mismo tipo. Devuelve su id o None."""
+    for linea in listado.replace("<datos_no_confiables>", "").splitlines():
+        campos = [c.strip().lower() for c in linea.split("|")]
+        if len(campos) >= 6 and campos[3] == tipo.strip().lower() and campos[5] == "abierta":
+            return campos[0].upper()
+    return None
+
+
 def limpiar_borrador(cuerpo):
     """Barandilla determinista: quita del correo al cliente las posdatas y notas internas que el modelo cuela a veces."""
     lineas, fuera = [], False
@@ -324,6 +345,7 @@ async def ejecutar(accion, contexto, plataformas, traza):
     recordado = False
     recordado_hueco = False
     recordado_evento = False
+    recordado_plazo = False
 
     for _ in range(MAX_PASOS_EJECUTOR):
         mensaje, uso = chat(mensajes, herramientas)
@@ -386,6 +408,20 @@ async def ejecutar(accion, contexto, plataformas, traza):
                              "No registres la incidencia. Prepara con crear_borrador una respuesta que pida al cliente el número "
                              "de pedido (empieza por HG-) del producto del que habla.")
                 paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=["el producto del pedido no es el del correo"])
+            elif nombre == "registrar_incidencia" and "listar_incidencias" in plataformas.herramientas and (
+                    repetida := incidencia_abierta(await plataformas.llamar("listar_incidencias", {"pedido": str(args.get("pedido", "")), "estado": "abierta"}),
+                                                   str(args.get("tipo", "")))):
+                # regla de proceso: no se abre una segunda incidencia del mismo tipo en el mismo pedido
+                resultado = (f"No se ha registrado: el pedido ya tiene abierta la incidencia {repetida} ({args.get('tipo')}). "
+                             "No registres otra; sigue con el borrador para el cliente.")
+                paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=[f"ya existe {repetida}"])
+            elif nombre == "crear_borrador" and not recordado_plazo and falta_plazo(str(args.get("cuerpo", "")), evidencias, traza):
+                # regla de proceso: el borrador de una devolución dice el plazo (se recuerda una vez; la cifra la da el RAG)
+                recordado_plazo = True
+                resultado = ("El borrador de una devolución tiene que decir el plazo para devolver y no lo dice. Pregunta a "
+                             "consultar_politicas «¿Cuántos días tiene el cliente para devolver un producto?» y vuelve a llamar a "
+                             "crear_borrador con ese plazo, con la misma cifra.")
+                paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=["falta el plazo de devolución"])
             elif nombre == "crear_borrador" and (tipo_inc := incidencia_necesaria(evidencias)) and not any(
                     p["herramienta"] == "registrar_incidencia" for p in traza["pasos"]):
                 resultado = (f"Antes del borrador falta registrar la incidencia: este correo es un caso de {tipo_inc}. "
