@@ -14,6 +14,7 @@ Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia · Repositori
 |---|---|---|
 | Claude (claude.ai, app de escritorio) | Generar y corregir el código de la app a partir de nuestras pruebas, las políticas de la tienda ficticia, la guía técnica y las plantillas | `app/`, `docs/`, `prompts/` |
 | Claude Code (claude.ai/code) | Análisis de incidencias del producto, modelo financiero como script, cálculo de TAM/SAM/SOM, redacción de esta memoria y de las slides | `app/analisis.py`, `finanzas/`, `mercado/`, `memoria/`, `pitch/` |
+| Claude (claude.ai, 28-11) | Arranque en cualquier sistema, conexión con Google, reglas nuevas del ejecutor, marca de IA, rediseño de la web, medición final | `arrancar.py`, `app/`, `medicion/` |
 | Búsqueda web con IA | Fuentes del mercado, la competencia y el AI Act (cada dato lleva su enlace) | `mercado/analisis-estrategico.md` |
 | Ollama: qwen3:4b-instruct y bge-m3 | Son los modelos que lleva dentro el producto | `app/config.py` |
 
@@ -29,7 +30,7 @@ Todo el código lo hemos ejecutado, probado y entendido; las decisiones salieron
 
 **Qué hace AtiendeIA que no haría un formulario.** Un formulario o un chatbot de reglas solo reconoce frases previstas y no actúa. AtiendeIA **entiende el correo en lenguaje natural**, **decide** qué consultar (el pedido en Sheets, la agenda en Calendar, las políticas), **cruza** el pedido real con la política aplicable, **registra** la incidencia, **redacta** una respuesta personalizada que **cita** la política y **se abstiene** si la política no lo dice. Todo queda pendiente hasta que una persona pulsa «Confirmar».
 
-**Resultado medido** (batería de 20 peticiones típicas con comprobación automática, `medicion/prueba_casos.json`): **19 de 20** resueltas con la versión final (las baterías anteriores dieron 16, 19 y 20 con un corpus mínimo; cada fallo se convirtió en una regla del sistema, §3). El de la medición anterior (un borrador sin el plazo de 14 días) lo resolvió una regla nueva; el que queda es una duda de factura que no menciona los 30 días para corregirla. **Revisado a mano**, el caso de Tenerife pasa la comprobación automática (nombra Canarias) pero razona mal, y un borrador de garantía escribe mal el correo de la tienda: en la práctica, 18 de 20. Por eso nada se envía sin que lo lea una persona.
+**Resultado medido** (batería de 20 peticiones típicas con comprobación automática, `medicion/prueba_casos.json`): **19 de 20** resueltas con la versión final (las baterías anteriores dieron 16, 19 y 20 con un corpus mínimo; cada fallo se convirtió en una regla del sistema, §3). El de la medición anterior (un borrador sin el plazo de 14 días) lo resolvió una regla nueva; el que queda es una duda de factura que no menciona los 30 días para corregirla. **Revisado a mano** (`medicion/revision_manual.md`), el caso de Tenerife pasa la comprobación automática (nombra Canarias) pero razona mal, y un borrador de garantía escribe mal el correo de la tienda: en la práctica, 18 de 20. Por eso nada se envía sin que lo lea una persona.
 
 ## 2. Mercado, competencia y posicionamiento
 

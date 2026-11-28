@@ -62,7 +62,8 @@ Si algo falla al arrancar:
 - **macOS/Linux**: usar `python3 -m venv .venv` y activar el entorno con `source .venv/bin/activate`; dentro del entorno ya vale `python`.
 - **macOS, «arrancar.command no se puede abrir»**: clic derecho → Abrir, o usar `python3 arrancar.py` en la Terminal.
 - **Ubuntu/Debian, error al crear el entorno**: `sudo apt install python3-venv`.
-- **La primera respuesta tarda**: sin GPU, cada petición tarda entre 20 segundos y 5 minutos (medido en un portátil sin GPU, ver `medicion/`). Ollama tiene que estar abierto.
+- **macOS, se queda colgado al arrancar** (no responde y no carga el modelo): si la carpeta está en el Escritorio o en Documentos con iCloud activado, Python se bloquea leyendo archivos que iCloud aún no ha descargado. Mover la carpeta fuera, por ejemplo a `~/atiendeia`, y volver a arrancar.
+- **La primera respuesta tarda**: en un portátil sin GPU, cada petición tarda entre 20 segundos y 5 minutos; en un Mac con chip Apple, entre 1 y 90 segundos (ver `medicion/`). La primera de todas tarda más porque carga el modelo en memoria. Ollama tiene que estar abierto.
 
 ### Cómo sabemos que arranca en cualquier ordenador
 `pruebas/prueba_arranque.py` arranca la app entera con un **Ollama simulado** (`pruebas/ollama_falso.py`, respuestas fijas, sin descargar modelos): instalación, las tres plataformas MCP, el índice, el servidor con el puerto ocupado, el análisis y una petición de cada tipo a los agentes. GitHub Actions la ejecuta en **Windows, macOS y Linux con Python 3.10 a 3.14** (`.github/workflows/arranque.yml`, pestaña «Actions» del repositorio). Comprueba que arranca, no la calidad de las respuestas: esa se mide con el Ollama real (`medicion/`).

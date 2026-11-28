@@ -24,6 +24,8 @@ Modelos: Claude Haiku 5.5 al principio y Claude Opus 5.5 después. El registro d
 
 Usamos el techo (prudente): **≈ 43 $ ≈ 38 € a ~1,13 $/€** (comprobad el cambio oficial del BCE del día de entrega). Es lo que costaría a precio de API; en realidad lo pagamos dentro de una suscripción. Frente a una inversión de ~90.000 €, el coste de construir la app es despreciable (< 0,05 %).
 
+**Alejandra (28-11-2026).** Chat de claude.ai (Claude Opus 5.5) con el plan Pro, 15 €/mes, usado 1 día para el proyecto: arranque multiplataforma, conexión real con Google, reglas nuevas del ejecutor, rediseño de la interfaz y medición final. Ese plan no muestra los tokens, así que contamos **lo pagado, prorrateado: 15 € / 30 días × 1 día = 0,50 €** (factura de la suscripción; no es una estimación a ojo, pero tampoco un recuento de tokens).
+
 Pendiente: sumar los tokens de las sesiones de las demás compañeras (por ejemplo, la que preparó la memoria y las diapositivas), leídos con `/cost` en Claude Code o con la página de uso.
 
 **Cómo leerlo en otras herramientas (no estimarlo):**
@@ -49,12 +51,3 @@ Notas para la memoria:
 - Los segundos son de un Mac con GPU integrada: la misma batería tardó ×3,4 más en el portátil sin GPU. El modelo financiero usa ×2,4 como aceleración del servidor frente al Mac (= ×8 frente al portátil sin GPU ÷ 3,4).
 
 Lo calcula `finanzas/modelo_financiero.py` (resultado en `finanzas/resultados.json`): tokens MEDIDOS por tipo de sesión × mezcla ESTIMADA (300 correos, 100 consultas a plataformas, 100 dudas de política, 20 fuera de la documentación) = **520 sesiones, 6.092.180 tokens de entrada, 317.400 de salida, 87 % en caché**. Como el modelo es abierto no hay precio por token: el coste es el servidor (1,70 h de GPU por tienda y mes → 3,02 € por tienda con el servidor lleno).
-
-## B (plantilla anterior)
-Fuente: campos `prompt_eval_count` (entrada) y `eval_count` (salida) de cada respuesta de Ollama.
-
-| Fecha | Caso de prueba | Entrada | Salida | Duración total | Herramientas llamadas | Resultado |
-|---|---|---|---|---|---|---|
-| | | | | | | ok / fallo |
-
-Media por sesión: entrada [ ] · salida [ ] · sesiones de prueba [ ]

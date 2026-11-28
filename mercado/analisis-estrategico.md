@@ -125,7 +125,7 @@ La matriz BCG clasifica productos dentro de una cartera. AtiendeIA es un solo pr
 
 **Actividades de apoyo:**
 - **Infraestructura:** servidor con GPU en la UE.
-- **Tecnología:** modelos abiertos (Qwen3, nomic-embed-text).
+- **Tecnología:** modelos abiertos (Qwen3 y bge-m3).
 - **Recursos humanos:** equipo pequeño.
 
 **Dónde está nuestra ventaja:** en **operaciones**. Las reglas fijas del negocio las garantiza el código (incidencia obligatoria, hueco libre en la agenda, limpieza del borrador), el verificador revisa el trabajo y la calidad está **medida**: 20 de 20 casos y 95,8 % de cobertura con 100 % de abstención correcta.
