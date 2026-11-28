@@ -20,7 +20,7 @@ Qué hace el agente que no haría un formulario: entiende el correo en lenguaje 
 > Los datos de demostración pertenecen a **Hogaria, una tienda ficticia de pequeño electrodoméstico**: políticas en `data/corpus/`, pedidos, correos y agenda en `data/demo/`. Todos los clientes son ficticios.
 
 ## Requisitos
-- Python 3.14 (la versión que usamos; el código funciona desde la 3.10)
+- Python 3.10 o superior (lo probamos con la 3.14). `requirements.txt` instala numpy 2.5.5 desde la 3.12 y numpy 2.2.6 en la 3.10 y la 3.11, porque la 2.5.5 exige 3.12. Comprobar la versión con `python --version` (en macOS, `python3 --version`)
 - [Ollama](https://ollama.com) instalado y abierto
 - Dos modelos abiertos y gratuitos (no se paga ningún token):
   - `qwen3:4b-instruct` → entiende, decide y redacta
@@ -38,7 +38,13 @@ python probar.py        # comprueba las 3 plataformas (no necesita el modelo)
 python indexar.py       # trocea y vectoriza la documentación de data/corpus
 python servidor.py      # arranca la web
 ```
-Abrir **http://localhost:8000**. En macOS/Linux, activar el entorno con `source .venv/bin/activate`.
+Abrir **http://localhost:8000**.
+
+Si algo falla al arrancar:
+- **Windows, «python no se reconoce»**: usar `py` en lugar de `python` (por ejemplo, `py -m venv .venv`).
+- **Windows, «la ejecución de scripts está deshabilitada»** al activar el entorno: ejecutar una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y volver a activarlo.
+- **macOS/Linux**: usar `python3 -m venv .venv` y activar el entorno con `source .venv/bin/activate`; dentro del entorno ya vale `python`.
+- **La primera respuesta tarda**: sin GPU, cada petición tarda entre 20 segundos y 5 minutos (medido en un portátil sin GPU, ver `medicion/`). Ollama tiene que estar abierto.
 
 Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con datos ficticios en `data/demo/`, para que funcione en cualquier portátil sin cuentas. Para las plataformas reales de Google, ver «Modo Google».
 
