@@ -17,6 +17,8 @@
   --aviso:#fbbf24; --aviso-claro:rgba(251,191,36,.12); --aviso-borde:rgba(251,191,36,.35);
   --mal:#f87171; --mal-claro:rgba(248,113,113,.12); --mal-borde:rgba(248,113,113,.35);
   --gmail:#ff8a80; --sheets:#4ade80; --cal:#7cb4ff; --local:#a8b3c7; --sis:#b69cff;
+  --gmail-t:rgba(255,138,128,.14); --gmail-b:rgba(255,138,128,.35); --sheets-t:rgba(74,222,128,.13); --sheets-b:rgba(74,222,128,.35);
+  --cal-t:rgba(124,180,255,.14); --cal-b:rgba(124,180,255,.35); --local-t:rgba(168,179,199,.12); --local-b:rgba(168,179,199,.3); --sis-t:rgba(182,156,255,.14); --sis-b:rgba(182,156,255,.35);
   --sombra:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.25);
   --papel-correo:#f8fafc; --tinta-correo:#1d2939;
 }
@@ -30,6 +32,8 @@
   --aviso:#b54708; --aviso-claro:#fff4e0; --aviso-borde:#f9d48a;
   --mal:#b42318; --mal-claro:#fdeceb; --mal-borde:#f6c3be;
   --gmail:#b3261e; --sheets:#137333; --cal:#1a5fd0; --local:#475467; --sis:#5b3fb0;
+  --gmail-t:#fdeeed; --gmail-b:#f4cbc7; --sheets-t:#e9f6ee; --sheets-b:#bfe3cb; --cal-t:#eaf1fd; --cal-b:#c4d6f6;
+  --local-t:#f0f2f5; --local-b:#d6dbe3; --sis-t:#f2eefd; --sis-b:#d9cff6;
   --sombra:0 1px 2px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.05);
   --papel-correo:#f6f8fb; --tinta-correo:#1d2939;
 }
@@ -120,11 +124,11 @@ kbd { font-family:var(--mono); font-size:10.5px; background:rgba(255,255,255,.2)
 @media (max-width:900px) { .flujo, .garantias { grid-template-columns:1fr 1fr; } .etapa::after { display:none; } }
 
 /* Colores por plataforma */
-.c-gmail { color:var(--gmail); background:color-mix(in srgb, var(--gmail) 14%, transparent); border-color:color-mix(in srgb, var(--gmail) 35%, transparent) !important; }
-.c-sheets { color:var(--sheets); background:color-mix(in srgb, var(--sheets) 14%, transparent); border-color:color-mix(in srgb, var(--sheets) 35%, transparent) !important; }
-.c-calendario { color:var(--cal); background:color-mix(in srgb, var(--cal) 14%, transparent); border-color:color-mix(in srgb, var(--cal) 35%, transparent) !important; }
-.c-local { color:var(--local); background:color-mix(in srgb, var(--local) 12%, transparent); border-color:color-mix(in srgb, var(--local) 30%, transparent) !important; }
-.c-sistema { color:var(--sis); background:color-mix(in srgb, var(--sis) 14%, transparent); border-color:color-mix(in srgb, var(--sis) 35%, transparent) !important; }
+.c-gmail { color:var(--gmail); background:var(--gmail-t); border-color:var(--gmail-b) !important; }
+.c-sheets { color:var(--sheets); background:var(--sheets-t); border-color:var(--sheets-b) !important; }
+.c-calendario { color:var(--cal); background:var(--cal-t); border-color:var(--cal-b) !important; }
+.c-local { color:var(--local); background:var(--local-t); border-color:var(--local-b) !important; }
+.c-sistema { color:var(--sis); background:var(--sis-t); border-color:var(--sis-b) !important; }
 
 /* Agentes (qué ha trabajado) */
 .agentes-fila { display:flex; align-items:center; gap:6px; padding:12px 20px; border-bottom:1px solid var(--linea); flex-wrap:wrap; }

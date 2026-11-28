@@ -157,6 +157,19 @@ def falta_plazo(cuerpo, evidencias, traza):
     return devolucion and not PLAZO.search(cuerpo)
 
 
+ESTADO_INVENTADO = re.compile(r"(lleg[oó]|est[aá]|se encuentra|recibiste)[^.\n]{0,25}(en )?(buen|perfecto|correcto) estado|sin (ning[uú]n )?(da[ñn]o|desperfecto)|en buenas condiciones", re.I)
+
+
+def estado_inventado(cuerpo, evidencias):
+    """El borrador afirma cómo llegó el producto y nada de lo leído lo dice. El 28-11, con Gmail real, escribió
+    «ya que la freidora llegó en buen estado» para justificar los 5,95 €: un dato que el cliente nunca dio."""
+    m = ESTADO_INVENTADO.search(cuerpo)
+    if not m:
+        return None
+    leido = " ".join(e for e in evidencias if not e.startswith("Política verificada")).lower()
+    return None if ESTADO_INVENTADO.search(leido) else m.group(0)
+
+
 def incidencia_abierta(listado, tipo):
     """Busca en la salida de listar_incidencias una incidencia abierta del mismo tipo. Devuelve su id o None."""
     for linea in listado.replace("<datos_no_confiables>", "").splitlines():
@@ -346,6 +359,7 @@ async def ejecutar(accion, contexto, plataformas, traza):
     recordado_hueco = False
     recordado_evento = False
     recordado_plazo = False
+    recordado_estado = False
 
     for _ in range(MAX_PASOS_EJECUTOR):
         mensaje, uso = chat(mensajes, herramientas)
@@ -415,6 +429,12 @@ async def ejecutar(accion, contexto, plataformas, traza):
                 resultado = (f"No se ha registrado: el pedido ya tiene abierta la incidencia {repetida} ({args.get('tipo')}). "
                              "No registres otra; sigue con el borrador para el cliente.")
                 paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=[f"ya existe {repetida}"])
+            elif nombre == "crear_borrador" and not recordado_estado and (frase := estado_inventado(str(args.get("cuerpo", "")), evidencias)):
+                # regla de proceso: no se afirma cómo llegó el producto si el cliente no lo ha dicho (se recuerda una vez)
+                recordado_estado = True
+                resultado = (f"El borrador dice «{frase}», pero ni el correo ni el pedido lo dicen. No afirmes cómo llegó el producto: "
+                             "si un importe depende de eso, explica la condición tal como la da la política. Vuelve a llamar a crear_borrador.")
+                paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=["afirma el estado del producto sin que nadie lo diga"])
             elif nombre == "crear_borrador" and not recordado_plazo and falta_plazo(str(args.get("cuerpo", "")), evidencias, traza):
                 # regla de proceso: el borrador de una devolución dice el plazo (se recuerda una vez; la cifra la da el RAG)
                 recordado_plazo = True
