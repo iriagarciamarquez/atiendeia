@@ -14,14 +14,14 @@
 - [x] Respuestas de la defensa (defensa/preguntas.md, 32 preguntas)
 
 ## Pendiente: vosotras
-- [x] **Tokens de construcción** medidos (medicion/tokens.md, parte A) → 38 € en finanzas/supuestos.json, modelo regenerado, memoria (Anexo A), slides y defensa actualizadas, PDF regenerados
+- [x] **Tokens de construcción** medidos (medicion/tokens.md, parte A) → 88 € en finanzas/supuestos.json (las tres), modelo regenerado, memoria (Anexo A), slides y defensa actualizadas, PDF regenerados
 - [x] **DIRCE comprobado** en la nota oficial del INE (27-11-2026): todas las cifras coinciden
-- [ ] Modelo en trazabilidad.md para Claude Code (preguntar a Iria)
-- [ ] Tokens de construcción de Iria y Clara (medicion/tokens.md, parte A); la parte de Alejandra ya está (0,50 €)
+- [x] Modelo en trazabilidad.md para Claude Code: Claude Opus 5.5
+- [x] Tokens de construcción de las tres (medicion/tokens.md, parte A): 87,72 € ≈ 88 €
 - [x] Medición final con el código cerrado (28-11, tarde): 19/20 automática, 18/20 revisada a mano (medicion/revision_manual.md)
 - [x] Modo Google real probado (28-11): capturas en pitch/capturas, traza anonimizada en medicion/evidencias-google
 - [x] Arranque en un solo paso (`arrancar.py`, `.bat`, `.command`) y prueba con Ollama simulado (`pruebas/`): pasa en Linux con Python 3.13
-- [ ] Subir a GitHub y comprobar en la pestaña «Actions» que la prueba pasa en Windows, macOS y Linux (15 combinaciones)
+- [x] Subir a GitHub y comprobar en la pestaña «Actions» que la prueba pasa en Windows, macOS y Linux (15 combinaciones): en verde el 28-11
 - [ ] Arrancar con `arrancar.py` en un Windows y en un Mac de verdad, con el Ollama real, desde el zip descargado de GitHub, y probar el botón «Analizar»
 - [ ] Repartir quién presenta cada slide (pitch/guion-slides.md) y ensayar cronometrado
 - [ ] Ensayar la defensa sin ordenador, rotando quién responde

@@ -213,7 +213,7 @@ La mezcla de tareas de una tienda real es una **[ESTIMACIÓN]**.
 | Histórico ficticio de 6 meses con semilla (`data/demo/generar_historico.py`) | Con 5 pedidos no se puede analizar nada; los patrones están puestos a propósito para comprobar que el método los encuentra |
 | `medicion/probar_fallo_plataforma.py` | El enunciado pide documentar «qué pasa cuando una falla»: ahora hay una prueba que lo enseña |
 | TAM/SAM/SOM con el DIRCE 2025 (418.000 → 31.000 → 268) | Pendiente de la guía del grupo |
-| **Modelo financiero como script** (`finanzas/modelo_financiero.py` + `supuestos.json`) | Si una cifra no se puede reproducir, se suspende: el script lee los tokens medidos y regenera todo. Resultado el 27-11: margen 89 %, inversión 90.186 €, ROI 1,09; con las mediciones del 28-11: margen 90 %, inversión 89.760 €, recuperación en el mes 30, ROI 1,15 |
+| **Modelo financiero como script** (`finanzas/modelo_financiero.py` + `supuestos.json`) | Si una cifra no se puede reproducir, se suspende: el script lee los tokens medidos y regenera todo. Resultado el 27-11: margen 89 %, inversión 90.186 €, ROI 1,09; con las mediciones del 28-11: margen 90 %, inversión 89.810 €, recuperación en el mes 30, ROI 1,15 |
 | memoria.pdf (10 páginas) y slides.pdf (15) | Entregables del enunciado |
 
 **Lo que aprendimos del modelo financiero:** el coste del modelo es solo el 2,0 % del precio. Una subida del 50 % del servidor apenas mueve el ROI (1,15 → 1,02); lo que lo rompe es el precio y el coste de captar tiendas. Por eso el roadmap empieza midiendo eso.
@@ -238,7 +238,7 @@ El trabajo llegó como un zip hecho sobre la versión de la mañana; lo juntamos
 - [x] Subido a GitHub (privado): https://github.com/iriagarciamarquez/atiendeia. Revisado antes de subir: 59 archivos, sin secretos.
 - [x] Modo Google real conectado y probado (28-11): `probar.py` con datos reales y caso de la freidora completo. Falta guardar el vídeo y las capturas en `medicion/evidencias-google/`.
 - [ ] Mover `proyecto-deep` fuera de `claude-course-iria`: el `CLAUDE.md` de la carpeta padre (otro curso) se carga si se abre Claude Code dentro.
-- [x] Tokens de construcción, leídos del registro de uso de la herramienta de desarrollo (≈ 38 €, `medicion/tokens.md`).
+- [x] Tokens de construcción, leídos del registro de uso de la herramienta de desarrollo (≈ 88 € entre las tres, `medicion/tokens.md`).
 - [x] Número de empresas por tamaño (DIRCE 2025) para TAM, SAM y SOM (comprobar el desglose en INEbase).
 - [x] Modelo financiero, `memoria.pdf` y `slides.pdf`, regenerados con las mediciones del 28-11.
 - [ ] Ensayar el pitch (15 min) y la defensa (`defensa/preguntas.md`) sin ordenador, rotando quién responde.

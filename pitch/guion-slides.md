@@ -4,7 +4,7 @@ Diapositivas: `pitch/slides.html` → `slides.pdf` (Chrome/Edge → Imprimir →
 
 | Min | Slide | Mensaje en una frase | Quién |
 |---|---|---|---|
-| 0:00–0:45 | 1. Portada | Pedimos 89.760 € para AtiendeIA | [ ] |
+| 0:00–0:45 | 1. Portada | Pedimos 89.810 € para AtiendeIA | [ ] |
 | 0:45–2:00 | 2. Problema | 37 h al mes de trabajo mecánico ≈ 555 € (estimación con supuestos) | [ ] |
 | 2:00–3:00 | 3. Solución | Resuelve el caso entero; tú confirmas | [ ] |
 | 3:00–5:15 | 4. Demo en vivo | Correo M001 (devolución) y correo trampa M003; enseñar pendientes y traza. Plan B si Ollama va lento: la traza grabada | [ ] |
@@ -14,7 +14,7 @@ Diapositivas: `pitch/slides.html` → `slides.pdf` (Chrome/Edge → Imprimir →
 | 8:00–9:00 | 8. Mercado | 418.000 → 31.000 → 268; competencia por resolución | [ ] |
 | 9:00–9:45 | 9. ¿Y si es gratis? | Vendemos el proceso; un modelo mejor nos abarata | [ ] |
 | 9:45–11:00 | 10. Costes (obligatoria) | El modelo es 3,02 €/tienda, el 2,0 % del precio; margen 90 % | [ ] |
-| 11:00–12:00 | 11. Inversión y ROI | 89.760 €, equilibrio en el mes 18, recuperada en el 30, ROI 115 % | [ ] |
+| 11:00–12:00 | 11. Inversión y ROI | 89.810 €, equilibrio en el mes 18, recuperada en el 30, ROI 115 % | [ ] |
 | 12:00–12:45 | 12. Cumplimiento (obligatoria) | Riesgo limitado, art. 50; RGPD art. 28 | [ ] |
 | 12:45–13:30 | 13. Riesgos | GPU +50 % casi no mueve; lo que importa es vender y retener | [ ] |
 | 13:30–14:00 | 14. Análisis de incidencias | A quién reclamar, con IC y p-valor | [ ] |

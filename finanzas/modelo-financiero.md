@@ -20,13 +20,13 @@ python finanzas/modelo_financiero.py
 3. **Capacidad del servidor** = 10 h × 22 días × 60 % = 132 h útiles ÷ 1,70 h = **77 tiendas por servidor** → 232,30 € ÷ 77 = **3,02 €/tienda**.
 4. **Margen por tienda** = 149 € − 3,02 € − 12,48 € (soporte y cobro) = **133,50 € (90 %)**.
 5. **Simulación de 36 meses:** meses 1–3 de piloto sin ingresos; después altas (3, 4, 5… hasta 14 al mes), bajas del 3 % mensual, un servidor más cada 77 tiendas, CAC de 450 € por alta, equipo fijo y dos contrataciones (meses 13 y 25).
-6. **Inversión necesaria** = la caja acumulada más negativa (lo que el inversor tiene que poner): **89.760 €** (mes 17).
+6. **Inversión necesaria** = la caja acumulada más negativa (lo que el inversor tiene que poner): **89.810 €** (mes 17).
 7. **Recuperación** = el mes en que la caja acumulada vuelve a ser ≥ 0: **mes 30**.
-8. **ROI a 3 años** = caja acumulada en el mes 36 ÷ inversión = 103.360 ÷ 89.760 = **1,15**.
+8. **ROI a 3 años** = caja acumulada en el mes 36 ÷ inversión = 103.310 ÷ 89.810 = **1,15**.
 9. **Punto de equilibrio en usuarios** = costes fijos ÷ margen por tienda = **66 tiendas** (año 2) y **86** (año 3).
 
 ## Resumen de resultados
-Ver `resultados.md` (generado). Escenarios: GPU +50 % → ROI 1,02; GPU la mitad de rápida → 0,98; bajas del 5 % → 0,16; precio −20 % → −0,27; CAC doble → −0,47.
+Ver `resultados.md` (generado). Escenarios: GPU +50 % → ROI 1,02; GPU la mitad de rápida → 0,97; bajas del 5 % → 0,16; precio −20 % → −0,27; CAC doble → −0,47.
 
 ## Pendiente
 - `coste_construccion_eur` en `supuestos.json`: leerlo del usage de la herramienta (medicion/tokens.md, parte A) y volver a ejecutar.
