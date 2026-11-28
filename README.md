@@ -20,31 +20,52 @@ Qué hace el agente que no haría un formulario: entiende el correo en lenguaje 
 > Los datos de demostración pertenecen a **Hogaria, una tienda ficticia de pequeño electrodoméstico**: políticas en `data/corpus/`, pedidos, correos y agenda en `data/demo/`. Todos los clientes son ficticios.
 
 ## Requisitos
-- Python 3.10 o superior (lo probamos con la 3.14). `requirements.txt` instala numpy 2.5.5 desde la 3.12 y numpy 2.2.6 en la 3.10 y la 3.11, porque la 2.5.5 exige 3.12. Comprobar la versión con `python --version` (en macOS, `python3 --version`)
-- [Ollama](https://ollama.com) instalado y abierto
-- Dos modelos abiertos y gratuitos (no se paga ningún token):
+- **Python 3.10 o superior** ([python.org](https://www.python.org/downloads/); en Windows, marcar «Add python.exe to PATH» al instalar). Lo probamos con la 3.14, y la prueba automática lo arranca con la 3.10, 3.11, 3.12, 3.13 y 3.14.
+- **[Ollama](https://ollama.com/download)** instalado (Windows, macOS o Linux).
+- Internet **solo la primera vez**: para instalar las librerías y descargar los dos modelos abiertos y gratuitos (unos 3 GB; no se paga ningún token):
   - `qwen3:4b-instruct` → entiende, decide y redacta
   - `nomic-embed-text` → convierte texto en vectores para el buscador (RAG)
 
-## Arranque en localhost (Windows, PowerShell)
+## Arranque en un solo paso (Windows, macOS y Linux)
+Desde la carpeta del proyecto (la que contiene este README):
+
+| Sistema | Comando | O bien |
+|---|---|---|
+| Windows (PowerShell o CMD) | `py arrancar.py` | doble clic en `arrancar.bat` |
+| macOS | `python3 arrancar.py` | doble clic en `arrancar.command` |
+| Linux | `python3 arrancar.py` | `bash arrancar.command` |
+
+`arrancar.py` solo usa la biblioteca estándar de Python y hace lo mismo que los pasos manuales de abajo:
+1. comprueba que Python es 3.10 o superior;
+2. crea el entorno virtual `app/.venv` e instala `app/requirements.txt` (solo la primera vez);
+3. comprueba que Ollama responde (si está instalado pero cerrado, lo abre) y descarga los modelos que falten;
+4. arranca `app/servidor.py`, que crea el índice de documentos si falta o si `data/corpus` ha cambiado, y abre **http://localhost:8000** en el navegador (si el puerto 8000 está ocupado, usa el siguiente libre y lo dice).
+
+Si algo falla, el propio comando dice qué falta y cómo arreglarlo; al repetirlo, retoma donde lo dejó.
+
+### Arranque paso a paso (lo mismo, a mano)
 ```powershell
 ollama pull qwen3:4b-instruct
 ollama pull nomic-embed-text
 cd app
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python probar.py        # comprueba las 3 plataformas (no necesita el modelo)
-python indexar.py       # trocea y vectoriza la documentación de data/corpus
-python servidor.py      # arranca la web
+python indexar.py       # trocea y vectoriza la documentación de data/corpus (servidor.py también lo hace si falta)
+python servidor.py      # arranca la web y abre el navegador
 ```
-Abrir **http://localhost:8000**.
 
 Si algo falla al arrancar:
 - **Windows, «python no se reconoce»**: usar `py` en lugar de `python` (por ejemplo, `py -m venv .venv`).
-- **Windows, «la ejecución de scripts está deshabilitada»** al activar el entorno: ejecutar una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y volver a activarlo.
+- **Windows, «la ejecución de scripts está deshabilitada»** al activar el entorno: ejecutar una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y volver a activarlo (con `arrancar.py` no hace falta activar nada).
 - **macOS/Linux**: usar `python3 -m venv .venv` y activar el entorno con `source .venv/bin/activate`; dentro del entorno ya vale `python`.
+- **macOS, «arrancar.command no se puede abrir»**: clic derecho → Abrir, o usar `python3 arrancar.py` en la Terminal.
+- **Ubuntu/Debian, error al crear el entorno**: `sudo apt install python3-venv`.
 - **La primera respuesta tarda**: sin GPU, cada petición tarda entre 20 segundos y 5 minutos (medido en un portátil sin GPU, ver `medicion/`). Ollama tiene que estar abierto.
+
+### Cómo sabemos que arranca en cualquier ordenador
+`pruebas/prueba_arranque.py` arranca la app entera con un **Ollama simulado** (`pruebas/ollama_falso.py`, respuestas fijas, sin descargar modelos): instalación, las tres plataformas MCP, el índice, el servidor con el puerto ocupado, el análisis y una petición de cada tipo a los agentes. GitHub Actions la ejecuta en **Windows, macOS y Linux con Python 3.10 a 3.14** (`.github/workflows/arranque.yml`, pestaña «Actions» del repositorio). Comprueba que arranca, no la calidad de las respuestas: esa se mide con el Ollama real (`medicion/`).
 
 Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con datos ficticios en `data/demo/`, para que funcione en cualquier portátil sin cuentas. Para las plataformas reales de Google, ver «Modo Google».
 
@@ -59,7 +80,8 @@ Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con da
 | `python vigilar.py --una` | Tarea en bucle: revisa la bandeja y prepara cada caso (una vuelta; sin `--una` repite cada 10 min con límites) |
 | `python analisis.py` | Análisis de incidencias por producto y transportista (también en la web, tarjeta «Análisis de incidencias»). Guarda `medicion/analisis_incidencias.json` |
 | `python ../medicion/probar_fallo_plataforma.py` | Qué pasa cuando una plataforma MCP no arranca o su API falla (sin modelo) |
-| `python autorizar.py` | Solo modo Google: autoriza la app en la cuenta (una vez) |
+| `python ../pruebas/prueba_arranque.py` | Prueba de arranque con Ollama simulado (la misma que ejecuta GitHub Actions) |
+| `python autorizar.py` | Solo modo Google: autoriza la app en la cuenta (una vez; antes `pip install -r requirements-google.txt`) |
 
 Plan de negocio (desde la raíz, con `pip install -r finanzas/requirements.txt`): `python finanzas/modelo_financiero.py` regenera todas las cifras financieras y `python memoria/construir.py` la memoria en HTML (imprimir a PDF). Entregables: **`memoria.pdf`** y **`slides.pdf`** en la raíz.
 
@@ -90,11 +112,12 @@ Patrón: **orquestador con trabajadores + verificador**. Escrituras: siempre pen
 2. Descargar el JSON y guardarlo como `secretos/credentials.json`.
 3. Crear una hoja de Google con dos pestañas, `Pedidos` e `Incidencias`, y copiar en ellas el contenido de `data/demo/sheets/pedidos.csv` e `incidencias.csv` (Archivo → Importar).
 4. En `app/.env`: `MODO_PLATAFORMAS=google` y `SHEET_ID=` el id de la hoja (está en su URL, entre `/d/` y `/edit`).
-5. `python autorizar.py` (se abre el navegador una vez) y relanzar `python servidor.py`.
+5. Desde `app/`: `pip install -r requirements-google.txt`, `python autorizar.py` (se abre el navegador una vez) y relanzar `python servidor.py`.
 
 Permisos pedidos: hojas de cálculo, leer Gmail y crear borradores (**no enviar**) y gestionar eventos del calendario.
 
 ## Estructura
+- `arrancar.py` (+ `arrancar.bat` y `arrancar.command`) arranque en un solo paso · `pruebas/` prueba de arranque con Ollama simulado · `.github/workflows/` la misma prueba en Windows, macOS y Linux
 - `app/` código · `app/servidores/` los tres servidores MCP · `app/static/` la web
 - `data/corpus/` políticas indexadas · `data/eval/` preguntas anotadas · `data/demo/` datos ficticios
 - `medicion/` cifras medidas · `docs/guia-tecnica.md` cómo funciona todo, explicado · `docs/referencia/` enunciado

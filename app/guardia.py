@@ -12,7 +12,7 @@ import threading
 import uuid
 from datetime import datetime
 
-from config import DATOS
+from config import PENDIENTES
 
 ESCRITURA = {"registrar_incidencia", "crear_borrador", "crear_evento"}
 
@@ -30,7 +30,7 @@ PATRONES = [
     r"contraseñ|password",
 ]
 
-_ARCHIVO = DATOS / "pendientes.json"
+_ARCHIVO = PENDIENTES
 _candado = threading.Lock()
 
 

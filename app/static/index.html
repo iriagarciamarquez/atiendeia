@@ -109,7 +109,10 @@ async function cargarEstado() {
         caja.append(b);
       }
     }
-    $("estado").textContent = `Modelo ${s.modelo_chat} · embeddings ${s.modelo_embed} · plataformas: ${s.plataformas} · índice ${s.indice ? "listo" : "SIN CREAR (python indexar.py)"}`;
+    let aviso = "";
+    if (!s.ollama) aviso = " · AVISO: Ollama no responde (ábrelo y recarga la página)";
+    else if (s.modelos_faltan.length) aviso = ` · AVISO: falta descargar ${s.modelos_faltan.map(m => "ollama pull " + m).join(" y ")}`;
+    $("estado").textContent = `Modelo ${s.modelo_chat} · embeddings ${s.modelo_embed} · plataformas: ${s.plataformas} · índice ${s.indice ? "listo" : "SIN CREAR (python indexar.py)"}${aviso}`;
   } catch { $("estado").textContent = "Sin conexión con el servidor"; }
 }
 

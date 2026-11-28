@@ -64,3 +64,16 @@ def embeber(textos):
     """Convierte textos en vectores con el modelo de embeddings. Devuelve (vectores, tokens)."""
     r = _post("/api/embed", {"model": MODELO_EMBED, "input": textos})
     return r["embeddings"], r.get("prompt_eval_count", 0)
+
+
+def estado_ollama():
+    """Comprueba antes de arrancar que Ollama responde y que los dos modelos están descargados.
+    Devuelve {"conectado": bool, "faltan": [modelos sin descargar], "error": texto}."""
+    try:
+        with urllib.request.urlopen(f"{OLLAMA_HOST}/api/tags", timeout=5) as r:
+            nombres = {m.get("name", "") for m in json.loads(r.read().decode("utf-8")).get("models", [])}
+    except Exception as e:
+        return {"conectado": False, "faltan": [MODELO_CHAT, MODELO_EMBED], "error": str(e)}
+    # Ollama guarda "nomic-embed-text" como "nomic-embed-text:latest"
+    faltan = [m for m in (MODELO_CHAT, MODELO_EMBED) if m not in nombres and f"{m}:latest" not in nombres]
+    return {"conectado": True, "faltan": faltan, "error": ""}

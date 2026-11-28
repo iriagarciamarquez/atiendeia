@@ -1,0 +1,9 @@
+# Saltos de línea fijos para que el arranque funcione igual en Windows, macOS y Linux,
+# aunque el repositorio se suba desde Windows (git cambia LF por CRLF si no se lo impide esto).
+*.py      text eol=lf
+*.command text eol=lf
+*.sh      text eol=lf
+*.bat     text eol=crlf
+*.pdf     binary
+*.png     binary
+*.npy     binary

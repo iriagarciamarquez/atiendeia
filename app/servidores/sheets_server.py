@@ -14,7 +14,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mcp.server.fastmcp import FastMCP
+try:  # mcp 1.x (la versión fijada en requirements.txt)
+    from mcp.server.fastmcp import FastMCP
+except ImportError:  # mcp 2.x renombró FastMCP a MCPServer con la misma forma de uso; así un pip sin versión fijada no rompe el arranque
+    from mcp.server.mcpserver import MCPServer as FastMCP
 
 from config import DEMO, MODO_PLATAFORMAS
 

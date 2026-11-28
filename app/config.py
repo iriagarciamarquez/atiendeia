@@ -1,6 +1,13 @@
 """Configuración de AtiendeIA. Lee app/.env si existe; si no, usa los valores por defecto."""
 import os
+import sys
 from pathlib import Path
+
+# En Windows, si la salida no es la consola (redirigida a un archivo), su codificación no admite «✗» o «…»:
+# mejor sustituir un carácter que romper el programa.
+for _flujo in (sys.stdout, sys.stderr):
+    if hasattr(_flujo, "reconfigure"):
+        _flujo.reconfigure(errors="replace")
 
 APP = Path(__file__).resolve().parent
 RAIZ = APP.parent
@@ -25,6 +32,13 @@ def _cargar_env(ruta):
 
 
 _cargar_env(APP / ".env")
+
+# Solo para la prueba de arranque (pruebas/prueba_arranque.py, con un Ollama simulado): el índice, las trazas y
+# las acciones pendientes van a otra carpeta para no mezclarse con los de verdad.
+if os.getenv("DIR_TRABAJO"):
+    INDICE = Path(os.environ["DIR_TRABAJO"]) / "indice"
+    LOGS = Path(os.environ["DIR_TRABAJO"]) / "logs"
+PENDIENTES = (Path(os.environ["DIR_TRABAJO"]) if os.getenv("DIR_TRABAJO") else DATOS) / "pendientes.json"
 
 # Modelos abiertos servidos con Ollama en local (sin pagar tokens por API)
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")

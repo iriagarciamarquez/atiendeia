@@ -1,0 +1,5 @@
+# Solo para MODO_PLATAFORMAS=google (Gmail, Sheets y Calendar reales): lo de la app + las librerías de Google.
+-r requirements.txt
+google-api-python-client==2.202.0
+google-auth-oauthlib==1.5.0
+google-auth-httplib2==0.4.4

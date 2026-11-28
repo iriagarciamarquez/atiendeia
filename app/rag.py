@@ -1,11 +1,12 @@
 """RAG: leer la documentación de la empresa, trocearlos, vectorizarlos y buscar los más parecidos a una consulta."""
+import hashlib
 import json
 import re
 
 import numpy as np
 from pypdf import PdfReader
 
-from config import CORPUS, INDICE, K, SOLAPE, TAM_FRAGMENTO
+from config import CORPUS, INDICE, K, MODELO_EMBED, SOLAPE, TAM_FRAGMENTO
 from llm import embeber
 
 EXTENSIONES = {".pdf", ".md", ".txt"}
@@ -44,9 +45,23 @@ def trocear(texto, tam=TAM_FRAGMENTO, solape=SOLAPE):
     return fragmentos
 
 
+def _documentos():
+    return sorted(p for p in CORPUS.rglob("*") if p.suffix.lower() in EXTENSIONES)
+
+
+def huella_corpus():
+    """Resumen (SHA-256) de los documentos y de los parámetros del troceado. Si cambia un documento, el tamaño
+    de fragmento o el modelo de embeddings, cambia la huella y el índice guardado ya no vale."""
+    h = hashlib.sha256(f"{MODELO_EMBED}|{TAM_FRAGMENTO}|{SOLAPE}".encode("utf-8"))
+    for doc in _documentos():
+        h.update(doc.relative_to(CORPUS).as_posix().encode("utf-8"))
+        h.update(doc.read_bytes().replace(b"\r\n", b"\n"))  # mismo resultado en Windows (CRLF) y en Mac/Linux (LF)
+    return h.hexdigest()
+
+
 def indexar():
     """Construye el índice: fragmentos en data/indice/fragmentos.json y vectores en data/indice/vectores.npy."""
-    documentos = sorted(p for p in CORPUS.rglob("*") if p.suffix.lower() in EXTENSIONES)
+    documentos = _documentos()
     if not documentos:
         raise RuntimeError(f"No hay documentos en {CORPUS}")
     fragmentos = []
@@ -66,11 +81,18 @@ def indexar():
 
     np.save(INDICE / "vectores.npy", matriz)
     (INDICE / "fragmentos.json").write_text(json.dumps(fragmentos, ensure_ascii=False, indent=1), encoding="utf-8")
+    (INDICE / "huella.txt").write_text(huella_corpus(), encoding="utf-8")
     return {"documentos": len(documentos), "fragmentos": len(fragmentos), "dimension": int(matriz.shape[1]), "tokens": tokens}
 
 
 def indice_listo():
     return (INDICE / "vectores.npy").exists() and (INDICE / "fragmentos.json").exists()
+
+
+def indice_actualizado():
+    """El índice existe y se hizo con los documentos y parámetros actuales."""
+    archivo = INDICE / "huella.txt"
+    return indice_listo() and archivo.exists() and archivo.read_text(encoding="utf-8").strip() == huella_corpus()
 
 
 def buscar(consulta, k=K):

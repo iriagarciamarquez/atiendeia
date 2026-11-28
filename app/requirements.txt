@@ -1,11 +1,7 @@
-# Versiones usadas en el proyecto. Probado con Python 3.14 (Windows 64-bit); instala desde Python 3.10.
-# Tras instalar, guardad las versiones exactas de todo con: pip freeze > requirements-lock.txt
+# Lo que necesita la app en modo demo (el del portátil del profesor). Probado con Python 3.14 (Windows 64-bit);
+# instala desde Python 3.10. Para el modo Google: pip install -r requirements-google.txt (incluye este archivo).
 mcp==1.30.0
 numpy==2.5.5; python_version >= "3.12"   # la que usamos (exige Python 3.12+)
 numpy==2.2.6; python_version < "3.12"    # para Python 3.10 y 3.11 (solo usamos funciones básicas: array, norm, argsort)
 pypdf==7.2.0
-tzdata==2026.6  # zonas horarias en Windows (Calendar en modo google)
-# Solo para MODO_PLATAFORMAS=google (Gmail, Sheets y Calendar reales)
-google-api-python-client==2.202.0
-google-auth-oauthlib==1.5.0
-google-auth-httplib2==0.4.4
+tzdata==2026.6  # zonas horarias en Windows (Calendar)
