@@ -32,24 +32,23 @@ Pendiente: sumar los tokens de las sesiones de las demás compañeras (por ejemp
 - **API de Anthropic** (si se usó): la consola (console.anthropic.com → Usage) da entrada, salida y caché por día.
 
 ## B. Ejecución del producto (Ollama) — MEDIDO
-Fuente: `medicion/trazas_medicion.jsonl` (las trazas de la última ejecución de cada una de las 20 peticiones de `app/probar_casos.py`, 28-11-2026, qwen3:4b-instruct + bge-m3, num_ctx 8192, portátil sin GPU; copiadas de `logs/trazas.jsonl`, que no se sube a GitHub). Resultado de las comprobaciones: 19 de 20 (`medicion/prueba_casos.json`). Para reproducirlo: `cd app` y `python informe_tokens.py ../medicion/trazas_medicion.jsonl`. Resumen → `medicion/tokens_ejecucion.json`. La medición anterior (corpus pequeño, nomic-embed-text, 26-11) está en `trazas_medicion_v1_corpus_pequeno.jsonl` y `tokens_ejecucion_v1_corpus_pequeno.json`.
+Fuente: `medicion/trazas_medicion.jsonl` (las trazas de las 20 peticiones de `app/probar_casos.py` con el código final, 28-11-2026 por la tarde, qwen3:4b-instruct + bge-m3, num_ctx 8192, MacBook Air con GPU Apple integrada, modo demo; copiadas de `logs/trazas.jsonl`, que no se sube a GitHub). Resultado de las comprobaciones: 19 de 20 (`medicion/prueba_casos.json`). Para reproducirlo: `cd app`, `MODO_PLATAFORMAS=demo python probar_casos.py` y `python informe_tokens.py ../medicion/trazas_medicion.jsonl`. Resumen → `medicion/tokens_ejecucion.json`. Mediciones anteriores: la del 28-11 por la mañana en un portátil sin GPU (`*_v2_portatil_sin_gpu.*`) y la del 26-11 con el corpus pequeño (`*_v1_corpus_pequeno.*`).
 
-| Tipo de tarea | Sesiones | Entrada | Salida | Cacheados | Fracción cacheada | Segundos (CPU portátil) |
+| Tipo de tarea | Sesiones | Entrada | Salida | Cacheados | Fracción cacheada | Segundos (Mac) |
 |---|---|---|---|---|---|---|
-| Gestión de un correo de cliente (casos 1–5) | 5 | 19.866 | 884 | 18.415 | 0.93 | 146 |
-| Consultas a plataformas (6–10) | 5 | 5.039 | 134 | 4.886 | 0.97 | 24 |
-| Dudas de política (11–17) | 7 | 1.446 | 234 | 945 | 0.65 | 35 |
-| Fuera de la documentación (18–20) | 3 | 259 | 13 | 244 | 0.94 | 6 |
-| Las 20 (media) | 20 | 6.771 | 338 | 6.193 | 0.91 | 55 |
+| Gestión de un correo de cliente (casos 1–5) | 5 | 18.289 | 932 | 16.013 | 0.88 | 42 |
+| Consultas a plataformas (6–10) | 5 | 4.543 | 156 | 4.390 | 0.97 | 8 |
+| Dudas de política (11–17) | 7 | 1.460 | 219 | 630 | 0.43 | 13 |
+| Fuera de la documentación (18–20) | 3 | 259 | 15 | 244 | 0.94 | 1 |
+| Las 20 (media) | 20 | 6.258 | 351 | 5.358 | 0.86 | 17 |
 
 Notas para la memoria:
-- La tarea que vende el producto (gestionar un correo de cliente de principio a fin) es la cara: unos 19.900 tokens de entrada y 900 de salida por caso, pero el 93 % de la entrada ya está en la caché de Ollama, porque el ejecutor repite la conversación en cada vuelta del bucle.
-- Frente a la medición del 26-11 sube algo el correo (más fragmentos de la ley en el contexto y las reglas de proceso nuevas) y bajan mucho las preguntas fuera de la documentación: con bge-m3 el umbral las descarta sin llamar al modelo de chat.
+- La tarea que vende el producto (gestionar un correo de cliente de principio a fin) es la cara: unos 18.300 tokens de entrada y 930 de salida por caso, con el 88 % de la entrada ya en la caché de Ollama, porque el ejecutor repite la conversación en cada vuelta del bucle.
+- Frente a la medición de la mañana baja algo la media (6.771 → 6.258) y sube el caso de Laura (26.641 → 32.557): las reglas nuevas (plazo de devolución y no afirmar el estado del producto) le hacen rehacer el borrador dos veces, pero el borrador sale bien.
 - La media de las 20 depende de la mezcla de tareas elegida por nosotras: para el coste por tienda hay que usar el número de casos de cada tipo al mes, y esa mezcla es una ESTIMACIÓN.
-- Los segundos son de un portátil sin GPU: sirven para saber que hace falta GPU en producción, no para el coste.
+- Los segundos son de un Mac con GPU integrada: la misma batería tardó ×3,4 más en el portátil sin GPU. El modelo financiero usa ×2,4 como aceleración del servidor frente al Mac (= ×8 frente al portátil sin GPU ÷ 3,4).
 
-## C (calculado). Consumo por tienda y mes
-Lo calcula `finanzas/modelo_financiero.py` (resultado en `finanzas/resultados.json`): tokens MEDIDOS por tipo de sesión × mezcla ESTIMADA (300 correos, 100 consultas a plataformas, 100 dudas de política, 20 fuera de la documentación) = **520 sesiones, 6.613.480 tokens de entrada, 302.260 de salida, 92 % en caché**. Como el modelo es abierto no hay precio por token: el coste es el servidor (1,73 h de GPU por tienda y mes → 3,06 € por tienda con el servidor lleno).
+Lo calcula `finanzas/modelo_financiero.py` (resultado en `finanzas/resultados.json`): tokens MEDIDOS por tipo de sesión × mezcla ESTIMADA (300 correos, 100 consultas a plataformas, 100 dudas de política, 20 fuera de la documentación) = **520 sesiones, 6.092.180 tokens de entrada, 317.400 de salida, 87 % en caché**. Como el modelo es abierto no hay precio por token: el coste es el servidor (1,70 h de GPU por tienda y mes → 3,02 € por tienda con el servidor lleno).
 
 ## B (plantilla anterior)
 Fuente: campos `prompt_eval_count` (entrada) y `eval_count` (salida) de cada respuesta de Ollama.

@@ -13,7 +13,7 @@ Diapositivas: `pitch/slides.html` → `slides.pdf` (Chrome/Edge → Imprimir →
 | 7:00–8:00 | 7. Resultados medidos | 19/20, buscador de 0,60 a 0,86 (ley del BOE, híbrida, bge-m3), abstención 12/12, tokens por sesión | [ ] |
 | 8:00–9:00 | 8. Mercado | 418.000 → 31.000 → 268; competencia por resolución | [ ] |
 | 9:00–9:45 | 9. ¿Y si es gratis? | Vendemos el proceso; un modelo mejor nos abarata | [ ] |
-| 9:45–11:00 | 10. Costes (obligatoria) | El modelo es 3,06 €/tienda, el 2,1 % del precio; margen 90 % | [ ] |
+| 9:45–11:00 | 10. Costes (obligatoria) | El modelo es 3,02 €/tienda, el 2,0 % del precio; margen 90 % | [ ] |
 | 11:00–12:00 | 11. Inversión y ROI | 89.760 €, equilibrio en el mes 18, recuperada en el 30, ROI 115 % | [ ] |
 | 12:00–12:45 | 12. Cumplimiento (obligatoria) | Riesgo limitado, art. 50; RGPD art. 28 | [ ] |
 | 12:45–13:30 | 13. Riesgos | GPU +50 % casi no mueve; lo que importa es vender y retener | [ ] |

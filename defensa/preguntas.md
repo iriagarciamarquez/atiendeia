@@ -66,23 +66,23 @@ El verificador revisa el borrador contra las evidencias (correo, pedido y polít
 
 ## Decisión más discutible
 **18. ¿Cuál es y qué alternativa descartasteis?**
-Usar un modelo de 4B en local en lugar de uno grande por API. Ganamos coste cero por token (el modelo es solo el 2,1 % del precio: 3,06 € de 149 €) y que los datos de clientes no salgan a un proveedor de IA; perdemos calidad y velocidad (un correo completo tarda unos 3 minutos en el portátil sin GPU). Lo compensamos con el verificador, la abstención, las reglas por código y la confirmación humana, y lo medimos: 20 de 20 tareas y 6 de 6 abstenciones correctas.
+Usar un modelo de 4B en local en lugar de uno grande por API. Ganamos coste cero por token (el modelo es solo el 2,0 % del precio: 3,02 € de 149 €) y que los datos de clientes no salgan a un proveedor de IA; perdemos calidad y velocidad (un correo completo tarda unos 3 minutos en el portátil sin GPU). Lo compensamos con el verificador, la abstención, las reglas por código y la confirmación humana, y lo medimos: 20 de 20 tareas y 6 de 6 abstenciones correctas.
 
 ## Tokens y coste
 **19. ¿De dónde sale la cifra de tokens por usuario?**
-Cada llamada a Ollama devuelve prompt_eval_count (entrada) y eval_count (salida); la app los guarda en la traza de cada sesión. informe_tokens.py hace la media de la última ejecución de cada una de las 20 peticiones de la batería: 6.771 de entrada y 338 de salida por sesión, 91 % en caché. Un correo completo: 19.866 y 884. Para una tienda multiplicamos los tokens MEDIDOS de cada tipo de sesión por una mezcla ESTIMADA (300 correos, 100 consultas, 100 dudas, 20 fuera de la documentación): 6,61 M de entrada y 0,30 M de salida al mes.
+Cada llamada a Ollama devuelve prompt_eval_count (entrada) y eval_count (salida); la app los guarda en la traza de cada sesión. informe_tokens.py hace la media de la última ejecución de cada una de las 20 peticiones de la batería: 6.258 de entrada y 351 de salida por sesión, 86 % en caché (medido el 28-11 con el código final). Un correo completo: 18.289 y 932. Para una tienda multiplicamos los tokens MEDIDOS de cada tipo de sesión por una mezcla ESTIMADA (300 correos, 100 consultas, 100 dudas, 20 fuera de la documentación): 6,09 M de entrada y 0,32 M de salida al mes.
 
 **19 bis. ¿Por qué hay tantos tokens en caché?**
 Porque el ejecutor es un bucle: en cada vuelta reenvía toda la conversación anterior más el resultado de la herramienta. Ollama reutiliza lo que ya procesó (prompt_eval_cached_count), así que solo «lee» de nuevo lo añadido. En un correo, el 86 %.
 
 **20. ¿Cuánto cuesta el servidor al mes?**
-Un Hetzner GEX44 con GPU RTX 4000 SFF Ada de 20 GB de VRAM en la UE: 232,30 € al mes (precio público desde junio de 2026). Una tienda necesita 1,73 h de GPU al mes (49.710 s medidos en CPU entre 8, que es la aceleración ESTIMADA de la GPU). El servidor da 132 h útiles (10 h × 22 días × 60 %), así que sirve a 76 tiendas: 3,06 € por tienda. Si la GPU fuera solo 4 veces más rápida, 8,30 €, y el ROI bajaría de 1,15 a 0,98.
+Un Hetzner GEX44 con GPU RTX 4000 SFF Ada de 20 GB de VRAM en la UE: 232,30 € al mes (precio público desde junio de 2026). Una tienda necesita 1,70 h de GPU al mes: 14.680 s medidos en un MacBook Air (GPU Apple) entre 2,4, que es la aceleración ESTIMADA del servidor frente al Mac (lo estimamos ×8 frente a un portátil sin GPU, y la misma batería va ×3,4 más rápida en el Mac que en ese portátil). El servidor da 132 h útiles (10 h × 22 días × 60 %), así que sirve a 77 tiendas: 3,02 € por tienda. Si la GPU fuera la mitad de rápida, 6,11 €, y el ROI bajaría de 1,15 a 0,98.
 
 **20 bis. ¿Por qué tarifa plana y no por resolución como la competencia?**
 Porque la pyme quiere saber cuánto pagará, y porque nuestro coste es casi fijo (el servidor), no por token. 149 € con 520 sesiones son 0,29 € por sesión, frente a 0,90–2,00 $ por resolución.
 
 **21. ¿Cuánto hay que invertir y en cuántos meses se recupera?**
-89.760 €: es la caja mínima acumulada (mes 17), que incluye los 22.975 € antes del primer ingreso (puesta en marcha, 3 meses de piloto con equipo y servidor, y el coste de construcción) y las pérdidas hasta el equilibrio. Flujo positivo desde el mes 18, inversión recuperada en el mes 30, caja de 102.896 € a 36 meses: ROI = 102.896 / 89.760 = 1,15. Lo calcula python finanzas/modelo_financiero.py.
+89.760 €: es la caja mínima acumulada (mes 17), que incluye los 22.975 € antes del primer ingreso (puesta en marcha, 3 meses de piloto con equipo y servidor, y el coste de construcción) y las pérdidas hasta el equilibrio. Flujo positivo desde el mes 18, inversión recuperada en el mes 30, caja de 103.360 € a 36 meses: ROI = 103.360 / 89.760 = 1,15. Lo calcula python finanzas/modelo_financiero.py.
 
 **21 bis. ¿Qué supuesto, si falla, os hunde?**
 El precio y el coste de captación, no el cómputo: con precio −20 % o CAC doble no se recupera en 36 meses. Por eso el piloto mide primero cuántos borradores se confirman sin editar y cuánto tiempo ahorra (el valor que justifica el precio).
@@ -92,7 +92,7 @@ Medido: tokens y segundos por tipo de sesión, 19/20, acierto@3, cobertura, abst
 
 ## Riesgos y negocio
 **22. ¿Y si el proveedor sube un 50 % o retira el modelo?**
-El modelo es abierto y lo servimos nosotras: no hay tarifa por token que suba. El que puede subir es el servidor: +50 % (348,45 €) baja el margen de 133,46 € a 131,93 € por tienda y el ROI de 1,15 a 1,01; plan B, otro proveedor en la UE o comprar la GPU. Si el modelo deja de mantenerse, los pesos ya están descargados; cambiamos OLLAMA_MODEL por otro abierto con herramientas y no pasa a producción sin repetir la batería (≥ 19/20) y evaluar_rag.py --completo.
+El modelo es abierto y lo servimos nosotras: no hay tarifa por token que suba. El que puede subir es el servidor: +50 % (348,45 €) baja el margen de 133,50 € a 131,99 € por tienda y el ROI de 1,15 a 1,02; plan B, otro proveedor en la UE o comprar la GPU. Si el modelo deja de mantenerse, los pesos ya están descargados; cambiamos OLLAMA_MODEL por otro abierto con herramientas y no pasa a producción sin repetir la batería (≥ 19/20) y evaluar_rag.py --completo.
 
 **23. Clasificación AI Act**
 Riesgo limitado. No es alto riesgo porque no está en el anexo III (biometría, infraestructuras, educación, empleo, servicios esenciales, ley, migración, justicia), que además se aplaza al 2-12-2027. Le aplica el artículo 50, transparencia, exigible desde el 2-8-2026: quien interactúa con la IA es el equipo de la tienda, que lo sabe, y el cliente recibe un correo revisado y enviado por una persona; como medida voluntaria, la tienda lo indica en su política de privacidad. Por RGPD, la tienda es responsable y nosotras encargadas del tratamiento (art. 28).
@@ -120,7 +120,7 @@ Son cuentas: las cuentas las hace el código (como hueco_libre). Y así el model
 vigilar.py lista la bandeja cada 10 minutos y, por cada correo nuevo, lanza una sesión completa que deja incidencia y borrador pendientes. Cada correo cuesta unos 20.750 tokens. Se para a las 12 vueltas, a los 200.000 tokens (unos 11 correos), con 3 errores seguidos o con Ctrl+C. Nunca escribe sin confirmación.
 
 **31. ¿Por qué la batería da 19 de 20 y no 20?**
-El caso que falla es el correo de Laura: el borrador es correcto y ya incluye el coste de 5,95 €, pero no menciona el plazo de 14 días. El investigador sí se lo dio al ejecutor; el modelo de 4B lo omitió al redactar. Arreglamos con reglas de código los fallos que tienen consecuencias (un importe omitido puede impedir cobrar el envío, art. 108 TRLGDCU), pero no seguimos retocando las instrucciones para este: cada retoque desajustaba otros casos (lo probamos el 28-11 y bajó a 17 de 20). Por eso nada se envía sin la confirmación de una persona.
+El caso que falla es una duda de facturas: responde bien que la factura a nombre de empresa hay que pedirla antes del envío, pero no menciona los 30 días para corregir los datos fiscales. En la medición anterior fallaba otro (el borrador de Laura sin el plazo de 14 días); lo arreglamos con una regla de código que exige el plazo en toda devolución, y la batería volvió a pasarse entera. Y somos honestas con la medida: la comprobación automática busca palabras. Revisadas a mano, el caso de Tenerife pasa (nombra Canarias) pero razona mal, y un borrador de garantía escribe mal el correo de la tienda: en la práctica son 18 de 20. Por eso nada se envía sin la confirmación de una persona, y el roadmap incluye endurecer las comprobaciones.
 
 **32. ¿Cómo sabéis que una regla de código no es «hacer trampa» con la batería?**
 Porque las reglas no deciden por el modelo: solo bloquean una escritura o le recuerdan un paso (comprobar el hueco con hueco_libre, proponer el evento con la herramienta, revisar un importe que trae el fragmento citado). Cada una nace de un fallo visto en una traza real y se aplica a cualquier petición, no a una pregunta concreta. Y la batería se pasa entera de nuevo después de cada cambio.

@@ -147,7 +147,7 @@ Las decisiones de arriba salieron de pruebas. Estos valores, en cambio, se eligi
 | Batería de 20 tareas típicas | **19 de 20** con la versión final (antes 16, 19 y 20 con el corpus pequeño) | `medicion/prueba_casos.json` (+ `prueba_casos_v1.json`, `prueba_casos_v2_corpus_pequeno.json`) |
 | RAG, solo el buscador | acierto@3 = **0,86** sobre 50 preguntas y 156 fragmentos (antes 1,0 sobre 24 preguntas y 10 fragmentos) | `medicion/evaluacion_rag.json` |
 | RAG, sistema completo (final) | cobertura **0,88** (44/50) y abstención correcta **1,0** (12/12) | `medicion/evaluacion_rag_completa.json` |
-| Tokens por sesión (media de las 20) | 6.771 de entrada, 338 de salida, **91 % cacheados**, unos 55 s en CPU | `medicion/tokens_ejecucion.json` y `medicion/tokens.md` |
+| Tokens por sesión (media de las 20) | 6.258 de entrada, 351 de salida, **86 % cacheados**, unos 17 s en un Mac con GPU (55 s en un portátil sin GPU) | `medicion/tokens_ejecucion.json` y `medicion/tokens.md` |
 | Gestionar un correo completo | 19.866 de entrada, 884 de salida, 93 % cacheados, unos 2,5 min | `medicion/tokens.md` |
 
 ### 6 bis. Ampliación del RAG (28-11-2026)
@@ -216,7 +216,7 @@ La mezcla de tareas de una tienda real es una **[ESTIMACIÓN]**.
 | **Modelo financiero como script** (`finanzas/modelo_financiero.py` + `supuestos.json`) | Si una cifra no se puede reproducir, se suspende: el script lee los tokens medidos y regenera todo. Resultado el 27-11: margen 89 %, inversión 90.186 €, ROI 1,09; con las mediciones del 28-11: margen 90 %, inversión 89.760 €, recuperación en el mes 30, ROI 1,15 |
 | memoria.pdf (10 páginas) y slides.pdf (15) | Entregables del enunciado |
 
-**Lo que aprendimos del modelo financiero:** el coste del modelo es solo el 2,1 % del precio. Una subida del 50 % del servidor apenas mueve el ROI (1,15 → 1,01); lo que lo rompe es el precio y el coste de captar tiendas. Por eso el roadmap empieza midiendo eso.
+**Lo que aprendimos del modelo financiero:** el coste del modelo es solo el 2,0 % del precio. Una subida del 50 % del servidor apenas mueve el ROI (1,15 → 1,02); lo que lo rompe es el precio y el coste de captar tiendas. Por eso el roadmap empieza midiendo eso.
 
 ---
 

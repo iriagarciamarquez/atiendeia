@@ -2,7 +2,7 @@
   "_nota": "Supuestos del modelo financiero. tipo: MEDIDO (sale de medicion/), PRECIO PÚBLICO (tarifa con fuente) o ESTIMACIÓN (inventado por el grupo, con su motivo). Si cambiáis uno, volved a ejecutar python finanzas/modelo_financiero.py",
   "precio_eur_mes": {"valor": 149, "tipo": "ESTIMACIÓN", "motivo": "Suscripción mensual por tienda (IVA aparte) con hasta 600 sesiones. 520 sesiones a ~0,29 €/sesión, frente a 0,90-2,00 $ por resolución de Gorgias, Intercom o Zendesk (mercado/analisis-estrategico.md, §2)"},
   "sesiones_mes_por_tienda": {"valor": {"correo": 300, "consulta_plataforma": 100, "duda_politica": 100, "fuera_documentacion": 20}, "tipo": "ESTIMACIÓN", "motivo": "Tienda tipo de 1-5 personas en atención: ~14 correos de postventa por día laborable (300/mes) y consultas internas del equipo. La mezcla por tipo es nuestra; los tokens de cada tipo están MEDIDOS"},
-  "aceleracion_gpu": {"valor": 8, "tipo": "ESTIMACIÓN", "motivo": "Cuántas veces más rápido es el servidor con GPU (RTX 4000 SFF Ada, 20 GB) que el portátil sin GPU donde medimos los segundos. Pendiente de medir con ollama ps y la batería en el servidor; el escenario 'GPU solo ×4' muestra qué pasa si nos equivocamos a la mitad"},
+  "aceleracion_gpu": {"valor": 2.4, "tipo": "ESTIMACIÓN", "motivo": "Cuántas veces más rápido es el servidor con GPU (RTX 4000 SFF Ada, 20 GB) que el MacBook Air (GPU Apple integrada) donde medimos los segundos el 28-11. Estimamos el servidor ×8 frente a un portátil sin GPU; la misma batería de 20 casos va ×3,4 más rápida en el Mac que en ese portátil (medicion/prueba_casos_v2_portatil_sin_gpu.json), así que frente al Mac son 8 / 3,4 ≈ ×2,4. Pendiente de medir en el servidor; el escenario 'GPU la mitad de rápida' muestra qué pasa si nos equivocamos a la mitad"},
   "horas_servicio_dia": {"valor": 10, "tipo": "ESTIMACIÓN", "motivo": "La carga se concentra en horario laboral (9-19 h)"},
   "dias_laborables_mes": {"valor": 22, "tipo": "ESTIMACIÓN", "motivo": "Días laborables de un mes medio"},
   "utilizacion_maxima": {"valor": 0.6, "tipo": "ESTIMACIÓN", "motivo": "No llenamos el servidor al 100 % para no hacer esperar en las horas punta"},
@@ -36,7 +36,7 @@
   "escenarios": {
     "Base": {},
     "Servidor GPU +50 %": {"servidor_gpu_eur_mes": 348.45},
-    "GPU solo ×4 (no ×8)": {"aceleracion_gpu": 4},
+    "GPU la mitad de rápida (×1,2)": {"aceleracion_gpu": 1.2},
     "Precio −20 % (119 €)": {"precio_eur_mes": 119},
     "Bajas 5 % al mes": {"churn_mensual": 0.05},
     "CAC doble (900 €)": {"cac_eur": 900}
