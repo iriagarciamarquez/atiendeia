@@ -78,7 +78,10 @@ SHEET_ID=pega_aqui_el_id_de_la_hoja
 
 ## Parte E. Autorizar la app (2 min)
 
+Desde `app/`, con el entorno activado. Las librerías de Google no están en `requirements.txt` (el modo demo no las necesita), así que primero se instalan:
+
 ```powershell
+pip install -r requirements-google.txt
 python autorizar.py
 ```
 - Se abre el navegador: entra con la **cuenta de la tienda**.

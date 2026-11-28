@@ -1,0 +1,38 @@
+# Prueba de arranque en Windows, macOS y Linux con Python 3.10 a 3.14.
+# En cada máquina limpia de GitHub: instala como lo haría el profesor (python arrancar.py --solo-instalar)
+# y ejecuta pruebas/prueba_arranque.py con un Ollama simulado (no descarga los modelos).
+# Resultado: pestaña «Actions» del repositorio; una cruz roja dice en qué sistema y versión falla.
+name: Arranque en Windows, macOS y Linux
+
+on:
+  workflow_dispatch:          # botón «Run workflow» en la pestaña Actions
+  push:
+    paths:                    # solo cuando cambia algo que afecta al arranque (ahorra minutos de Actions)
+      - "app/**"
+      - "pruebas/**"
+      - "data/**"
+      - "arrancar.*"
+      - ".github/workflows/arranque.yml"
+
+jobs:
+  arranque:
+    strategy:
+      fail-fast: false        # que termine todas las combinaciones aunque una falle
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+      - name: Instalar como el profesor (arrancar.py --solo-instalar)
+        run: python arrancar.py --solo-instalar
+      - name: Prueba de arranque con Ollama simulado
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then PY=app/.venv/Scripts/python.exe; else PY=app/.venv/bin/python; fi
+          "$PY" pruebas/prueba_arranque.py

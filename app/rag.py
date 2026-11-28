@@ -1,5 +1,6 @@
 """RAG: leer la documentación de la empresa, trocearla por apartados, vectorizarla y buscar los fragmentos más
 parecidos a una consulta con búsqueda híbrida: significado (vectores, coseno) + palabras exactas (BM25)."""
+import hashlib
 import json
 import math
 import re
@@ -71,9 +72,23 @@ def trocear_por_apartados(texto):
     return fragmentos
 
 
+def _documentos():
+    return sorted(p for p in CORPUS.rglob("*") if p.suffix.lower() in EXTENSIONES)
+
+
+def huella_corpus():
+    """Resumen (SHA-256) de los documentos y de los parámetros del troceado. Si cambia un documento, el tamaño
+    de fragmento o el modelo de embeddings, cambia la huella y el índice guardado ya no vale."""
+    h = hashlib.sha256(f"{MODELO_EMBED}|{TAM_FRAGMENTO}|{SOLAPE}|apartados+titulo".encode("utf-8"))  # versión del troceo
+    for doc in _documentos():
+        h.update(doc.relative_to(CORPUS).as_posix().encode("utf-8"))
+        h.update(doc.read_bytes().replace(b"\r\n", b"\n"))  # mismo resultado en Windows (CRLF) y en Mac/Linux (LF)
+    return h.hexdigest()
+
+
 def indexar():
     """Construye el índice: fragmentos en data/indice/fragmentos.json y vectores en data/indice/vectores.npy."""
-    documentos = sorted(p for p in CORPUS.rglob("*") if p.suffix.lower() in EXTENSIONES)
+    documentos = _documentos()
     if not documentos:
         raise RuntimeError(f"No hay documentos en {CORPUS}")
     fragmentos = []
@@ -95,6 +110,7 @@ def indexar():
 
     np.save(INDICE / "vectores.npy", matriz)
     (INDICE / "fragmentos.json").write_text(json.dumps(fragmentos, ensure_ascii=False, indent=1), encoding="utf-8")
+    (INDICE / "huella.txt").write_text(huella_corpus(), encoding="utf-8")
     return {"documentos": len(documentos), "fragmentos": len(fragmentos), "dimension": int(matriz.shape[1]), "tokens": tokens}
 
 
@@ -164,6 +180,12 @@ def _cargar():
         _cache.update(clave=clave, matriz=np.load(INDICE / "vectores.npy"), fragmentos=fragmentos,
                       bm25=BM25([f["texto"] for f in fragmentos]))
     return _cache["matriz"], _cache["fragmentos"], _cache["bm25"]
+
+
+def indice_actualizado():
+    """El índice existe y se hizo con los documentos y parámetros actuales."""
+    archivo = INDICE / "huella.txt"
+    return indice_listo() and archivo.exists() and archivo.read_text(encoding="utf-8").strip() == huella_corpus()
 
 
 def buscar(consulta, k=K):

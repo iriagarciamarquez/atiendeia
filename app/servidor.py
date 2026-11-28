@@ -1,14 +1,17 @@
 """Servidor web de AtiendeIA en localhost (biblioteca estándar de Python, sin framework)."""
 import asyncio
 import json
+import os
 import urllib.error
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import guardia
 from analisis import analizar
-from config import APP, MODELO_CHAT, MODELO_EMBED, MODO_PLATAFORMAS, PUERTO, UMBRAL
+from config import APP, MODELO_CHAT, MODELO_EMBED, MODO_PLATAFORMAS, OLLAMA_HOST, PUERTO, UMBRAL
+from llm import estado_ollama
 from plataformas import Plataformas
-from rag import indice_listo
+from rag import indexar, indice_actualizado, indice_listo
 from sesion import atender
 
 PAGINA = APP / "static" / "index.html"
@@ -50,8 +53,10 @@ class Manejador(BaseHTTPRequestHandler):
         elif self.path == "/api/pendientes":
             self._json(200, guardia.listar())
         elif self.path == "/api/estado":
+            ollama = estado_ollama()
             self._json(200, {"modelo_chat": MODELO_CHAT, "modelo_embed": MODELO_EMBED,
-                             "plataformas": MODO_PLATAFORMAS, "indice": indice_listo(), "umbral": UMBRAL})
+                             "plataformas": MODO_PLATAFORMAS, "indice": indice_listo(), "umbral": UMBRAL,
+                             "ollama": ollama["conectado"], "modelos_faltan": ollama["faltan"]})
         elif self.path == "/api/analisis":  # análisis de incidencias: solo cuentas, sin modelo
             try:
                 self._json(200, analizar())
@@ -93,9 +98,51 @@ class Manejador(BaseHTTPRequestHandler):
             self._json(500, {"error": f"No se ha podido completar: {e}"})
 
 
+class Servidor(ThreadingHTTPServer):
+    # En Windows, SO_REUSEADDR deja abrir un puerto que ya usa otro programa y las peticiones se reparten al azar
+    # entre los dos; sin él, un puerto ocupado da error y se prueba el siguiente.
+    allow_reuse_address = os.name != "nt"
+    daemon_threads = True
+
+
+def preparar():
+    """Comprobaciones al arrancar: Ollama, modelos e índice. Avisa con claridad en lugar de fallar más tarde."""
+    ollama = estado_ollama()
+    if not ollama["conectado"]:
+        print(f"AVISO: no puedo conectar con Ollama en {OLLAMA_HOST}. Abre la aplicación Ollama (o ejecuta: ollama serve).")
+        print("       La web arranca igualmente, pero no podrá responder hasta que Ollama esté abierto.")
+    for modelo in ollama["faltan"] if ollama["conectado"] else []:
+        print(f"AVISO: falta el modelo {modelo}. Descárgalo con: ollama pull {modelo}")
+    if indice_actualizado():
+        return
+    if ollama["conectado"] and MODELO_EMBED not in ollama["faltan"]:
+        print("El índice de documentos falta o no corresponde a data/corpus: creándolo (tarda unos segundos)…")
+        r = indexar()
+        print(f"Índice listo: {r['documentos']} documentos, {r['fragmentos']} fragmentos.")
+    elif not indice_listo():
+        print("AVISO: falta el índice de documentos. Cuando Ollama esté abierto, ejecuta: python indexar.py")
+    else:
+        print("AVISO: el índice no corresponde a los documentos actuales. Cuando Ollama esté abierto, ejecuta: python indexar.py")
+
+
+def abrir_servidor():
+    """Usa el puerto configurado (8000) y, si está ocupado, los diez siguientes."""
+    for puerto in range(PUERTO, PUERTO + 11):
+        try:
+            return Servidor(("127.0.0.1", puerto), Manejador), puerto
+        except OSError:
+            print(f"El puerto {puerto} está ocupado, pruebo el siguiente.")
+    raise SystemExit(f"No hay ningún puerto libre entre {PUERTO} y {PUERTO + 10}. Cambia PUERTO en app/.env.")
+
+
 if __name__ == "__main__":
-    print(f"AtiendeIA en marcha. Abre en el navegador: http://localhost:{PUERTO}  (Ctrl+C para parar)")
+    preparar()
+    servidor, puerto = abrir_servidor()
+    url = f"http://localhost:{puerto}"
+    print(f"AtiendeIA en marcha. Abre en el navegador: {url}  (Ctrl+C para parar)")
+    if os.getenv("ABRIR_NAVEGADOR", "1") == "1":
+        webbrowser.open(url)
     try:
-        ThreadingHTTPServer(("127.0.0.1", PUERTO), Manejador).serve_forever()
+        servidor.serve_forever()
     except KeyboardInterrupt:
         print("AtiendeIA parada.")

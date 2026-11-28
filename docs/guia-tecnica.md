@@ -170,3 +170,32 @@ El enunciado pide «el dato, el método y la decisión que cambia». En la web h
 **Por qué no lo hace el modelo:** son cuentas, y las cuentas se hacen con código (misma regla que `hueco_libre`). Además el análisis solo usa datos agregados: no envía nombres ni correos de clientes al modelo.
 
 **Cómo decirlo:** «El panel de análisis cruza pedidos e incidencias y calcula la tasa de cada producto y transportista con su intervalo de confianza; si la diferencia con el resto es significativa, propone la decisión: reclamar al fabricante del robot o renegociar con GLS, y dice cuántas incidencias al mes ahorraría.»
+
+---
+
+## 13. Cómo arranca en cualquier ordenador y cómo lo comprobamos
+**El riesgo:** si la app no arranca en el portátil del profesor, se suspende, y no sabemos si tendrá Windows, Mac o Linux, ni qué versión de Python.
+
+**`arrancar.py` (un solo comando):** solo usa la biblioteca estándar, así que funciona con el Python del sistema antes de instalar nada. En orden:
+1. Comprueba que Python es 3.10 o superior (lo mínimo que pide la librería `mcp`).
+2. Crea `app/.venv` e instala `app/requirements.txt`. Guarda una huella del archivo y de la versión de Python: la segunda vez no reinstala.
+3. Pregunta a Ollama por sus modelos (`/api/tags`). Si no responde y está instalado, lo abre con `ollama serve`. Si falta un modelo, lo descarga con `/api/pull`.
+4. Arranca `servidor.py`, que crea el índice si falta o si los documentos han cambiado (huella SHA-256 de `data/corpus`), busca un puerto libre desde el 8000 y abre el navegador.
+
+`arrancar.bat` (Windows) y `arrancar.command` (macOS) solo buscan Python y llaman a `arrancar.py`, para poder arrancar con doble clic. `.gitattributes` fija los saltos de línea: si se sube desde Windows, Git no puede convertir `arrancar.command` a CRLF, que el Mac no sabría ejecutar.
+
+**La prueba (`pruebas/prueba_arranque.py`):** arranca la app entera con un **Ollama simulado** (`pruebas/ollama_falso.py`). Es un servidor HTTP que contesta como Ollama, con respuestas fijas y vectores calculados a partir de las palabras. Así se comprueba todo lo que no es el modelo, sin descargar 3 GB:
+- las librerías;
+- las tres plataformas MCP;
+- el mensaje si Ollama está cerrado;
+- el índice;
+- el servidor con el puerto ocupado a propósito;
+- el análisis;
+- una petición de política y una de caso, que pasan por los cuatro agentes y llaman a Sheets por MCP;
+- las trazas.
+
+Lo que genera (índice, trazas, pendientes) va a una carpeta temporal (`DIR_TRABAJO`), así no se mezcla con lo de verdad.
+
+**GitHub Actions** (`.github/workflows/arranque.yml`) ejecuta `arrancar.py --solo-instalar` y la prueba en máquinas limpias de Windows, macOS y Linux, con Python 3.10, 3.11, 3.12, 3.13 y 3.14: 15 combinaciones en cada cambio de `app/`.
+
+**Cómo decirlo:** «Para no depender de la suerte el día de la defensa, la app arranca con un solo comando que comprueba cada requisito y dice qué falta. Además, una prueba automática la arranca en Windows, Mac y Linux con cinco versiones de Python, usando un Ollama simulado. Esa prueba comprueba el arranque, no la calidad: la calidad la medimos con el modelo real.»

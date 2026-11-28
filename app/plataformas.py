@@ -25,21 +25,28 @@ class Plataformas:
     async def __aenter__(self):
         self._pila = AsyncExitStack()
         await self._pila.__aenter__()
-        for nombre, archivo in SERVIDORES.items():
-            try:
-                params = StdioServerParameters(
-                    command=sys.executable, args=[str(SERVIDORES_DIR / archivo)], env=dict(os.environ)
-                )
-                lectura, escritura = await self._pila.enter_async_context(stdio_client(params))
-                sesion = await self._pila.enter_async_context(ClientSession(lectura, escritura))
-                await sesion.initialize()
-                lista = await sesion.list_tools()
-            except Exception as e:  # si una plataforma no arranca, la app sigue con las demás
-                self.caidas[nombre] = str(e)
-                continue
-            self._sesiones[nombre] = sesion
-            for h in lista.tools:
-                self.herramientas[h.name] = {"servidor": nombre, "descripcion": h.description or "", "schema": h.inputSchema}
+        try:
+            for nombre, archivo in SERVIDORES.items():
+                try:
+                    params = StdioServerParameters(
+                        command=sys.executable, args=[str(SERVIDORES_DIR / archivo)], env=dict(os.environ)
+                    )
+                    lectura, escritura = await self._pila.enter_async_context(stdio_client(params))
+                    sesion = await self._pila.enter_async_context(ClientSession(lectura, escritura))
+                    await sesion.initialize()
+                    lista = await sesion.list_tools()
+                except Exception as e:  # si una plataforma no arranca, la app sigue con las demás
+                    self.caidas[nombre] = str(e)
+                    continue
+                self._sesiones[nombre] = sesion
+                for h in lista.tools:
+                    # mcp 1.x lo llama inputSchema y mcp 2.x input_schema
+                    esquema = getattr(h, "inputSchema", None) or getattr(h, "input_schema", None) or {}
+                    self.herramientas[h.name] = {"servidor": nombre, "descripcion": h.description or "", "schema": esquema}
+        except BaseException:
+            # si algo falla a medias, se cierran los servidores ya abiertos: si no, sus procesos dejan la app colgada
+            await self._pila.aclose()
+            raise
         return self
 
     async def __aexit__(self, *args):

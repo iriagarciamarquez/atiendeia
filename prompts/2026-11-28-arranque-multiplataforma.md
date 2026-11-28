@@ -1,0 +1,11 @@
+# Arranque multiplataforma (28-11-2026)
+- Herramienta: Claude (claude.ai), Claude Opus 5.5, con el zip del repositorio.
+- Objetivo: tener la certeza de que la app arranca en el portátil del profesor, sea Windows, Mac o Linux.
+- Prompt (literal): «vale queremos preparar la app para que tengamos certeza de que arrancará sin problema en el ordenador del profesor independientemente de que tenga mac, windows o el ordenador que sea.»
+- Resultado:
+  - `arrancar.py` (solo biblioteca estándar) + `arrancar.bat` + `arrancar.command`: un solo comando que comprueba Python, crea el entorno, instala, comprueba y abre Ollama, descarga los modelos y arranca.
+  - `servidor.py`: comprueba Ollama y modelos al arrancar, crea el índice si falta o si `data/corpus` cambió (huella SHA-256), puerto alternativo si el 8000 está ocupado y abre el navegador.
+  - `pruebas/ollama_falso.py` + `pruebas/prueba_arranque.py`: prueba completa sin modelos. `.github/workflows/arranque.yml`: la ejecuta en Windows, macOS y Linux con Python 3.10–3.14.
+  - Servidores y cliente MCP compatibles con `mcp` 1.x y 2.x. Librerías de Google en `requirements-google.txt`. `.gitattributes` para los saltos de línea.
+- Qué encontramos al probar: con `mcp` 2.x, si algo fallaba mientras se abrían las plataformas, los procesos de los servidores quedaban abiertos y la app se colgaba sin dar error. Corregido (DECISIONES 35).
+- Qué no se pudo probar en la sesión: Windows y macOS reales (solo Linux con Python 3.11, 3.12 y 3.13, sin internet). Eso lo cubre GitHub Actions al subir el repositorio, y una prueba a mano con el Ollama real.

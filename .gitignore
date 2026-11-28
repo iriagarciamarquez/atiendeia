@@ -27,3 +27,6 @@ data/demo/gmail/borradores.jsonl
 Thumbs.db
 desktop.ini
 _to_delete/
+
+# Zips del proyecto (para compartir, usad git pull/push; no se suben)
+*.zip
