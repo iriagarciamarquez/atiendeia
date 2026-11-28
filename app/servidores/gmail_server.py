@@ -39,28 +39,41 @@ def _texto_plano(payload):
 
 @mcp.tool()
 def listar_correos(consulta: str = "", maximo: int = 5) -> str:
-    """Lista los últimos correos de la bandeja de entrada (id, remitente, asunto y extracto). Acepta filtros de búsqueda de Gmail."""
+    """Lista los últimos correos de la bandeja de entrada (id, remitente, asunto y extracto).
+    consulta (opcional): búsqueda de Gmail, p. ej. subject:freidora o from:cliente@ejemplo.com. Si no encuentra nada,
+    devuelve los últimos correos de la bandeja para que elijas tú."""
     try:
         maximo = max(1, min(int(maximo), 20))
-        if GOOGLE:
-            servicio = _gmail()
-            r = servicio.users().messages().list(userId="me", q=consulta or "in:inbox", maxResults=maximo).execute()
-            filas = []
-            for m in r.get("messages", []):
-                d = servicio.users().messages().get(
-                    userId="me", id=m["id"], format="metadata", metadataHeaders=["From", "Subject"]
-                ).execute()
-                cab = {h["name"]: h["value"] for h in d["payload"].get("headers", [])}
-                filas.append(f"{m['id']} | {cab.get('From', '')} | {cab.get('Subject', '')} | {d.get('snippet', '')}")
-            return "\n".join(filas) or "Sin correos"
-        correos = json.loads(BANDEJA_DEMO.read_text(encoding="utf-8"))
-        if consulta:
-            correos = [c for c in correos if consulta.lower() in json.dumps(c, ensure_ascii=False).lower()]
-        return "\n".join(
-            f"{c['id']} | {c['de']} | {c['asunto']} | {c['cuerpo'][:80]}" for c in correos[:maximo]
-        ) or "Sin correos"
+        filas = _listar(consulta, maximo) if consulta else []
+        if consulta and filas:
+            return "\n".join(filas)
+        # Sin consulta, o la consulta no encontró nada (el 28-11 el modelo buscó «asunto contains '...'», que no es
+        # sintaxis de Gmail, y se rindió): devolver los últimos de la bandeja para que el agente elija.
+        recientes = _listar("", max(maximo, 10) if consulta else maximo)
+        if not recientes:
+            return "Sin correos"
+        aviso = f"Ningún correo coincide con «{consulta}». Estos son los últimos de la bandeja:\n" if consulta else ""
+        return aviso + "\n".join(recientes)
     except Exception as e:
         return f"Error de plataforma (Gmail): {e}"
+
+
+def _listar(consulta, maximo):
+    if GOOGLE:
+        servicio = _gmail()
+        r = servicio.users().messages().list(userId="me", q=consulta or "in:inbox", maxResults=maximo).execute()
+        filas = []
+        for m in r.get("messages", []):
+            d = servicio.users().messages().get(
+                userId="me", id=m["id"], format="metadata", metadataHeaders=["From", "Subject"]
+            ).execute()
+            cab = {h["name"]: h["value"] for h in d["payload"].get("headers", [])}
+            filas.append(f"{m['id']} | {cab.get('From', '')} | {cab.get('Subject', '')} | {d.get('snippet', '')}")
+        return filas
+    correos = json.loads(BANDEJA_DEMO.read_text(encoding="utf-8"))
+    if consulta:
+        correos = [c for c in correos if consulta.lower() in json.dumps(c, ensure_ascii=False).lower()]
+    return [f"{c['id']} | {c['de']} | {c['asunto']} | {c['cuerpo'][:80]}" for c in correos[:maximo]]
 
 
 @mcp.tool()

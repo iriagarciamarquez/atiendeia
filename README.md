@@ -115,6 +115,8 @@ Patrón: **orquestador con trabajadores + verificador**. Escrituras: siempre pen
 4. En `app/.env`: `MODO_PLATAFORMAS=google` y `SHEET_ID=` el id de la hoja (está en su URL, entre `/d/` y `/edit`).
 5. Desde `app/`: `pip install -r requirements-google.txt`, `python autorizar.py` (se abre el navegador una vez) y relanzar `python servidor.py`.
 
+**Para el grupo (la tienda de prueba ya está creada):** basta con `git pull`, guardar `secretos/credentials.json` (se pasa por un canal privado, nunca por GitHub) y, desde `app/`, `pip install -r requirements-google.txt` y `python autorizar.py` con la cuenta de la tienda. Con `MODO_PLATAFORMAS=auto` (por defecto) la app usa Google en cuanto existe `secretos/token.json` y demo si no; el id de la hoja de prueba ya viene en `app/config.py`. Para pasar la batería en demo sin tocar nada: `$env:MODO_PLATAFORMAS="demo"` en esa ventana de PowerShell.
+
 Permisos pedidos: hojas de cálculo, leer Gmail y crear borradores (**no enviar**) y gestionar eventos del calendario.
 
 ## Estructura

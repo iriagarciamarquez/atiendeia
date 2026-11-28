@@ -124,3 +124,6 @@ El caso que falla es el correo de Laura: el borrador es correcto y ya incluye el
 
 **32. ¿Cómo sabéis que una regla de código no es «hacer trampa» con la batería?**
 Porque las reglas no deciden por el modelo: solo bloquean una escritura o le recuerdan un paso (comprobar el hueco con hueco_libre, proponer el evento con la herramienta, revisar un importe que trae el fragmento citado). Cada una nace de un fallo visto en una traza real y se aplica a cualquier petición, no a una pregunta concreta. Y la batería se pasa entera de nuevo después de cada cambio.
+
+**33. ¿Lo habéis probado con Google de verdad? ¿Qué encontrasteis?**
+Sí: una cuenta de Gmail de la tienda, su hoja de pedidos en Google Sheets y su Calendar (vídeo en medicion/evidencias-google). El caso completo funcionó: leyó el correo real, buscó el pedido en la hoja, registró la incidencia y dejó el borrador en Gmail tras confirmar. Y encontramos dos fallos que la demo no mostraba: el modelo escribió una búsqueda de Gmail inválida y se rindió, y, sin número de pedido, buscó por el email del cliente, encontró una cafetera y registró la devolución de una freidora en ese pedido. Los dos están cerrados en el código (DECISIONES 36 y 37), y es la razón de que ninguna escritura salga sin confirmación humana.

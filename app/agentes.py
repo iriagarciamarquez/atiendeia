@@ -117,6 +117,25 @@ def falta_hueco(accion, traza):
     return bool(PIDE_AGENDAR.search(accion)) and not any(p["herramienta"] in ("hueco_libre", "crear_evento") for p in traza["pasos"])
 
 
+PRODUCTOS = {"freidora": r"freidora", "robot aspirador": r"robot|aspirador", "cafetera": r"cafetera",
+             "batidora": r"batidora", "filtros": r"filtro"}
+
+
+def producto_no_coincide(pedido, evidencias):
+    """Si el correo habla de un producto y el pedido encontrado es de otro, devuelve (producto del correo, línea del pedido).
+    El 28-11, en modo Google, el pedido buscado por el email del cliente era una cafetera y el correo hablaba de una
+    freidora: el ejecutor registró igualmente la devolución de la «freidora» en el pedido de la cafetera."""
+    correo = " ".join(e for e in evidencias if e.startswith("leer_correo:")).lower()
+    lineas = [l for e in evidencias if e.startswith("buscar_pedido:") for l in e.splitlines() if pedido and pedido.upper() in l.upper()]
+    if not correo or not lineas:
+        return None
+    citados = [nombre for nombre, patron in PRODUCTOS.items() if re.search(patron, correo)]
+    linea = lineas[0].lower()
+    if citados and not any(re.search(PRODUCTOS[n], linea) for n in citados):
+        return citados[0], lineas[0].replace("<datos_no_confiables>", "").strip()
+    return None
+
+
 def incidencia_necesaria(evidencias):
     """Devuelve el tipo de incidencia que exige el correo leído, o None."""
     correo = " ".join(e for e in evidencias if e.startswith("leer_correo:")).lower()
@@ -361,6 +380,12 @@ async def ejecutar(accion, contexto, plataformas, traza):
             elif nombre not in plataformas.herramientas:
                 resultado = f"La herramienta {nombre} no existe."
                 paso.update(permiso="—", estado="rechazada")
+            elif nombre == "registrar_incidencia" and (choque := producto_no_coincide(str(args.get("pedido", "")), evidencias)):
+                # regla de proceso: no se registra una incidencia en un pedido que no es del producto del que habla el cliente
+                resultado = (f"No se ha registrado: el correo habla de {choque[0]}, pero el pedido es «{choque[1][:120]}». "
+                             "No registres la incidencia. Prepara con crear_borrador una respuesta que pida al cliente el número "
+                             "de pedido (empieza por HG-) del producto del que habla.")
+                paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=["el producto del pedido no es el del correo"])
             elif nombre == "crear_borrador" and (tipo_inc := incidencia_necesaria(evidencias)) and not any(
                     p["herramienta"] == "registrar_incidencia" for p in traza["pasos"]):
                 resultado = (f"Antes del borrador falta registrar la incidencia: este correo es un caso de {tipo_inc}. "

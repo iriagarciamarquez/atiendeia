@@ -19,14 +19,13 @@ try:  # mcp 1.x (la versión fijada en requirements.txt)
 except ImportError:  # mcp 2.x renombró FastMCP a MCPServer con la misma forma de uso; así un pip sin versión fijada no rompe el arranque
     from mcp.server.mcpserver import MCPServer as FastMCP
 
-from config import DEMO, MODO_PLATAFORMAS
+from config import DEMO, MODO_PLATAFORMAS, SHEET_ID
 
 CARPETA_DEMO = DEMO / "sheets"
 CAMPOS_INCIDENCIA = ["id", "fecha", "pedido", "tipo", "descripcion", "estado"]
 TIPOS = {"devolución", "garantía", "retraso", "paquete dañado", "facturación", "otro"}
 mcp = FastMCP("sheets", log_level="WARNING")
 GOOGLE = MODO_PLATAFORMAS == "google"
-SHEET_ID = os.getenv("SHEET_ID", "")
 
 
 def _valores():

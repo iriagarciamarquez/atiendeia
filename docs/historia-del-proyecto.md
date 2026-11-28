@@ -2,7 +2,7 @@
 
 Documento para estudiar la defensa. Cuenta el proyecto en orden cronológico: cada decisión con su motivo, la alternativa descartada y la prueba que la justificó. El detalle técnico está en `docs/guia-tecnica.md`, la tabla de decisiones en `DECISIONES.md` y los números en `medicion/`.
 
-Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia. Fechas: 26 y 27 de noviembre de 2026.
+Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia. Fechas: del 26 al 28 de noviembre de 2026.
 
 ---
 
@@ -84,16 +84,17 @@ Arranque documentado en el README: `ollama pull`, entorno virtual, `pip install 
   - Calendar: listar eventos, `hueco_libre` y crear evento.
   - Modo **demo** (archivos locales, para el portátil del profesor) y modo **Google** (APIs reales con OAuth; guía en `docs/modo-real-google.md`).
 - **RAG:**
-  - Fragmentos de 800 caracteres con 150 de solape, cortando en salto de línea o punto.
+  - Corpus: 5 políticas de Hogaria + 3 documentos con el texto oficial de la ley de consumidores (BOE), desde el 28-11.
+  - Troceo por apartados (`## …`) y fragmentos de 800 caracteres con 150 de solape, cortando en salto de línea o punto; cada fragmento lleva el nombre de su apartado.
   - Vectores con `nomic-embed-text` (768 dimensiones) al principio y `bge-m3` (1.024) desde el 28-11 (§6 bis), guardados en `data/indice/vectores.npy` y `fragmentos.json`. Sin base de datos vectorial: con 156 fragmentos basta una matriz de NumPy.
-  - Similitud del coseno, k = 3.
+  - Búsqueda híbrida: coseno (vectores) + BM25 (palabras), combinados con RRF (c = 60); k = 3.
   - Abstención en tres filtros: umbral, NO_ENCONTRADO y verificador.
 - **Barandillas:**
   - Escrituras pendientes de confirmación humana.
   - Datos de las plataformas marcados como `<datos_no_confiables>`.
   - Detección de patrones de inyección.
   - Limpieza determinista del borrador.
-  - Reglas de proceso por código (incidencia obligatoria y hueco libre).
+  - Reglas de proceso por código: incidencia obligatoria antes del borrador, borrador obligatorio, hueco libre antes de agendar, proponer el evento con la herramienta, importe omitido y producto del correo distinto del pedido.
 - **Arnés:** bucle propio en Python sobre la API de Ollama, con el cliente MCP oficial. Descartados Claude Code (prompt demasiado grande) y LangChain (capas que no sabríamos explicar).
 - **Esfuerzo y parámetros:** sin razonamiento (variante *instruct* y `think: false`), temperatura 0, semilla 42. Topes: 500 tokens de salida (200 en JSON), contexto de 8.192 tokens y 10 pasos del ejecutor.
 - **Tarea en bucle** (`vigilar.py`): revisa la bandeja cada 10 min. Se para con 12 vueltas, 200.000 tokens o 3 errores seguidos, y nunca escribe nada sin confirmación.
@@ -122,6 +123,23 @@ Esta es la parte más valiosa para la defensa: **cada decisión salió de un dat
 
 ---
 
+## 5 bis. Parámetros elegidos con criterio pero sin medir (decirlo así en la defensa)
+
+Las decisiones de arriba salieron de pruebas. Estos valores, en cambio, se eligieron con criterio y se dejaron configurables (`app/config.py` y `app/.env`). La respuesta honesta es: «los elegimos con criterio; los que influían en la calidad, los medimos».
+
+| Parámetro | Valor | Por qué este valor |
+|---|---|---|
+| Tamaño del modelo | 4B | Cabe en un portátil sin GPU (3,2 GB en memoria según `ollama ps`). No probamos un 8B, que sería más lento en CPU |
+| Modelo de embeddings | bge-m3 | **Este sí lo medimos (28-11):** frente a nomic-embed-text, acierto@3 de 0,72 a 0,86 con el mismo corpus (§6 bis) |
+| Fragmento | 800 caracteres, 150 de solape, cortando por apartados | El corte por apartados lo medimos (§6 bis); el tamaño de 800 no lo comparamos con otros |
+| k | 3 | Lo fija la métrica del enunciado (acierto@3). Medimos k = 5 (0,92 con bge-m3) y lo descartamos: más contexto para un 4B y otro coste medido |
+| Fusión de la búsqueda híbrida | RRF con c = 60 | El valor estándar. A propósito no lo ajustamos a nuestras preguntas, para no sobreajustar la evaluación |
+| Umbral de abstención | 0,50 | Fijado antes de cambiar de modelo; con bge-m3 descarta 9 de 12 preguntas sin respuesta. No lo hemos reajustado |
+| Topes de salida | 500 tokens (200 en JSON) | Cortan bucles: la salida media real del ejecutor fue de 142 tokens por sesión |
+| Pasos máximos del ejecutor | 10 | Contado: el caso más largo necesita 9 |
+| Tarea en bucle | 10 min, 12 vueltas, 200.000 tokens | Valores de seguridad, no medidos |
+| Temperatura y semilla | 0 y 42 | Para que las cifras sean reproducibles |
+
 ## 6. Las cifras finales (todas medidas y reproducibles)
 
 | Qué | Resultado | Archivo |
@@ -137,7 +155,8 @@ Esta es la parte más valiosa para la defensa: **cada decisión salió de un dat
 2. **Primera medida honesta:** acierto@3 = **0,60**. La ley desplazaba a las políticas y `nomic-embed-text`, entrenado sobre todo en inglés, confundía términos concretos.
 3. **Experimento sin tocar la app** (`medicion/experimento_rag/`): troceo por apartados + búsqueda híbrida (vectores + BM25 con RRF) → **0,72**; con `bge-m3`, multilingüe → **0,86**. Con `bge-m3` el umbral de 0,50 descarta 9 de 12 preguntas sin respuesta.
 4. **Lo que rompió la batería y cómo lo arreglamos:** 17/20. Dos casos omitían el importe de 5,95 € y uno razonó mal la agenda (dijo que las 10:00 chocaban con una reunión de 9:00 a 9:45). Retocar las instrucciones del investigador empeoró otros casos (un ejemplo inventado hizo que se abstuviera en dos dudas buenas; otra frase le hizo inventar que «Baleares incluye Tenerife»). Lo arreglamos con **reglas de código**, que solo actúan ante el fallo: comprobar el hueco, proponer el evento con la herramienta y señalar un importe omitido. Resultado: **19/20**; el que queda (el borrador no menciona el plazo de 14 días) lo aceptamos para no sobreajustar.
-5. **Lección:** con un modelo pequeño, cada cambio en sus instrucciones mueve casos que iban bien; las reglas de proceso y la medición después de cada cambio son lo que da estabilidad.
+5. **Modo Google real (28-11).** Conectamos Gmail, Sheets y Calendar a una cuenta de prueba de la tienda (`probar.py`: 9 herramientas, hoja y bandeja reales) y el caso de la freidora funcionó de principio a fin. Probar sin número de pedido destapó dos fallos que la demo no mostraba: una búsqueda de Gmail mal escrita que devolvía «sin correos» (ahora devuelve los últimos de la bandeja) y una incidencia registrada en el pedido de otro producto (ahora una regla lo impide y el borrador pide el número). DECISIONES 36 y 37.
+6. **Lección:** con un modelo pequeño, cada cambio en sus instrucciones mueve casos que iban bien; las reglas de proceso y la medición después de cada cambio son lo que da estabilidad.
 
 **Para qué sirven las 20 tareas:**
 1. Son el examen de la app antes de que la vea el profesor.
@@ -194,17 +213,30 @@ La mezcla de tareas de una tienda real es una **[ESTIMACIÓN]**.
 | Histórico ficticio de 6 meses con semilla (`data/demo/generar_historico.py`) | Con 5 pedidos no se puede analizar nada; los patrones están puestos a propósito para comprobar que el método los encuentra |
 | `medicion/probar_fallo_plataforma.py` | El enunciado pide documentar «qué pasa cuando una falla»: ahora hay una prueba que lo enseña |
 | TAM/SAM/SOM con el DIRCE 2025 (418.000 → 31.000 → 268) | Pendiente de la guía del grupo |
-| **Modelo financiero como script** (`finanzas/modelo_financiero.py` + `supuestos.json`) | Si una cifra no se puede reproducir, se suspende: el script lee los tokens medidos y regenera todo. Resultado: margen 89 %, inversión 90.186 €, recuperación en el mes 30, ROI 1,09 |
+| **Modelo financiero como script** (`finanzas/modelo_financiero.py` + `supuestos.json`) | Si una cifra no se puede reproducir, se suspende: el script lee los tokens medidos y regenera todo. Resultado el 27-11: margen 89 %, inversión 90.186 €, ROI 1,09; con las mediciones del 28-11: margen 90 %, inversión 89.760 €, recuperación en el mes 30, ROI 1,15 |
 | memoria.pdf (10 páginas) y slides.pdf (15) | Entregables del enunciado |
 
 **Lo que aprendimos del modelo financiero:** el coste del modelo es solo el 2,1 % del precio. Una subida del 50 % del servidor apenas mueve el ROI (1,15 → 1,01); lo que lo rompe es el precio y el coste de captar tiendas. Por eso el roadmap empieza midiendo eso.
 
 ---
 
+## 9 bis. Arranque en cualquier ordenador (28-11-2026, Alejandra)
+
+| Qué | Por qué |
+|---|---|
+| `arrancar.py` (solo biblioteca estándar) + `arrancar.bat` y `arrancar.command` | El enunciado suspende si la app no arranca en el portátil del profesor: un solo comando comprueba Python, crea el entorno, instala, abre Ollama, descarga los modelos y arranca |
+| El servidor rehace el índice si faltan los documentos o han cambiado (huella SHA-256 que incluye el modelo y la forma de trocear) y usa otro puerto si el 8000 está ocupado | Evitar los fallos típicos al instalar en otro ordenador |
+| Prueba de arranque con un Ollama simulado (`pruebas/`), ejecutada por GitHub Actions en Windows, macOS y Linux con Python 3.10 a 3.14 | No tenemos todos los sistemas a mano; comprueba que todo menos el modelo arranca |
+| Librerías de Google en `app/requirements-google.txt` | El profesor arranca en modo demo: menos que instalar |
+
+El trabajo llegó como un zip hecho sobre la versión de la mañana; lo juntamos con git conservando lo de las dos (DECISIONES 29–35), cambiamos su modelo de vectores a `bge-m3` y corregimos que los mensajes del servidor no salieran a tiempo. La prueba pasó entera con Python 3.10.
+
+---
+
 ## 10. Lo que queda
 
 - [x] Subido a GitHub (privado): https://github.com/iriagarciamarquez/atiendeia. Revisado antes de subir: 59 archivos, sin secretos.
-- [ ] Modo Google real con evidencias (`docs/modo-real-google.md`).
+- [x] Modo Google real conectado y probado (28-11): `probar.py` con datos reales y caso de la freidora completo. Falta guardar el vídeo y las capturas en `medicion/evidencias-google/`.
 - [ ] Mover `proyecto-deep` fuera de `claude-course-iria`: el `CLAUDE.md` de la carpeta padre (otro curso) se carga si se abre Claude Code dentro.
 - [x] Tokens de construcción, leídos del registro de uso de la herramienta de desarrollo (≈ 38 €, `medicion/tokens.md`).
 - [x] Número de empresas por tamaño (DIRCE 2025) para TAM, SAM y SOM (comprobar el desglose en INEbase).

@@ -58,8 +58,17 @@ UMBRAL = float(os.getenv("UMBRAL_ABSTENCION", "0.50"))   # red de seguridad: por
 
 # Plataformas: "demo" (datos locales ficticios) o "google" (Gmail, Sheets y Calendar reales)
 NOMBRE_TIENDA = os.getenv("NOMBRE_TIENDA", "Hogaria")  # la tienda cliente: firma los correos en su nombre
-MODO_PLATAFORMAS = os.getenv("MODO_PLATAFORMAS", "demo")
-SHEET_ID = os.getenv("SHEET_ID", "")  # id de la hoja de Google con las pestañas Pedidos e Incidencias
+# Hoja de Google de la tienda de prueba (pestañas Pedidos e Incidencias). El id no es secreto: sin la cuenta de la
+# tienda no da acceso a nada.
+SHEET_ID = os.getenv("SHEET_ID") or "1XyTDYmapJs7QV6bE-H-fWIA8oxi15lRfHNASPKqdcw4"
+# demo = datos ficticios locales · google = Gmail, Sheets y Calendar reales · auto (por defecto) = google si este
+# ordenador ya está autorizado (existe secretos/token.json, que nunca se sube a GitHub) y demo si no. Así el
+# profesor arranca en demo sin tocar nada, y quien haya ejecutado autorizar.py queda conectado a Google.
+_modo = os.getenv("MODO_PLATAFORMAS", "auto").strip().lower()
+if _modo not in ("demo", "google"):
+    _modo = "google" if (SECRETOS / "token.json").exists() else "demo"
+MODO_PLATAFORMAS = _modo
+os.environ["MODO_PLATAFORMAS"] = MODO_PLATAFORMAS  # los servidores MCP (otros procesos) ven el mismo modo
 
 for carpeta in (CORPUS, INDICE, DEMO, EVAL, LOGS, SECRETOS):
     carpeta.mkdir(parents=True, exist_ok=True)
