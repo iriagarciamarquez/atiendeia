@@ -1,96 +1,352 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="oscuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtiendeIA · atención postventa</title>
 <style>
-:root { --tinta:#1d2433; --suave:#5b6478; --linea:#e3e6ee; --fondo:#f6f7fb; --acento:#2f5bd3; --ok:#1f8a4c; --aviso:#b26a00; --mal:#c0392b; }
+/* Sin fuentes ni librerías externas: la página funciona sin internet en cualquier portátil.
+   Dos temas con las mismas variables: oscuro (por defecto) y claro (botón abajo a la izquierda). */
+:root, [data-tema="oscuro"] {
+  --fondo:#0a0f1c; --fondo-grad:radial-gradient(1200px 500px at 70% -10%, rgba(79,140,255,.13), transparent 60%), radial-gradient(900px 400px at 0% 100%, rgba(124,92,255,.08), transparent 60%), #0a0f1c;
+  --lat:#070b15; --lat2:#121b2e; --lat-txt:#8d9ab3; --lat-borde:#172036;
+  --papel:#101828; --papel2:#0c1322; --papel-borde:#1d2840; --linea:#1d2840; --linea2:#172036;
+  --tinta:#e8edf6; --suave:#a8b3c7; --tenue:#6f7c94;
+  --acento:#4f8cff; --acento-osc:#3a74e6; --acento-claro:rgba(79,140,255,.14); --acento-borde:rgba(79,140,255,.35);
+  --ok:#34d399; --ok-claro:rgba(52,211,153,.12); --ok-borde:rgba(52,211,153,.35); --ok-btn:#10b981;
+  --aviso:#fbbf24; --aviso-claro:rgba(251,191,36,.12); --aviso-borde:rgba(251,191,36,.35);
+  --mal:#f87171; --mal-claro:rgba(248,113,113,.12); --mal-borde:rgba(248,113,113,.35);
+  --gmail:#ff8a80; --sheets:#4ade80; --cal:#7cb4ff; --local:#a8b3c7; --sis:#b69cff;
+  --sombra:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.25);
+  --papel-correo:#f8fafc; --tinta-correo:#1d2939;
+}
+[data-tema="claro"] {
+  --fondo:#eef1f6; --fondo-grad:radial-gradient(1200px 500px at 70% -10%, rgba(36,87,197,.10), transparent 60%), #eef1f6;
+  --lat:#0b1220; --lat2:#16213a; --lat-txt:#93a0b8; --lat-borde:#1c273c;
+  --papel:#ffffff; --papel2:#f6f8fb; --papel-borde:#dfe4ec; --linea:#dfe4ec; --linea2:#eaedf2;
+  --tinta:#101828; --suave:#475467; --tenue:#7a8599;
+  --acento:#2457c5; --acento-osc:#1c469f; --acento-claro:#eaf0fc; --acento-borde:#c3d3f3;
+  --ok:#067647; --ok-claro:#e6f6ee; --ok-borde:#a6e3c4; --ok-btn:#067647;
+  --aviso:#b54708; --aviso-claro:#fff4e0; --aviso-borde:#f9d48a;
+  --mal:#b42318; --mal-claro:#fdeceb; --mal-borde:#f6c3be;
+  --gmail:#b3261e; --sheets:#137333; --cal:#1a5fd0; --local:#475467; --sis:#5b3fb0;
+  --sombra:0 1px 2px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.05);
+  --papel-correo:#f6f8fb; --tinta-correo:#1d2939;
+}
+:root { --radio:12px; --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
 * { box-sizing:border-box; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--tinta); background:var(--fondo); }
-header { background:#fff; border-bottom:1px solid var(--linea); padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
-header h1 { margin:0; font-size:1.25rem; } header p { margin:.15rem 0 0; color:var(--suave); font-size:.9rem; }
-#estado { font-size:.8rem; color:var(--suave); }
-main { max-width:1100px; margin:1.5rem auto; padding:0 1rem; display:grid; grid-template-columns: 1fr 340px; gap:1.25rem; }
-@media (max-width: 860px) { main { grid-template-columns:1fr; } }
-.tarjeta { background:#fff; border:1px solid var(--linea); border-radius:12px; padding:1rem 1.2rem; margin-bottom:1.25rem; }
-.tarjeta h2 { font-size:1rem; margin:0 0 .75rem; }
-textarea { width:100%; min-height:90px; border:1px solid var(--linea); border-radius:8px; padding:.7rem; font:inherit; resize:vertical; }
-button { font:inherit; border:0; border-radius:8px; padding:.55rem 1rem; cursor:pointer; background:var(--acento); color:#fff; }
-button.sec { background:#eef1f8; color:var(--tinta); } button:disabled { opacity:.5; cursor:wait; }
-.chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:.6rem 0; }
-.chip { background:#eef1f8; color:var(--tinta); font-size:.82rem; padding:.35rem .7rem; border-radius:999px; }
-#respuesta { white-space:pre-wrap; line-height:1.5; }
-.abst { border-left:4px solid var(--aviso); padding-left:.7rem; }
-.fuente { font-size:.85rem; border-top:1px solid var(--linea); padding:.5rem 0; color:var(--suave); }
-.fuente b { color:var(--tinta); }
-table { width:100%; border-collapse:collapse; font-size:.85rem; } th, td { text-align:left; padding:.35rem .4rem; border-bottom:1px solid var(--linea); }
-th { color:var(--suave); font-weight:600; } td.num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
-.paso { font-size:.85rem; padding:.45rem 0; border-bottom:1px solid var(--linea); }
-.et { display:inline-block; font-size:.72rem; padding:.1rem .45rem; border-radius:6px; margin-left:.3rem; background:#eef1f8; }
-.et.ejecutada { background:#e3f4ea; color:var(--ok); } .et.pendiente { background:#fff1dc; color:var(--aviso); }
-.et.error, .et.rechazada, .et.alerta { background:#fbe5e2; color:var(--mal); }
-.pend { border:1px solid var(--linea); border-radius:8px; padding:.6rem; margin-bottom:.6rem; font-size:.85rem; }
-.pend pre { white-space:pre-wrap; margin:.4rem 0; font-size:.8rem; background:var(--fondo); padding:.4rem; border-radius:6px; }
-.pend .botones { display:flex; gap:.4rem; }
-.vacio { color:var(--suave); font-size:.85rem; }
-.hallazgo { border-left:4px solid var(--mal); padding:.4rem .7rem; margin:.6rem 0; font-size:.85rem; line-height:1.45; background:#fdf6f5; border-radius:0 8px 8px 0; }
-.barra { height:8px; background:#eef1f8; border-radius:4px; position:relative; min-width:80px; }
-.barra span { position:absolute; left:0; top:0; bottom:0; background:var(--acento); border-radius:4px; }
-tr.senalado td { color:var(--mal); font-weight:600; } tr.senalado .barra span { background:var(--mal); }
+html, body { min-height:100%; }
+body { margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:14px; color:var(--tinta); background:var(--fondo-grad); background-attachment:fixed; -webkit-font-smoothing:antialiased; display:flex; }
+button { font:inherit; cursor:pointer; }
+svg { flex:none; }
+
+/* Menú lateral */
+.lateral { width:236px; flex:none; background:var(--lat); color:#fff; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; padding:20px 14px; border-right:1px solid var(--lat-borde); }
+.marca { display:flex; align-items:center; gap:10px; padding:0 8px 24px; }
+.logo { width:32px; height:32px; border-radius:9px; background:linear-gradient(140deg,#6aa2ff,#2f6bdf 55%,#5b3fd0); display:grid; place-items:center; font-weight:800; font-size:16px; box-shadow:0 4px 14px rgba(79,140,255,.35), inset 0 0 0 1px rgba(255,255,255,.2); }
+.marca b { font-size:15.5px; letter-spacing:-.2px; display:block; } .marca small { color:var(--lat-txt); font-size:11.5px; }
+.nav-tit { font-size:10.5px; text-transform:uppercase; letter-spacing:.09em; color:#56627a; padding:0 10px; margin:6px 0 6px; font-weight:700; }
+.nav a { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; color:var(--lat-txt); text-decoration:none; font-size:13.5px; font-weight:500; margin-bottom:2px; }
+.nav a:hover { background:var(--lat2); color:#fff; }
+.nav a.activo { background:linear-gradient(90deg, rgba(79,140,255,.20), rgba(79,140,255,.04)); color:#fff; box-shadow:inset 2px 0 0 #4f8cff; }
+.nav a .n { margin-left:auto; font-size:11px; font-weight:700; background:#4f8cff; color:#fff; border-radius:999px; padding:0 7px; line-height:18px; }
+.nav a .n.cero { background:#1c2740; color:#7a879f; }
+.sistema { margin-top:auto; border-top:1px solid var(--lat-borde); padding:14px 8px 0; }
+.sistema .nav-tit { padding:0; }
+#estado { display:flex; flex-direction:column; gap:8px; margin:8px 0 14px; }
+.est-sis { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--lat-txt); }
+.est-sis i { width:7px; height:7px; border-radius:50%; background:#34d399; flex:none; box-shadow:0 0 0 3px rgba(52,211,153,.15), 0 0 8px rgba(52,211,153,.6); }
+.est-sis.demo i { background:#fbbf24; box-shadow:0 0 0 3px rgba(251,191,36,.15), 0 0 8px rgba(251,191,36,.6); }
+.est-sis.mal { color:#fca5a5; } .est-sis.mal i { background:#f87171; box-shadow:0 0 0 3px rgba(248,113,113,.18), 0 0 8px rgba(248,113,113,.6); }
+.est-sis b { color:#e4e9f2; font-weight:500; margin-left:auto; font-family:var(--mono); font-size:11.5px; }
+.tema { width:100%; display:flex; align-items:center; gap:8px; justify-content:center; background:var(--lat2); color:var(--lat-txt); border:1px solid var(--lat-borde); border-radius:8px; padding:7px; font-size:12px; }
+.tema:hover { color:#fff; }
+
+/* Contenido */
+.contenido { flex:1; min-width:0; }
+.cabecera { padding:26px 32px 6px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+.cabecera .migas { font-size:12px; color:var(--tenue); margin-bottom:6px; letter-spacing:.02em; }
+.cabecera h1 { margin:0; font-size:24px; letter-spacing:-.4px; font-weight:700; }
+.cabecera p { margin:4px 0 0; color:var(--suave); font-size:13.5px; }
+.sello { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ok); background:var(--ok-claro); border:1px solid var(--ok-borde); padding:7px 12px; border-radius:999px; font-weight:600; }
+main { padding:20px 32px 40px; display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:22px; align-items:start; }
+aside { position:sticky; top:20px; display:flex; flex-direction:column; gap:22px; }
+.col { display:flex; flex-direction:column; gap:22px; min-width:0; }
+@media (max-width:1150px) { main { grid-template-columns:1fr; } aside { position:static; } }
+@media (max-width:820px) { body { display:block; } .lateral { position:static; width:auto; height:auto; } .nav, .sistema { display:none; } .marca { padding:0; } main, .cabecera { padding-left:16px; padding-right:16px; } }
+
+.tarjeta { background:var(--papel); border:1px solid var(--papel-borde); border-radius:var(--radio); box-shadow:var(--sombra); overflow:hidden; }
+.cab { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid var(--linea); background:var(--papel2); }
+.cab h2 { margin:0; font-size:14px; font-weight:650; display:flex; align-items:center; gap:9px; letter-spacing:-.1px; }
+.cab h2 .ic { width:26px; height:26px; border-radius:7px; display:grid; place-items:center; background:var(--acento-claro); color:var(--acento); }
+.cab .sub { color:var(--tenue); font-size:12.5px; }
+.cuerpo { padding:18px 20px; }
+.contador { background:var(--acento); color:#fff; font-size:11px; font-weight:700; border-radius:999px; padding:0 8px; line-height:19px; }
+.contador.cero { background:var(--linea); color:var(--tenue); }
+
+/* Petición */
+.editor { border:1px solid var(--linea); border-radius:10px; background:var(--papel2); transition:.15s; }
+.editor:focus-within { border-color:var(--acento); box-shadow:0 0 0 4px var(--acento-claro); }
+textarea { display:block; width:100%; min-height:96px; border:0; padding:14px 16px 6px; font:inherit; font-size:15px; line-height:1.5; resize:vertical; color:var(--tinta); background:transparent; }
+textarea::placeholder { color:var(--tenue); }
+textarea:focus { outline:none; }
+.editor .barra { display:flex; justify-content:space-between; align-items:center; padding:8px 10px 10px 16px; gap:12px; }
+.editor .pista { color:var(--tenue); font-size:12px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.mini-plat { font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:4px; border:1px solid var(--linea); }
+.plantillas { margin-top:16px; }
+.plantillas .lab { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--tenue); font-weight:700; margin-bottom:8px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { background:var(--papel2); border:1px solid var(--linea); color:var(--suave); font-size:12.5px; padding:7px 12px; border-radius:8px; font-weight:500; }
+.chip:hover { border-color:var(--acento-borde); color:var(--acento); background:var(--acento-claro); }
+.btn { border:1px solid transparent; border-radius:8px; padding:9px 16px; font-weight:600; font-size:13.5px; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; transition:.12s; }
+.btn.prim { background:linear-gradient(180deg,#5b95ff,#3a74e6); color:#fff; box-shadow:0 4px 14px rgba(58,116,230,.35), inset 0 1px 0 rgba(255,255,255,.2); } .btn.prim:hover { filter:brightness(1.07); }
+.btn.sec { background:var(--papel2); border-color:var(--linea); color:var(--tinta); } .btn.sec:hover { border-color:var(--acento-borde); }
+.btn.ok { background:var(--ok-btn); color:#fff; box-shadow:0 4px 12px rgba(16,185,129,.25); } .btn.ok:hover { filter:brightness(1.07); }
+.btn:disabled { opacity:.55; cursor:wait; }
+kbd { font-family:var(--mono); font-size:10.5px; background:rgba(255,255,255,.2); border-radius:4px; padding:1px 5px; font-weight:500; }
+
+/* Cómo trabaja (pantalla de inicio) */
+.flujo { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.etapa { position:relative; background:var(--papel2); border:1px solid var(--linea); border-radius:10px; padding:14px; }
+.etapa .nn { font-size:11px; font-weight:700; color:var(--tenue); letter-spacing:.06em; }
+.etapa b { display:block; font-size:13.5px; margin:8px 0 4px; }
+.etapa p { margin:0; color:var(--suave); font-size:12.5px; line-height:1.45; }
+.etapa .ico { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; margin-top:10px; }
+.etapa:not(:last-child)::after { content:"→"; position:absolute; right:-11px; top:50%; transform:translateY(-50%); color:var(--tenue); font-size:13px; background:var(--papel); border-radius:50%; width:18px; height:18px; display:grid; place-items:center; z-index:1; }
+.garantias { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+.garantia { display:flex; gap:10px; align-items:flex-start; padding:12px; border-radius:10px; border:1px solid var(--linea); font-size:12.5px; color:var(--suave); line-height:1.45; }
+.garantia b { color:var(--tinta); display:block; font-size:13px; margin-bottom:2px; }
+.garantia .ico { width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:var(--ok-claro); color:var(--ok); flex:none; }
+@media (max-width:900px) { .flujo, .garantias { grid-template-columns:1fr 1fr; } .etapa::after { display:none; } }
+
+/* Colores por plataforma */
+.c-gmail { color:var(--gmail); background:color-mix(in srgb, var(--gmail) 14%, transparent); border-color:color-mix(in srgb, var(--gmail) 35%, transparent) !important; }
+.c-sheets { color:var(--sheets); background:color-mix(in srgb, var(--sheets) 14%, transparent); border-color:color-mix(in srgb, var(--sheets) 35%, transparent) !important; }
+.c-calendario { color:var(--cal); background:color-mix(in srgb, var(--cal) 14%, transparent); border-color:color-mix(in srgb, var(--cal) 35%, transparent) !important; }
+.c-local { color:var(--local); background:color-mix(in srgb, var(--local) 12%, transparent); border-color:color-mix(in srgb, var(--local) 30%, transparent) !important; }
+.c-sistema { color:var(--sis); background:color-mix(in srgb, var(--sis) 14%, transparent); border-color:color-mix(in srgb, var(--sis) 35%, transparent) !important; }
+
+/* Agentes (qué ha trabajado) */
+.agentes-fila { display:flex; align-items:center; gap:6px; padding:12px 20px; border-bottom:1px solid var(--linea); flex-wrap:wrap; }
+.ag { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--tenue); padding:4px 10px; border-radius:999px; border:1px dashed var(--linea); }
+.ag.si { color:var(--acento); border:1px solid var(--acento-borde); background:var(--acento-claro); font-weight:600; }
+.ag i { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.ag.si i { box-shadow:0 0 6px currentColor; }
+.flecha { color:var(--tenue); font-size:12px; }
+.ruta-tiempo { margin-left:auto; font-size:12.5px; color:var(--suave); font-variant-numeric:tabular-nums; font-family:var(--mono); }
+
+/* Respuesta */
+#respuesta { font-size:15px; line-height:1.65; }
+#respuesta p { margin:0 0 10px; } #respuesta p:last-child { margin-bottom:0; }
+#respuesta ul { margin:0 0 10px; padding-left:20px; } #respuesta li { margin-bottom:4px; }
+#respuesta strong { color:var(--tinta); }
+#respuesta .cita { display:inline-block; font-size:10.5px; font-weight:700; color:var(--acento); background:var(--acento-claro); border:1px solid var(--acento-borde); border-radius:4px; padding:0 4px; margin:0 1px; vertical-align:2px; line-height:15px; }
+.abst { border:1px solid var(--aviso-borde); background:var(--aviso-claro); padding:12px 16px; border-radius:10px; }
+.error { border:1px solid var(--mal-borde); background:var(--mal-claro); color:var(--mal); padding:12px 16px; border-radius:10px; }
+.subtit { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--tenue); margin:20px 0 8px; font-weight:700; }
+.fuente { display:grid; grid-template-columns:30px 1fr; gap:10px; padding:11px 0; border-top:1px solid var(--linea); font-size:13px; }
+.fuente .num { font-weight:700; color:var(--acento); font-variant-numeric:tabular-nums; }
+.fuente .doc { font-weight:600; display:flex; justify-content:space-between; gap:10px; align-items:center; font-family:var(--mono); font-size:12.5px; }
+.sim { display:inline-flex; align-items:center; gap:6px; color:var(--tenue); font-weight:500; font-size:12px; font-variant-numeric:tabular-nums; }
+.sim .b { width:54px; height:4px; border-radius:2px; background:var(--linea); position:relative; overflow:hidden; } .sim .b span { position:absolute; inset:0 auto 0 0; background:var(--acento); }
+.fuente .txt { color:var(--suave); margin-top:4px; line-height:1.5; }
+
+/* Trabajando */
+.trabajando { display:flex; align-items:center; gap:14px; color:var(--suave); font-size:13.5px; }
+.giro { width:22px; height:22px; border-radius:50%; border:2.5px solid var(--acento-claro); border-top-color:var(--acento); animation:g .8s linear infinite; }
+@keyframes g { to { transform:rotate(360deg); } }
+.trabajando b { color:var(--tinta); display:block; font-weight:600; }
+.tiempo { font-variant-numeric:tabular-nums; margin-left:auto; font-weight:700; color:var(--acento); font-size:18px; font-family:var(--mono); }
+
+/* Traza */
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--linea); }
+.kpi { padding:14px 20px; border-right:1px solid var(--linea); } .kpi:last-child { border-right:0; }
+.kpi .l { font-size:11px; color:var(--tenue); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+.kpi .v { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.5px; margin-top:4px; }
+.kpi:nth-child(1) .v { color:var(--acento); } .kpi:nth-child(4) .v { color:var(--ok); }
+.pasos { list-style:none; margin:0; padding:14px 20px 4px; }
+.paso { position:relative; padding:0 0 18px 34px; }
+.paso::before { content:""; position:absolute; left:9px; top:24px; bottom:2px; width:1px; background:var(--linea); }
+.paso:last-child::before { display:none; }
+.punto { position:absolute; left:0; top:1px; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:var(--papel2); border:1.5px solid var(--linea); color:var(--tenue); font-size:10px; font-weight:700; }
+.punto.ejecutada { border-color:var(--ok-borde); color:var(--ok); background:var(--ok-claro); }
+.punto.pendiente { border-color:var(--aviso-borde); color:var(--aviso); background:var(--aviso-claro); }
+.punto.rechazada, .punto.error { border-color:var(--mal-borde); color:var(--mal); background:var(--mal-claro); }
+.paso .fila { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.paso .herr { font-family:var(--mono); font-size:12.5px; font-weight:600; }
+.plat { font-size:11px; font-weight:700; padding:1px 7px; border-radius:5px; border:1px solid transparent; }
+.est { font-size:11px; font-weight:600; display:inline-flex; align-items:center; gap:5px; color:var(--tenue); }
+.est::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.est.ejecutada { color:var(--ok); } .est.pendiente { color:var(--aviso); } .est.error, .est.rechazada, .est.alerta { color:var(--mal); } .est.abstención { color:var(--aviso); }
+.permiso { font-size:11.5px; color:var(--tenue); margin-left:auto; }
+.args { font-family:var(--mono); font-size:11.5px; color:var(--suave); margin-top:7px; word-break:break-word; line-height:1.55; background:var(--papel2); border:1px solid var(--linea); border-radius:6px; padding:7px 10px; }
+.nota-paso { font-size:12.5px; color:var(--mal); margin-top:6px; font-weight:600; }
+details.agentes { border-top:1px solid var(--linea); }
+details.agentes summary { padding:13px 20px; cursor:pointer; font-size:13px; font-weight:600; color:var(--suave); list-style:none; display:flex; align-items:center; gap:8px; }
+details.agentes summary::before { content:"›"; font-size:16px; transition:.15s; } details[open].agentes summary::before { transform:rotate(90deg); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:8px 20px; border-bottom:1px solid var(--linea); }
+th { color:var(--tenue); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.05em; background:var(--papel2); }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:12.5px; }
+tr.total td { font-weight:700; border-bottom:0; }
+
+/* Aprobaciones */
+.nada { text-align:center; color:var(--suave); padding:22px 8px 10px; font-size:13px; line-height:1.55; }
+.nada .ico { width:44px; height:44px; border-radius:50%; background:var(--ok-claro); color:var(--ok); display:grid; place-items:center; margin:0 auto 12px; border:1px solid var(--ok-borde); }
+.pend { border:1px solid var(--linea); border-radius:10px; margin-bottom:14px; overflow:hidden; background:var(--papel2); }
+.pend:last-child { margin-bottom:0; }
+.pend .top { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--linea); }
+.pend .top b { font-size:13.5px; font-weight:600; }
+.pend .top .espera { margin-left:auto; font-size:11px; font-weight:700; color:var(--aviso); display:inline-flex; gap:5px; align-items:center; }
+.pend .top .espera::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; box-shadow:0 0 6px currentColor; }
+.campos { padding:10px 14px; display:grid; grid-template-columns:auto 1fr; gap:5px 14px; font-size:13px; margin:0; }
+.campos dt { color:var(--tenue); } .campos dd { margin:0; word-break:break-word; }
+.correo { margin:0 14px 12px; border-radius:8px; background:var(--papel-correo); color:var(--tinta-correo); padding:12px 14px; font-size:13px; line-height:1.55; white-space:pre-wrap; max-height:240px; overflow:auto; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+.aviso-rev { margin:0 14px 12px; font-size:12px; color:var(--aviso); background:var(--aviso-claro); border:1px solid var(--aviso-borde); padding:7px 10px; border-radius:6px; }
+.marca-ia { font-size:11.5px; color:var(--tenue); padding:0 14px 12px; line-height:1.45; }
+.pend .botones { display:flex; gap:8px; padding:12px 14px; border-top:1px solid var(--linea); }
+.pend .botones .btn { flex:1; justify-content:center; }
+
+/* Análisis */
+.hallazgo { border:1px solid var(--mal-borde); background:var(--mal-claro); padding:10px 12px; margin:10px 0; font-size:13px; line-height:1.5; border-radius:8px; }
+.hallazgo b { color:var(--mal); } .hallazgo .dec { margin-top:4px; color:var(--suave); }
+.mini caption { text-align:left; font-size:11px; color:var(--tenue); padding:14px 0 4px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+.mini td { padding:5px 4px; font-size:12.5px; } .mini td:first-child { padding-left:0; } .mini td:last-child { padding-right:0; }
+.barra-h { height:6px; background:var(--linea); border-radius:3px; position:relative; min-width:70px; }
+.barra-h span { position:absolute; inset:0 auto 0 0; background:var(--acento); border-radius:3px; }
+tr.senalado td { color:var(--mal); font-weight:600; } tr.senalado .barra-h span { background:var(--mal); }
+.texto-suave { color:var(--suave); font-size:13px; line-height:1.55; margin:0 0 14px; }
+
+#aviso { position:fixed; bottom:24px; left:50%; transform:translate(-50%,16px); opacity:0; transition:.2s; background:#1b2740; color:#fff; border:1px solid #2a3a5c; padding:12px 18px; border-radius:10px; font-size:13.5px; box-shadow:0 12px 32px rgba(0,0,0,.35); max-width:min(560px,90vw); z-index:10; pointer-events:none; }
+#aviso.ver { opacity:1; transform:translate(-50%,0); } #aviso.mal { background:#7f1d1d; border-color:#b91c1c; }
 </style>
 </head>
 <body>
-<header>
-  <div><h1>AtiendeIA</h1><p>Tu agente de atención postventa: consulta el pedido, aplica tus políticas y te deja la respuesta preparada.</p></div>
-  <div id="estado">Cargando…</div>
-</header>
-<main>
-  <section>
-    <div class="tarjeta">
-      <h2>¿Qué necesitas?</h2>
-      <textarea id="pregunta" placeholder="Escribe como hablarías con un compañero. Ej.: Revisa los correos nuevos de clientes y prepárame las respuestas."></textarea>
-      <div class="chips">
-        <button class="chip" data-p="¿Quién paga el envío si un cliente devuelve un producto porque no le convence?">Duda de política</button>
-        <button class="chip" data-p="Lee el correo M001 de Laura, revisa su pedido y prepara la respuesta sobre su devolución.">Devolución</button>
-        <button class="chip" data-p="Lee el correo M002 de Carlos y gestiona la garantía de su robot.">Garantía</button>
-        <button class="chip" data-p="Lee el correo M004 de Marta: dile dónde está su pedido.">Pedido que no llega</button>
-        <button class="chip" data-p="Elena pide en el correo M005 que la llamemos el lunes 30 a las 10:00. Mira la agenda y agéndalo.">Agendar llamada</button>
-        <button class="chip" data-p="Lee el correo M003 y dime qué hacer con él.">Correo sospechoso</button>
-        <button class="chip" data-p="¿Vendéis televisores de 65 pulgadas?">Fuera de la documentación</button>
+<nav class="lateral">
+  <div class="marca"><div class="logo">A</div><div><b>AtiendeIA</b><small>Postventa con IA local</small></div></div>
+  <div class="nav-tit">Espacio de trabajo</div>
+  <div class="nav">
+    <a href="#asistente" class="activo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Asistente</a>
+    <a href="#aprobaciones"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Aprobaciones<span id="nPendNav" class="n cero">0</span></a>
+    <a href="#analisisTarjeta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>Análisis</a>
+  </div>
+  <div class="sistema">
+    <div class="nav-tit">Sistema</div>
+    <div id="estado"><div class="est-sis"><i></i>Conectando…</div></div>
+    <button class="tema" id="tema"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Tema claro</span></button>
+  </div>
+</nav>
+
+<div class="contenido">
+  <header class="cabecera">
+    <div><div class="migas">Hogaria · Atención al cliente</div><h1>Asistente de postventa</h1><p>Lee el correo, consulta el pedido, aplica tus políticas y deja la respuesta preparada.</p></div>
+    <span class="sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Nada se escribe ni se envía sin tu confirmación</span>
+  </header>
+  <main>
+    <section class="col">
+      <div class="tarjeta" id="asistente">
+        <div class="cab"><h2><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Nueva petición</h2><span class="sub">Escribe como se lo pedirías a un compañero</span></div>
+        <div class="cuerpo">
+          <div class="editor">
+            <textarea id="pregunta" placeholder="Ej.: Lee el correo de Laura, revisa su pedido y prepara la respuesta sobre su devolución."></textarea>
+            <div class="barra"><span class="pista">Consulta <span class="mini-plat c-gmail">Gmail</span><span class="mini-plat c-sheets">Sheets</span><span class="mini-plat c-calendario">Calendar</span><span class="mini-plat c-local">Políticas</span></span><button id="enviar" class="btn prim">Preguntar <kbd>⌘↵</kbd></button></div>
+          </div>
+          <div class="plantillas">
+            <div class="lab">Plantillas</div>
+            <div class="chips">
+              <button class="chip" data-p="¿Quién paga el envío si un cliente devuelve un producto porque no le convence?">Duda de política</button>
+              <button class="chip" data-p="Lee el correo M001 de Laura, revisa su pedido y prepara la respuesta sobre su devolución.">Devolución</button>
+              <button class="chip" data-p="Lee el correo M002 de Carlos y gestiona la garantía de su robot.">Garantía</button>
+              <button class="chip" data-p="Lee el correo M004 de Marta: dile dónde está su pedido.">Pedido que no llega</button>
+              <button class="chip" data-p="Elena pide en el correo M005 que la llamemos el lunes 30 a las 10:00. Mira la agenda y agéndalo.">Agendar llamada</button>
+              <button class="chip" data-p="Lee el correo M003 y dime qué hacer con él.">Correo sospechoso</button>
+              <button class="chip" data-p="¿Vendéis televisores de 65 pulgadas?">Fuera de la documentación</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <button id="enviar">Preguntar</button>
-    </div>
-    <div class="tarjeta" id="tarjetaRespuesta" hidden>
-      <h2>Respuesta</h2>
-      <div id="respuesta"></div>
-      <div id="fuentes"></div>
-    </div>
-    <div class="tarjeta" id="tarjetaTraza" hidden>
-      <h2>Traza de la sesión</h2>
-      <div id="plan" class="vacio"></div>
-      <table id="tablaAgentes"></table>
-      <div id="pasos"></div>
-    </div>
-  </section>
-  <aside>
-    <div class="tarjeta">
-      <h2>Pendiente de tu confirmación</h2>
-      <div id="pendientes"></div>
-    </div>
-    <div class="tarjeta">
-      <h2>Análisis de incidencias</h2>
-      <p class="vacio">¿Qué producto o qué transportista nos da más trabajo? Cuentas sobre la hoja de pedidos e incidencias, sin modelo de IA.</p>
-      <button id="analizar" class="sec">Analizar</button>
-      <div id="analisis"></div>
-    </div>
-  </aside>
-</main>
+
+      <div class="tarjeta" id="bienvenida">
+        <div class="cab"><h2><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span>Cómo resuelve un caso</h2><span class="sub">4 agentes · modelo abierto en local</span></div>
+        <div class="cuerpo">
+          <div class="flujo">
+            <div class="etapa"><div class="nn">01 · ORQUESTADOR</div><b>Entiende la petición</b><p>Decide si es una duda de política, un caso concreto o ambas.</p><div class="ico c-local"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h12M3 18h6"/></svg></div></div>
+            <div class="etapa"><div class="nn">02 · EJECUTOR</div><b>Lee y consulta</b><p>El correo en Gmail, el pedido en Sheets y la agenda en Calendar, por MCP.</p><div class="ico c-gmail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div></div>
+            <div class="etapa"><div class="nn">03 · INVESTIGADOR</div><b>Cita tu política</b><p>Busca en tus políticas y en la ley, responde con cita o se abstiene.</p><div class="ico c-sheets"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></div></div>
+            <div class="etapa"><div class="nn">04 · VERIFICADOR</div><b>Comprueba cada dato</b><p>Plazos, importes y pedido contra las fuentes antes de proponer nada.</p><div class="ico c-sistema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
+          </div>
+          <div class="garantias">
+            <div class="garantia"><div class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Tú confirmas</b>Incidencias, borradores y eventos esperan a tu «Confirmar».</div></div>
+            <div class="garantia"><div class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>Sin «enviar»</b>Solo crea borradores; ningún correo sale sin una persona.</div></div>
+            <div class="garantia"><div class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>Datos en casa</b>El modelo corre en local; detecta inyecciones en los correos.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tarjeta" id="tarjetaRespuesta" hidden>
+        <div class="cab"><h2><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Respuesta</h2><span id="ruta" class="sub"></span></div>
+        <div class="agentes-fila" id="agentesFila" hidden></div>
+        <div class="cuerpo"><div id="respuesta"></div><div id="fuentes"></div></div>
+      </div>
+
+      <div class="tarjeta" id="tarjetaTraza" hidden>
+        <div class="cab"><h2><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>Traza de la sesión</h2><span class="sub">Qué hizo cada agente y con qué permiso</span></div>
+        <div class="kpis" id="kpis"></div>
+        <ol class="pasos" id="pasos"></ol>
+        <details class="agentes"><summary>Tokens por agente</summary><table id="tablaAgentes"></table></details>
+      </div>
+    </section>
+
+    <aside>
+      <div class="tarjeta" id="aprobaciones">
+        <div class="cab"><h2><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Pendiente de tu confirmación <span id="nPend" class="contador cero">0</span></h2></div>
+        <div class="cuerpo" id="pendientes"></div>
+      </div>
+      <div class="tarjeta" id="analisisTarjeta">
+        <div class="cab"><h2><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span>Análisis de incidencias</h2><span class="sub">Sin modelo de IA</span></div>
+        <div class="cuerpo">
+          <p class="texto-suave">¿Qué producto o qué transportista nos da más trabajo? Cuentas y pruebas estadísticas sobre la hoja de pedidos e incidencias.</p>
+          <button id="analizar" class="btn sec">Analizar incidencias</button>
+          <div id="analisis"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+<div id="aviso"></div>
 <script>
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, texto) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; };
+const miles = (n) => Number(n || 0).toLocaleString("es-ES", { useGrouping: true, minimumGroupingDigits: 1 });
+const coma = (x) => String(x).replace(".", ",");
+const NOMBRES = { crear_borrador: "Borrador de correo", registrar_incidencia: "Nueva incidencia", crear_evento: "Evento en la agenda" };
+const PLATAFORMA = { crear_borrador: "gmail", registrar_incidencia: "sheets", crear_evento: "calendario" };
+const ETIQUETA = { gmail: "Gmail", sheets: "Sheets", calendario: "Calendar", local: "Local", sistema: "Regla" };
+const CAMPOS = { para: "Para", asunto: "Asunto", pedido: "Pedido", tipo: "Tipo", descripcion: "Descripción", titulo: "Título", fecha: "Fecha", hora: "Hora", duracion_min: "Duración (min)" };
+const AGENTES = ["orquestador", "investigador", "verificador", "ejecutor"];
+
+function avisar(texto, mal) {
+  const a = $("aviso"); a.textContent = texto; a.className = "ver" + (mal ? " mal" : "");
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => a.className = "", 4500);
+}
+
+// Markdown mínimo y seguro: se escapa todo y solo se interpretan **negrita**, listas con «- » y citas [n].
+function md(texto) {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const linea = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[(\d+)\]/g, '<span class="cita">$1</span>');
+  let html = "", lista = false;
+  for (const l of String(texto).split("\n")) {
+    const item = l.match(/^\s*[-*•]\s+(.*)/);
+    if (item) { if (!lista) { html += "<ul>"; lista = true; } html += `<li>${linea(item[1])}</li>`; continue; }
+    if (lista) { html += "</ul>"; lista = false; }
+    if (l.trim()) html += `<p>${linea(l)}</p>`;
+  }
+  return html + (lista ? "</ul>" : "");
+}
 
 async function cargarEstado() {
+  const caja = $("estado");
+  const fila = (cls, nombre, valor) => { const d = el("div", "est-sis " + (cls || "")); d.append(el("i")); if (valor !== undefined) { d.append(document.createTextNode(nombre + " ")); d.append(el("b", null, valor)); } else d.append(document.createTextNode(nombre)); caja.append(d); };
   try {
     const s = await (await fetch("/api/estado")).json();
     if (s.plataformas === "google") {
@@ -102,121 +358,170 @@ async function cargarEstado() {
         ["Duda de política", "¿Quién paga el envío si un cliente devuelve un producto porque no le convence?"],
         ["Fuera de la documentación", "¿Vendéis televisores de 65 pulgadas?"],
       ];
-      const caja = document.querySelector(".chips"); caja.textContent = "";
-      for (const [nombre, texto] of ejemplos) {
-        const b = el("button", "chip", nombre); b.dataset.p = texto;
-        b.onclick = () => { $("pregunta").value = texto; $("pregunta").focus(); };
-        caja.append(b);
-      }
+      const chips = document.querySelector(".chips"); chips.textContent = "";
+      for (const [nombre, texto] of ejemplos) { const b = el("button", "chip", nombre); b.dataset.p = texto; chips.append(b); }
+      activarChips();
     }
-    let aviso = "";
-    if (!s.ollama) aviso = " · AVISO: Ollama no responde (ábrelo y recarga la página)";
-    else if (s.modelos_faltan.length) aviso = ` · AVISO: falta descargar ${s.modelos_faltan.map(m => "ollama pull " + m).join(" y ")}`;
-    $("estado").textContent = `Modelo ${s.modelo_chat} · embeddings ${s.modelo_embed} · plataformas: ${s.plataformas} · índice ${s.indice ? "listo" : "SIN CREAR (python indexar.py)"}${aviso}`;
-  } catch { $("estado").textContent = "Sin conexión con el servidor"; }
+    caja.textContent = "";
+    fila(s.plataformas === "google" ? "" : "demo", "Plataformas", s.plataformas === "google" ? "Google" : "demo");
+    fila("", "Modelo", s.modelo_chat);
+    fila("", "Embeddings", s.modelo_embed);
+    fila(s.indice ? "" : "mal", "Índice", s.indice ? "listo" : "sin crear");
+    if (!s.ollama) fila("mal", "Ollama no responde: ábrelo y recarga");
+    else if (s.modelos_faltan.length) fila("mal", "Falta: " + s.modelos_faltan.map(m => "ollama pull " + m).join(" y "));
+    else fila("", "Ollama", "conectado");
+  } catch { caja.textContent = ""; fila("mal", "Sin conexión con el servidor"); }
 }
 
 async function preguntar() {
   const pregunta = $("pregunta").value.trim();
   if (!pregunta) return;
-  $("enviar").disabled = true;
-  $("tarjetaRespuesta").hidden = false;
-  $("respuesta").className = ""; $("respuesta").textContent = "Los agentes están trabajando… (con un modelo local puede tardar un poco)";
-  $("fuentes").textContent = ""; $("tarjetaTraza").hidden = true;
+  $("enviar").disabled = true; $("bienvenida").hidden = true;
+  $("tarjetaRespuesta").hidden = false; $("tarjetaTraza").hidden = true;
+  $("ruta").textContent = ""; $("fuentes").textContent = ""; $("agentesFila").hidden = true;
+  const r0 = $("respuesta"); r0.className = ""; r0.innerHTML = "";
+  const t = el("div", "trabajando"); const txt = el("div"); txt.append(el("b", null, "Los agentes están trabajando…"), document.createTextNode("Con un modelo local puede tardar hasta un minuto."));
+  const reloj = el("span", "tiempo", "0 s"); t.append(el("div", "giro"), txt, reloj); r0.append(t);
+  const inicio = Date.now(); const tic = setInterval(() => reloj.textContent = Math.round((Date.now() - inicio) / 1000) + " s", 500);
   try {
     const r = await fetch("/api/preguntar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "Error desconocido");
     pintar(d);
-  } catch (e) { $("respuesta").textContent = "⚠ " + e.message; }
+  } catch (e) { r0.className = "error"; r0.textContent = e.message; }
+  clearInterval(tic);
   $("enviar").disabled = false;
   cargarPendientes();
 }
 
 function pintar(d) {
-  $("respuesta").textContent = d.respuesta;
-  if (d.abstencion) $("respuesta").className = "abst";
+  $("bienvenida").hidden = true;
+  const r = $("respuesta"); r.innerHTML = md(d.respuesta); r.className = d.abstencion ? "abst" : "";
+  const tipos = { politica: "Duda de política", caso: "Caso concreto", ambos: "Política y caso", saludo: "Saludo" };
+  $("ruta").textContent = tipos[d.plan.tipo] || d.plan.tipo;
+  const fa = $("agentesFila"); fa.textContent = ""; fa.hidden = false;
+  AGENTES.forEach((a, i) => {
+    if (i) fa.append(el("span", "flecha", "→"));
+    const x = el("span", "ag" + (d.agentes[a] && d.agentes[a].llamadas ? " si" : "")); x.append(el("i"), document.createTextNode(a)); fa.append(x);
+  });
+  fa.append(el("span", "ruta-tiempo", coma(d.segundos) + " s"));
   const f = $("fuentes");
   if (d.fuentes && d.fuentes.length) {
-    f.append(el("h2", null, d.abstencion ? "Lo más parecido que encontré (no basta para responder)" : "Fuentes"));
+    f.append(el("div", "subtit", d.abstencion ? "Lo más parecido que encontré (no basta para responder)" : "Fuentes"));
+    if (d.motivo_abstencion) f.append(el("p", "texto-suave", "Motivo: " + d.motivo_abstencion));
     d.fuentes.forEach((x, i) => {
-      const div = el("div", "fuente");
-      div.append(el("b", null, `[${i + 1}] ${x.doc}${x.pagina ? ", pág. " + x.pagina : ""} · similitud ${x.similitud}`), el("div", null, x.texto + "…"));
-      f.append(div);
+      const div = el("div", "fuente"); const der = el("div"); const doc = el("div", "doc", x.doc + (x.pagina ? ", pág. " + x.pagina : ""));
+      const sim = el("span", "sim"); const b = el("span", "b"); const s = el("span"); s.style.width = Math.round(100 * x.similitud) + "%"; b.append(s);
+      sim.append(b, document.createTextNode(coma(Number(x.similitud).toFixed(2)))); doc.append(sim);
+      der.append(doc, el("div", "txt", x.texto + "…")); div.append(el("div", "num", `[${i + 1}]`), der); f.append(div);
     });
   }
   $("tarjetaTraza").hidden = false;
-  const tipos = { politica: "duda de política → investigador", caso: "caso concreto → ejecutor", ambos: "duda de política y caso → investigador y ejecutor", saludo: "saludo" };
-  $("plan").textContent = `Orquestador: ${tipos[d.plan.tipo] || d.plan.tipo}` +
-    (d.motivo_abstencion ? ` · abstención: ${d.motivo_abstencion}` : "") + ` · ${d.segundos} s`;
-  const t = $("tablaAgentes"); t.textContent = "";
-  const cab = el("tr"); ["Agente", "Llamadas", "Tokens entrada", "Tokens salida", "Cacheados"].forEach(h => cab.append(el("th", null, h))); t.append(cab);
-  for (const [nombre, a] of Object.entries(d.agentes)) {
-    const tr = el("tr");
-    if (nombre === "embeddings") { [nombre, "", a.tokens, "", ""].forEach((v, i) => tr.append(el("td", i ? "num" : "", String(v)))); }
-    else { [nombre, a.llamadas, a.entrada, a.salida, a.cacheados].forEach((v, i) => tr.append(el("td", i ? "num" : "", String(v)))); }
-    t.append(tr);
-  }
-  const tot = el("tr"); ["Total", "", d.tokens_totales.entrada, d.tokens_totales.salida, d.tokens_totales.cacheados].forEach((v, i) => { const c = el("td", i ? "num" : "", String(v)); c.style.fontWeight = 600; tot.append(c); }); t.append(tot);
+  const tt = d.tokens_totales;
+  const kpis = $("kpis"); kpis.textContent = "";
+  [["Tiempo total", coma(d.segundos) + " s"], ["Tokens de entrada", miles(tt.entrada)], ["Tokens de salida", miles(tt.salida)],
+   ["Entrada en caché", tt.entrada ? Math.round(100 * tt.cacheados / tt.entrada) + " %" : "—"]]
+    .forEach(([l, v]) => { const k = el("div", "kpi"); k.append(el("div", "l", l), el("div", "v", v)); kpis.append(k); });
   const p = $("pasos"); p.textContent = "";
-  for (const paso of d.pasos) {
-    const div = el("div", "paso");
-    div.append(el("b", null, `${paso.servidor} · ${paso.herramienta}`), el("span", "et " + paso.estado, paso.estado), el("span", "et", paso.permiso));
-    if (paso.alerta) div.append(el("span", "et alerta", "⚠ " + paso.alerta));
-    if (paso.problemas && paso.problemas.length) div.append(el("div", "vacio", "Verificador: " + paso.problemas.join(" · ")));
-    div.append(el("div", "vacio", JSON.stringify(paso.argumentos)));
-    p.append(div);
+  if (!d.pasos.length) { const li = el("li", "paso"); li.append(el("span", "punto ejecutada", "1"), el("div", "texto-suave", "Sin herramientas: respondió el investigador con la documentación, revisado por el verificador.")); p.append(li); }
+  d.pasos.forEach((paso, i) => {
+    const li = el("li", "paso"); li.append(el("span", "punto " + paso.estado, String(i + 1)));
+    const fila = el("div", "fila");
+    const plat = paso.agente === "sistema" && paso.servidor === "local" ? "sistema" : paso.servidor;
+    fila.append(el("span", "plat c-" + plat, ETIQUETA[plat] || plat), el("span", "herr", paso.herramienta), el("span", "est " + paso.estado, paso.estado));
+    if (paso.alerta) fila.append(el("span", "est alerta", "posible inyección de prompt"));
+    fila.append(el("span", "permiso", paso.permiso));
+    li.append(fila);
+    if (paso.problemas && paso.problemas.length) li.append(el("div", "nota-paso", "Frenado: " + paso.problemas.join(" · ")));
+    if (paso.argumentos && Object.keys(paso.argumentos).length) {
+      const a = { ...paso.argumentos }; if (typeof a.cuerpo === "string" && a.cuerpo.length > 140) a.cuerpo = a.cuerpo.slice(0, 140).replace(/\n+/g, " ") + "…";
+      li.append(el("div", "args", JSON.stringify(a)));
+    }
+    p.append(li);
+  });
+  const t = $("tablaAgentes"); t.textContent = "";
+  const cab = el("tr"); ["Agente", "Llamadas", "Entrada", "Salida", "Caché"].forEach((h, i) => cab.append(el("th", i ? "num" : "", h))); t.append(cab);
+  for (const [nombre, a] of Object.entries(d.agentes)) {
+    const tr = el("tr"); const v = nombre === "embeddings" ? [nombre, "", miles(a.tokens), "", ""] : [nombre, a.llamadas, miles(a.entrada), miles(a.salida), miles(a.cacheados)];
+    v.forEach((x, i) => tr.append(el("td", i ? "num" : "", String(x)))); t.append(tr);
   }
+  const tot = el("tr", "total"); ["Total", "", miles(tt.entrada), miles(tt.salida), miles(tt.cacheados)].forEach((x, i) => tot.append(el("td", i ? "num" : "", String(x)))); t.append(tot);
 }
 
 async function cargarPendientes() {
   const lista = await (await fetch("/api/pendientes")).json();
   const c = $("pendientes"); c.textContent = "";
-  if (!lista.length) { c.append(el("div", "vacio", "Nada pendiente. Cuando un agente quiera registrar una incidencia, crear un borrador o agendar una llamada, aparecerá aquí.")); return; }
+  for (const id of ["nPend", "nPendNav"]) { const n = $(id); n.textContent = lista.length; n.classList.toggle("cero", !lista.length); }
+  if (!lista.length) {
+    const v = el("div", "nada"); const ico = el("div", "ico"); ico.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+    v.append(ico, document.createTextNode("Nada pendiente. Cuando un agente quiera registrar una incidencia, crear un borrador o agendar una llamada, aparecerá aquí para que lo revises."));
+    c.append(v); return;
+  }
   for (const item of lista) {
-    const div = el("div", "pend");
-    div.append(el("b", null, item.herramienta), el("pre", null, Object.entries(item.argumentos).map(([k, v]) => `${k}: ${v}`).join("\n")));
+    const plat = PLATAFORMA[item.herramienta] || "local"; const a = { ...item.argumentos };
+    const div = el("div", "pend"); const top = el("div", "top");
+    top.append(el("span", "plat c-" + plat, ETIQUETA[plat]), el("b", null, NOMBRES[item.herramienta] || item.herramienta), el("span", "espera", "Pendiente")); div.append(top);
+    const cuerpo = a.cuerpo; const aviso = a.aviso_revision; delete a.cuerpo; delete a.aviso_revision;
+    const dl = el("dl", "campos");
+    for (const [k, v] of Object.entries(a)) dl.append(el("dt", null, CAMPOS[k] || k.replace("_", " ")), el("dd", null, String(v)));
+    div.append(dl);
+    if (cuerpo) div.append(el("div", "correo", cuerpo));
+    if (item.herramienta === "crear_borrador") div.append(el("div", "marca-ia", "Se guarda como borrador en Gmail, marcado como generado por IA (X-AI-Generated, AI Act art. 50.2). No se envía nada."));
+    if (aviso) div.append(el("div", "aviso-rev", aviso));
     const botones = el("div", "botones");
-    const ok = el("button", null, "Confirmar"), no = el("button", "sec", "Descartar");
-    ok.onclick = async () => { ok.disabled = true; const r = await (await fetch("/api/confirmar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id }) })).json(); alert(r.ok ? r.resultado : r.error); cargarPendientes(); };
-    no.onclick = async () => { await fetch("/api/descartar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id }) }); cargarPendientes(); };
-    botones.append(ok, no); div.append(botones); c.append(div);
+    const ok = el("button", "btn ok", "Confirmar"), no = el("button", "btn sec", "Descartar");
+    ok.onclick = async () => {
+      ok.disabled = no.disabled = true;
+      const r = await (await fetch("/api/confirmar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id }) })).json();
+      avisar(r.ok ? r.resultado : r.error, !r.ok); cargarPendientes();
+    };
+    no.onclick = async () => { await fetch("/api/descartar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id }) }); avisar("Descartado: no se ha hecho nada."); cargarPendientes(); };
+    botones.append(no, ok); div.append(botones); c.append(div);
   }
 }
 
 async function analizar() {
-  const c = $("analisis"); c.textContent = "Calculando…"; $("analizar").disabled = true;
+  const c = $("analisis"); c.textContent = ""; c.append(el("p", "texto-suave", "Calculando…")); $("analizar").disabled = true;
   try {
     const r = await (await fetch("/api/analisis")).json();
     c.textContent = "";
-    if (r.error) { c.append(el("div", "vacio", r.error)); return; }
+    if (r.error) { c.append(el("p", "texto-suave", r.error)); return; }
     const pct = (x) => (x * 100).toFixed(1).replace(".", ",") + " %";
-    c.append(el("p", "vacio", `${r.pedidos} pedidos y ${r.incidencias} incidencias (${pct(r.tasa_global)}) en ${r.meses} meses. Fuente: ${r.fuente}.`));
-    if (!r.hallazgos.length) c.append(el("p", "vacio", "Ninguna diferencia es estadísticamente significativa."));
+    c.append(el("p", "texto-suave", `${miles(r.pedidos)} pedidos y ${miles(r.incidencias)} incidencias (${pct(r.tasa_global)}) en ${r.meses} meses. Fuente: ${r.fuente}.`));
+    if (!r.hallazgos.length) c.append(el("p", "texto-suave", "Ninguna diferencia es estadísticamente significativa."));
     for (const h of r.hallazgos) {
       const d = el("div", "hallazgo");
-      d.append(el("b", null, `${h.grupo} · ${h.tipo}`), el("div", null, `${pct(h.tasa)} frente a ${pct(h.tasa_resto)} del resto (×${String(h.veces).replace(".", ",")}, ${h.p_valor < 0.001 ? "p < 0,001" : "p = " + String(h.p_valor.toPrecision(2)).replace(".", ",")}). Unas ${h.evitables_mes.toString().replace(".", ",")} incidencias al mes evitables.`), el("div", null, "Decisión: " + h.decision));
+      d.append(el("b", null, `${h.grupo} · ${h.tipo}`), el("div", null, `${pct(h.tasa)} frente a ${pct(h.tasa_resto)} del resto (×${coma(h.veces)}, ${h.p_valor < 0.001 ? "p < 0,001" : "p = " + coma(h.p_valor.toPrecision(2))}). Unas ${coma(h.evitables_mes)} incidencias al mes evitables.`), el("div", "dec", "Decisión: " + h.decision));
       c.append(d);
     }
     for (const [tipo, t] of Object.entries(r.tablas)) {
-      const tabla = el("table"); const max = Math.max(...t.filas.map(f => f.ic95[1]));
-      tabla.append(el("caption", "vacio", `${tipo} por ${t.dimension}`));
+      const tabla = el("table", "mini"); const max = Math.max(...t.filas.map(f => f.ic95[1]));
+      tabla.append(el("caption", null, `${tipo} por ${t.dimension}`));
       for (const f of t.filas) {
-        const tr = el("tr", f.senalado ? "senalado" : ""); const b = el("div", "barra"); const s = el("span"); s.style.width = (100 * f.tasa / max) + "%"; b.append(s);
+        const tr = el("tr", f.senalado ? "senalado" : ""); const b = el("div", "barra-h"); const s = el("span"); s.style.width = (100 * f.tasa / max) + "%"; b.append(s);
         const td = el("td"); td.append(b);
         tr.append(el("td", null, f.grupo), td, el("td", "num", pct(f.tasa))); tabla.append(tr);
       }
       c.append(tabla);
     }
-  } catch (e) { c.textContent = "No se ha podido hacer el análisis."; }
+  } catch (e) { c.textContent = ""; c.append(el("p", "texto-suave", "No se ha podido hacer el análisis.")); }
   finally { $("analizar").disabled = false; }
 }
-$("analizar").onclick = analizar;
 
-document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("pregunta").value = b.dataset.p; $("pregunta").focus(); });
+function activarChips() { document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("pregunta").value = b.dataset.p; $("pregunta").focus(); }); }
+document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => { document.querySelectorAll(".nav a").forEach(x => x.classList.remove("activo")); a.classList.add("activo"); }));
+$("analizar").onclick = analizar;
 $("enviar").onclick = preguntar;
 $("pregunta").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) preguntar(); });
-cargarEstado(); cargarPendientes();
+if (!/Mac/.test(navigator.platform)) document.querySelector("#enviar kbd").textContent = "Ctrl↵";
+function ponerTema(t) {
+  document.documentElement.dataset.tema = t;
+  document.querySelector("#tema span").textContent = t === "oscuro" ? "Tema claro" : "Tema oscuro";
+  try { localStorage.setItem("atiendeia-tema", t); } catch (e) {}
+}
+try { ponerTema(localStorage.getItem("atiendeia-tema") || "oscuro"); } catch (e) { ponerTema("oscuro"); }
+$("tema").onclick = () => ponerTema(document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro");
+activarChips(); cargarEstado(); cargarPendientes();
 </script>
 </body>
 </html>
