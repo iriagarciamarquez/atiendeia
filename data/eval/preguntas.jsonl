@@ -28,3 +28,35 @@
 {"pregunta": "¿Cuál es el sueldo del director general?", "esperado": ""}
 {"pregunta": "¿Cómo se hace una tortilla de patatas?", "esperado": ""}
 {"pregunta": "¿Quién ganó la última Champions?", "esperado": ""}
+{"pregunta": "Si un cliente compra varios productos en el mismo pedido y le llegan en días distintos, ¿desde cuándo cuentan los 14 días para desistir?", "esperado": "posesión material del último de los bienes"}
+{"pregunta": "¿Qué pasa si no le informamos al cliente de que tiene derecho de desistimiento?", "esperado": "doce meses después"}
+{"pregunta": "¿El cliente tiene que usar un formulario concreto para desistir de la compra?", "esperado": "declaración inequívoca"}
+{"pregunta": "Si el cliente nos comunica el desistimiento el último día del plazo, ¿llega a tiempo?", "esperado": "fecha de expedición de la declaración de desistimiento"}
+{"pregunta": "¿Quién tiene que demostrar que el cliente ejerció el desistimiento?", "esperado": "recaerá en el consumidor y usuario"}
+{"pregunta": "Si el cliente eligió envío exprés, ¿tenemos que devolverle todo el coste del envío cuando desiste?", "esperado": "modalidad menos costosa de entrega ordinaria"}
+{"pregunta": "¿Podemos esperar a tener el producto de vuelta antes de hacer el reembolso?", "esperado": ["podrá retener el reembolso hasta haber recibido los bienes", "Podemos esperar a recibir el producto"]}
+{"pregunta": "Después de comunicar el desistimiento, ¿cuánto tiempo tiene el cliente para enviarnos el producto?", "esperado": "a más tardar en el plazo de 14 días naturales"}
+{"pregunta": "¿Podemos cobrarle al cliente una penalización por desistir?", "esperado": "nulas de pleno derecho"}
+{"pregunta": "¿Se puede desistir de un producto hecho a medida o personalizado?", "esperado": "claramente personalizados"}
+{"pregunta": "¿Se pueden devolver por desistimiento productos que caducan rápido?", "esperado": "deteriorarse o caducar con rapidez"}
+{"pregunta": "Si el cliente ha usado el producto y ha perdido valor, ¿responde de esa pérdida al devolverlo?", "esperado": ["disminución de valor de los bienes", "pérdida de valor"]}
+{"pregunta": "Si no se ha pactado una fecha, ¿en qué plazo máximo tenemos que entregar un pedido?", "esperado": "plazo máximo de 30 días naturales"}
+{"pregunta": "¿Qué puede hacer el cliente si no le entregamos el pedido?", "esperado": "plazo adicional adecuado a las circunstancias"}
+{"pregunta": "Si el paquete se pierde por el camino, ¿quién asume el riesgo, la tienda o el cliente?", "esperado": "distinto del transportista, haya adquirido su posesión material"}
+{"pregunta": "Cuando un producto tiene un defecto, ¿puede el cliente elegir entre que se lo reparen o se lo cambien?", "esperado": "elegir entre la reparación o la sustitución"}
+{"pregunta": "¿Quién paga el transporte y la mano de obra de una reparación en garantía?", "esperado": ["gastos de envío, transporte, mano de obra o materiales", "recogida gratuita"]}
+{"pregunta": "¿Cuándo puede el cliente pedir una rebaja del precio o que le devolvamos el dinero por un defecto?", "esperado": ["reducción proporcionada del precio", "rebaja del precio"]}
+{"pregunta": "Si reparamos un producto y vuelve a fallar por el mismo defecto, ¿qué pasa?", "esperado": ["Durante el año posterior a la entrega del bien", "después del intento del empresario"]}
+{"pregunta": "Mientras el producto está en el servicio técnico, ¿sigue corriendo el plazo de la garantía?", "esperado": "suspenden el cómputo de los plazos"}
+{"pregunta": "¿Qué fecha se toma como fecha de entrega para calcular la garantía?", "esperado": "factura o tique de compra"}
+{"pregunta": "¿Cuánto tiempo tiene el cliente para reclamar por un defecto antes de que prescriba?", "esperado": "prescribirá a los cinco años"}
+{"pregunta": "¿Puede el cliente reclamar directamente al fabricante en vez de a la tienda?", "esperado": "reclamar directamente al productor"}
+{"pregunta": "¿Qué garantía mínima tienen los productos de segunda mano?", "esperado": "no podrá ser inferior a un año desde la entrega"}
+{"pregunta": "¿Qué datos tiene que incluir un documento de garantía comercial?", "esperado": "El nombre y la dirección del garante"}
+{"pregunta": "Si el cliente desiste a través de la web, ¿tenemos que confirmárselo?", "esperado": "acuse de recibo"}
+{"pregunta": "¿Cuál es el número de teléfono de atención al cliente de Hogaria?", "esperado": ""}
+{"pregunta": "¿Tenéis algún programa de puntos o de fidelización?", "esperado": ""}
+{"pregunta": "¿Cuánto cuesta ampliar la garantía a cinco años?", "esperado": ""}
+{"pregunta": "¿Qué multa le puede poner Consumo a una tienda que no acepta devoluciones?", "esperado": ""}
+{"pregunta": "¿Quién es el delegado de protección de datos de Hogaria?", "esperado": ""}
+{"pregunta": "¿Cuántos empleados tiene la tienda?", "esperado": ""}

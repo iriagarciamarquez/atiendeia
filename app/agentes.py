@@ -53,6 +53,9 @@ SISTEMA_INVESTIGADOR = (
     "Si la pregunta es general sobre un tema (por ejemplo, la política de devoluciones), resume lo que dicen los fragmentos sobre ese tema. "
     "Si un fragmento dice que algo NO se hace, NO se acepta o NO está cubierto, eso también es una respuesta: "
     "respóndela (por ejemplo: «No, no enviamos a Canarias [1]»). "
+    "Hay dos tipos de fragmento: la política de la tienda (01 a 05) y la ley de consumidores (06 a 08, «ley-»). "
+    "Si la política de la tienda responde, da primero lo que dice ella; usa la ley para completarla o cuando la política no diga nada, "
+    "y di que es lo que establece la ley. "
     "Escribe exactamente NO_ENCONTRADO solo si los fragmentos no hablan de lo que se pregunta."
 )
 

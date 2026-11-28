@@ -30,7 +30,9 @@ def evaluar_buscador(preguntas):
         fragmentos, _ = buscar(p["pregunta"], k=K)
         maxima = fragmentos[0]["similitud"] if fragmentos else 0.0
         if p.get("esperado"):
-            acierto = any(normalizar(p["esperado"]) in normalizar(f["texto"]) for f in fragmentos)
+            # "esperado" puede ser una frase o una lista de frases válidas (la de la política o la de la ley)
+            esperados = p["esperado"] if isinstance(p["esperado"], list) else [p["esperado"]]
+            acierto = any(normalizar(e) in normalizar(f["texto"]) for e in esperados for f in fragmentos)
             con.append(acierto)
             tipo = "con respuesta"
         else:

@@ -1,2 +1,12 @@
 id,fecha,pedido,tipo,descripcion,estado
 INC-001,2026-11-10,HG-10377,garantía,El robot no carga en la base,abierta
+INC-002,2026-05-05,HG-09061,garantía,Deja de funcionar a los pocos meses (Cafetera Expresso 20 bar),cerrada
+INC-003,2026-06-11,HG-09177,garantía,Hace un ruido fuerte al encenderlo (Batidora de vaso B1200),cerrada
+INC-004,2026-10-21,HG-09603,otro,Pregunta si hay recambio de una pieza (Cafetera Expresso 20 bar),cerrada
+INC-005,2026-11-02,HG-10488,paquete dañado,La caja llegó abollada y el producto con un golpe (Cafetera Expresso 20 bar),cerrada
+INC-006,2026-11-03,HG-10469,devolución,"Desistimiento: no le convence, lo devuelve sin usar (Cafetera Expresso 20 bar)",cerrada
+INC-007,2026-11-11,HG-10521,retraso,Entregado dos días después de lo previsto (Robot aspirador R3),cerrada
+INC-008,2026-11-12,HG-10503,devolución,"Desistimiento dentro de plazo, reembolso hecho (Batidora de vaso B1200)",cerrada
+INC-009,2026-11-13,HG-10514,facturación,Pide la factura a nombre de su empresa,cerrada
+INC-010,2026-11-18,HG-10522,garantía,No enciende al sacarlo de la caja (Batidora de vaso B1200),abierta
+INC-011,2026-11-26,HG-10538,retraso,El seguimiento no se actualiza desde hace días (Cafetera Expresso 20 bar),abierta
