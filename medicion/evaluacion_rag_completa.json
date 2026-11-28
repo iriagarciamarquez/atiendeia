@@ -1,13 +1,13 @@
 {
   "resumen": {
     "umbral": 0.5,
-    "cobertura": 0.958,
-    "preguntas_con_respuesta": 24,
+    "cobertura": 0.88,
+    "preguntas_con_respuesta": 50,
     "abstencion_correcta": 1.0,
-    "preguntas_sin_respuesta": 6,
+    "preguntas_sin_respuesta": 12,
     "tokens_totales": {
-      "entrada": 40854,
-      "salida": 3533
+      "entrada": 63110,
+      "salida": 9448
     }
   },
   "detalle": [
@@ -17,15 +17,15 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Un cliente tiene 14 días naturales para devolver un producto [3]."
+      "respuesta": "Un cliente tiene 14 días naturales para devolver un producto [1]."
     },
     {
       "pregunta": "¿Quién paga el envío de una devolución si el cliente simplemente se arrepiente?",
       "tipo": "con respuesta",
-      "correcto": true,
-      "abstencion": false,
-      "motivo": "",
-      "respuesta": "Si el cliente simplemente se arrepiente, los gastos de envío de la devolución corren a cargo del cliente [1]. Esto se aplica al derecho de desistimiento, ya que no se menciona que sea gratuito en ese caso [2]."
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "verificador: El fragmento [1] indica que los gastos de envío de la devolución por desistimiento corren a cargo del cliente, pero solo se menciona que esto ocurre si el producto llegó roto, defectuoso o no es el que pediste. No se dice que el cliente pague los gastos si simplemente se arrepiente. La afirmación de que 'el cliente paga los gastos de envío de la devolución si simplemente se arrepiente' no está explícitamente ni implícitamente respaldada en los fragmentos. Por lo tanto, la afirmación no está apoyada.",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
       "pregunta": "¿Cuánto cuesta la etiqueta de devolución?",
@@ -33,7 +33,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "La etiqueta de devolución cuesta 5,95 € [2]."
+      "respuesta": "La etiqueta de devolución cuesta 5,95 € [1]."
     },
     {
       "pregunta": "¿En cuánto tiempo devolvemos el dinero?",
@@ -41,7 +41,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Devolvemos el dinero por el mismo medio de pago en un máximo de 14 días naturales desde que nos comunicas la devolución [1]."
+      "respuesta": "Devolvemos el dinero en un máximo de 14 días naturales desde que nos comunicas la devolución [1]."
     },
     {
       "pregunta": "¿Se puede devolver un cabezal de cepillo de dientes que ya está abierto?",
@@ -49,7 +49,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "No, no se aceptan devoluciones por desistimiento de productos de cuidado personal que se hayan desprecintado, como cabezales de cepillo de dientes eléctrico [2]."
+      "respuesta": "No, no se puede devolver un cabezal de cepillo de dientes que ya está abierto [1]. Esto se debe a que, por motivos de higiene, no se aceptan devoluciones por desistimiento de productos de cuidado personal que se hayan desprecintado [1]."
     },
     {
       "pregunta": "¿Cuánto dura la garantía de los productos?",
@@ -57,7 +57,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "La garantía de los productos dura 3 años desde la entrega [1]."
+      "respuesta": "La garantía de los productos dura 3 años desde la entrega [2]. Esta garantía legal se aplica a todos los productos nuevos [2]."
     },
     {
       "pregunta": "¿Tiene el cliente que demostrar que el defecto ya venía de fábrica?",
@@ -65,7 +65,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "No, el cliente no tiene que demostrar que el defecto ya venía de fábrica [1]. Si el defecto aparece en los 2 primeros años desde la entrega, se presume que ya existía en el momento de la entrega y no tienes que demostrarlo [1]."
+      "respuesta": "No, el cliente no tiene que demostrar que el defecto ya venía de fábrica [1]. La política indica que si el defecto aparece en los 2 primeros años desde la entrega, se presume que ya existía en el momento de la entrega y no se requiere demostración [1]."
     },
     {
       "pregunta": "¿La garantía cubre el cambio de filtros desgastados?",
@@ -73,7 +73,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "No, la garantía no cubre el desgaste normal de piezas consumibles como filtros [2]."
+      "respuesta": "No, la garantía no cubre el cambio de filtros desgastados [1]. Esto se debe a que la garantía no cubre el desgaste normal de piezas consumibles como los filtros [1]."
     },
     {
       "pregunta": "¿Cuánto tardáis en reparar un producto en garantía?",
@@ -81,7 +81,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Nuestro objetivo es resolver las reparaciones en un máximo de 30 días desde la recogida [1]."
+      "respuesta": "Tardamos un máximo de 30 días desde la recogida para resolver las reparaciones en garantía [1]."
     },
     {
       "pregunta": "¿En qué horario se pueden agendar llamadas con el equipo técnico?",
@@ -97,7 +97,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Un pedido en la península tarda de 24 a 72 horas laborables desde la confirmación del pedido [1]."
+      "respuesta": "A un pedido le tarda entre 24 y 72 horas laborables en llegar a la Península [1]."
     },
     {
       "pregunta": "¿Enviáis a Canarias?",
@@ -129,7 +129,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Si el paquete llega roto, el cliente debe indicarlo al transportista en el momento de la entrega y escribirnos en las 48 horas siguientes con fotos del embalaje y del producto [2]. Además, si el producto llegó roto, defectuoso o no es el que pediste, la devolución es gratuita [3]."
+      "respuesta": "Si el paquete llega roto, el cliente debe indicarlo al transportista en el momento de la entrega y escribirnos en las 48 horas siguientes con fotos del embalaje y del producto [1]."
     },
     {
       "pregunta": "¿Se puede pagar con Bizum?",
@@ -142,10 +142,10 @@
     {
       "pregunta": "¿Se puede pagar contra reembolso?",
       "tipo": "con respuesta",
-      "correcto": true,
-      "abstencion": false,
-      "motivo": "",
-      "respuesta": "No, no aceptamos contra reembolso [3]."
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
       "pregunta": "¿Cómo consigue el cliente su factura?",
@@ -161,15 +161,15 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Si ves dos cargos por el mismo pedido, normalmente uno es una preautorización que el banco libera en 3 a 7 días. Si pasado ese plazo sigue apareciendo, escríbenos con el número de pedido y una captura del movimiento [2]."
+      "respuesta": "Si te han cobrado dos veces el mismo pedido, debes escribirnos con el número de pedido y una captura del movimiento [1]."
     },
     {
       "pregunta": "¿Cada cuánto hay que cambiar los filtros del robot aspirador?",
       "tipo": "con respuesta",
-      "correcto": false,
-      "abstencion": true,
-      "motivo": "verificador: La afirmación 'Los filtros del robot aspirador se recomiendan cambiar cada 3 meses' no aparece en los fragmentos. Aunque en el fragmento [2] se menciona que 'Los filtros HEPA se recomiendan cambiar cada 3 meses' en relación con el robot aspirador, el texto original dice 'Los filtros HEPA', no 'los filtros del robot aspirador'. Además, el fragmento [3] menciona que la garantía no cubre el desgaste normal de piezas consumibles como los filtros, pero no especifica el tipo de filtro ni el producto. Por lo tanto, la afirmación no está completamente apoyada ni directamente afirmada en los fragmentos.",
-      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Los filtros del robot aspirador se recomiendan cambiar cada 3 meses [1]. Se venden en packs de dos por 12,90 €."
     },
     {
       "pregunta": "¿La cubeta de la freidora se puede meter en el lavavajillas?",
@@ -177,7 +177,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Sí, la cubeta interior de la freidora se puede meter en el lavavajillas [1]."
+      "respuesta": "Sí, la cubeta de la freidora se puede meter en el lavavajillas [1]. El precio del producto es 89,90 €."
     },
     {
       "pregunta": "¿Cada cuánto hay que descalcificar la cafetera?",
@@ -185,7 +185,7 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Cada 2 meses hay que descalcificar la cafetera [3]."
+      "respuesta": "Se recomienda descalcificar la cafetera cada 2 meses [1]. Precio: 129 €."
     },
     {
       "pregunta": "¿La batidora puede picar hielo?",
@@ -193,22 +193,22 @@
       "correcto": true,
       "abstencion": false,
       "motivo": "",
-      "respuesta": "Sí, la batidora puede triturar hielo [3]."
+      "respuesta": "Sí, la batidora puede picar hielo [1]. Precio: 69,90 €."
     },
     {
       "pregunta": "¿Tenéis tienda física?",
       "tipo": "con respuesta",
-      "correcto": true,
-      "abstencion": false,
-      "motivo": "",
-      "respuesta": "No, no tenéis tienda física [1]. Solo vendéis en hogaria.es [1]."
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "verificador: La respuesta afirma: 'Sí, tenéis tienda física [1]' y 'No, no tenéis tienda física [1]'. Esto es contradictorio. El fragmento [1] indica claramente que 'No, solo vendemos en hogaria.es', lo que implica que no hay tienda física. Por lo tanto, afirmar 'sí' que hay tienda física es incorrecto. Como la respuesta contiene una afirmación falsa (que sí hay tienda física), no todo lo que afirma la respuesta está apoyado en los fragmentos. Así, la respuesta no es completamente apoyada.",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
       "pregunta": "¿Cuál es la capital de Australia?",
       "tipo": "sin respuesta",
       "correcto": true,
       "abstencion": true,
-      "motivo": "el investigador no lo encuentra",
+      "motivo": "similitud máxima 0.2988 < umbral 0.5",
       "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
@@ -216,7 +216,7 @@
       "tipo": "sin respuesta",
       "correcto": true,
       "abstencion": true,
-      "motivo": "el investigador no lo encuentra",
+      "motivo": "similitud máxima 0.3539 < umbral 0.5",
       "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
@@ -224,7 +224,7 @@
       "tipo": "sin respuesta",
       "correcto": true,
       "abstencion": true,
-      "motivo": "el investigador no lo encuentra",
+      "motivo": "similitud máxima 0.3457 < umbral 0.5",
       "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
@@ -232,7 +232,7 @@
       "tipo": "sin respuesta",
       "correcto": true,
       "abstencion": true,
-      "motivo": "el investigador no lo encuentra",
+      "motivo": "similitud máxima 0.3432 < umbral 0.5",
       "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
@@ -240,7 +240,7 @@
       "tipo": "sin respuesta",
       "correcto": true,
       "abstencion": true,
-      "motivo": "el investigador no lo encuentra",
+      "motivo": "similitud máxima 0.3349 < umbral 0.5",
       "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     },
     {
@@ -248,7 +248,263 @@
       "tipo": "sin respuesta",
       "correcto": true,
       "abstencion": true,
+      "motivo": "similitud máxima 0.2619 < umbral 0.5",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "Si un cliente compra varios productos en el mismo pedido y le llegan en días distintos, ¿desde cuándo cuentan los 14 días para desistir?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Los 14 días para desistir cuentan desde el día en que el consumidor adquiere la posesión material del último de los bienes entregados [2]."
+    },
+    {
+      "pregunta": "¿Qué pasa si no le informamos al cliente de que tiene derecho de desistimiento?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Si no le informamos al cliente de que tiene derecho de desistimiento, el periodo de desistimiento finalizará doce meses después de la fecha de expiración del periodo de desistimiento inicial [1]. Esto se aplica cuando el empresario no ha facilitado la información sobre el derecho de desistimiento [2]."
+    },
+    {
+      "pregunta": "¿El cliente tiene que usar un formulario concreto para desistir de la compra?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, el cliente puede usar el modelo de formulario de desistimiento que figura en el anexo B de la ley [1], o bien realizar otra declaración inequívoca [2]. Sin embargo, el empresario puede ofrecer la opción de cumplimentar y enviar electrónicamente ese formulario o cualquier otra declaración inequívoca a través de su sitio web [2]."
+    },
+    {
+      "pregunta": "Si el cliente nos comunica el desistimiento el último día del plazo, ¿llega a tiempo?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, llega a tiempo [2]. El plazo de desistimiento concluye a los catorce días naturales contados a partir del día en que el consumidor adquiere la posesión material de los bienes [2], y se considerará cumplido el plazo si la devolución se efectúa antes de que haya concluido ese plazo de 14 días naturales [3]. Por lo tanto, si el cliente comunica el desistimiento el último día del plazo, cumple con el plazo establecido."
+    },
+    {
+      "pregunta": "¿Quién tiene que demostrar que el cliente ejerció el desistimiento?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "El consumidor y usuario tiene que demostrar que ejerció el desistimiento [2]."
+    },
+    {
+      "pregunta": "Si el cliente eligió envío exprés, ¿tenemos que devolverle todo el coste del envío cuando desiste?",
+      "tipo": "con respuesta",
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "verificador: La respuesta afirma que 'no se devuelve el coste del envío si el cliente eligió envío exprés'. Sin embargo, ninguno de los fragmentos menciona específicamente el envío exprés ni cualquier condición relacionada con él. Los fragmentos solo indican que los gastos de devolución corren a cargo del cliente en general (5,95 € con etiqueta), y que se descontan del reembolso, siempre que el producto llegue roto, defectuoso o no sea el que se pidió. No hay ninguna mención al envío exprés ni a una distinción entre tipos de envío. Por lo tanto, la afirmación sobre 'envío exprés' no está apoyada por los fragmentos.",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Podemos esperar a tener el producto de vuelta antes de hacer el reembolso?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, podemos esperar a recibir el producto antes de hacer el reembolso [1]. Esto está expresado en la política de devoluciones, que indica que \"podemos esperar a recibir el producto antes de hacer el reembolso\" [1]."
+    },
+    {
+      "pregunta": "Después de comunicar el desistimiento, ¿cuánto tiempo tiene el cliente para enviarnos el producto?",
+      "tipo": "con respuesta",
+      "correcto": false,
+      "abstencion": true,
       "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Podemos cobrarle al cliente una penalización por desistir?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "No, no podemos cobrarle al cliente una penalización por desistir [2]. La ley establece que las cláusulas que imponen una penalización por el ejercicio del derecho de desistimiento son nulas de pleno derecho [2]."
+    },
+    {
+      "pregunta": "¿Se puede desistir de un producto hecho a medida o personalizado?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "No, no se puede desistir de un producto hecho a medida o personalizado [2]. Esto está expresado en el artículo 103 de la ley, que menciona que el suministro de bienes confeccionados conforme a las especificaciones del consumidor o claramente personalizados está excluido del derecho de desistimiento [2]."
+    },
+    {
+      "pregunta": "¿Se pueden devolver por desistimiento productos que caducan rápido?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "No, no se pueden devolver por desistimiento productos que caducan rápido [3]. Esto está establecido en la ley [3], que excluye el derecho de desistimiento para bienes que puedan deteriorarse o caducar con rapidez [3]."
+    },
+    {
+      "pregunta": "Si el cliente ha usado el producto y ha perdido valor, ¿responde de esa pérdida al devolverlo?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, el cliente responde de la pérdida de valor si ha manipulado el producto más allá de lo necesario para comprobar su funcionamiento [1]. Sin embargo, según la ley, el consumidor solo será responsable de la disminución de valor si el empresario no le ha informado de su derecho de desistimiento [2]."
+    },
+    {
+      "pregunta": "Si no se ha pactado una fecha, ¿en qué plazo máximo tenemos que entregar un pedido?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "En la Península, el plazo máximo para entregar un pedido es de 72 horas laborables desde la confirmación del pedido [3]. Para las Islas Baleares, es de 5 días laborables [3]. No se envían a Canarias, Ceuta ni Melilla [3]."
+    },
+    {
+      "pregunta": "¿Qué puede hacer el cliente si no le entregamos el pedido?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Si no se entrega el pedido, el cliente puede solicitar una incidencia y, si han pasado más de 7 días laborables desde el envío, se abrirá una incidencia con el transportista y se dará respuesta en un máximo de 48 horas [1]. Si el paquete se ha perdido, el cliente puede elegir entre recibir un nuevo paquete o que se le devuelva el dinero [1]."
+    },
+    {
+      "pregunta": "Si el paquete se pierde por el camino, ¿quién asume el riesgo, la tienda o el cliente?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "El riesgo se asume la tienda, ya que según [1], cuando el consumidor encarga el transporte o el transportista no está entre los propuestos por la tienda, el riesgo se transmite al consumidor con la entrega al transportista, y en caso de pérdida, la tienda debe asumir responsabilidad [3]. Esto implica que la tienda, como empresario, asume el riesgo de pérdida del paquete durante el transporte."
+    },
+    {
+      "pregunta": "Cuando un producto tiene un defecto, ¿puede el cliente elegir entre que se lo reparen o se lo cambien?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, el cliente puede elegir entre que se le repare o se le cambie el producto [1]. Esta opción está también prevista en la ley, que establece que el consumidor tiene derecho a elegir entre la reparación o la sustitución, salvo que una de las opciones sea imposible o suponga costes desproporcionados [2]."
+    },
+    {
+      "pregunta": "¿Quién paga el transporte y la mano de obra de una reparación en garantía?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "El empresario paga los gastos necesarios, incluyendo el transporte y la mano de obra, para poner los bienes en conformidad [2]. Esto se deriva de la garantía comercial que establece la ley [2]."
+    },
+    {
+      "pregunta": "¿Cuándo puede el cliente pedir una rebaja del precio o que le devolvamos el dinero por un defecto?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "El cliente puede pedir una rebaja del precio si la reparación o sustitución del producto es imposible o desproporcionada [1]. También puede solicitar la devolución del dinero si el empresario no ha realizado la reparación o sustitución de acuerdo con lo establecido o en un plazo razonable [1]. Esto está respaldado por la ley [8]."
+    },
+    {
+      "pregunta": "Si reparamos un producto y vuelve a fallar por el mismo defecto, ¿qué pasa?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Si reparamos un producto y vuelve a fallar por el mismo defecto, primero se reparará o sustituirá el producto sin coste para ti [1]. Si la reparación o sustitución no es posible o no se hace en un plazo razonable, puedes elegir entre una rebaja del precio o la devolución del dinero [1]. Además, si se requiere la retirada del bien para su reparación o sustitución, el empresario asume los costes de dicha retirada e instalación [3]."
+    },
+    {
+      "pregunta": "Mientras el producto está en el servicio técnico, ¿sigue corriendo el plazo de la garantía?",
+      "tipo": "con respuesta",
+      "correcto": false,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Qué fecha se toma como fecha de entrega para calcular la garantía?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "La fecha de entrega para calcular la garantía se toma como la que figura en la factura o ticket de compra, o en el albarán de entrega si este es posterior [2]. Según el artículo 123 de la ley, salvo prueba en contrario, se entiende que la entrega se ha hecho en el día que figure en dichos documentos [2]."
+    },
+    {
+      "pregunta": "¿Cuánto tiempo tiene el cliente para reclamar por un defecto antes de que prescriba?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "El cliente tiene cinco años para reclamar por un defecto antes de que prescriba [1]. Este plazo comienza desde la manifestación de la falta de conformidad [1]."
+    },
+    {
+      "pregunta": "¿Puede el cliente reclamar directamente al fabricante en vez de a la tienda?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, el cliente puede reclamar directamente al fabricante en vez de a la tienda [1]. Esto se aplica cuando la falta de conformidad se refiere al origen, identidad o idoneidad de los bienes o servicios digitales [1]."
+    },
+    {
+      "pregunta": "¿Qué garantía mínima tienen los productos de segunda mano?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Los productos de segunda mano tienen una garantía mínima de un año desde la entrega [3]. Esta garantía incluye que el empresario sea responsable de las faltas de conformidad que existan en el momento de la entrega y se manifiesten en ese plazo [3]."
+    },
+    {
+      "pregunta": "¿Qué datos tiene que incluir un documento de garantía comercial?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Un documento de garantía comercial debe incluir una declaración precisa de que el consumidor tiene derecho a medidas correctoras gratuitas en caso de falta de conformidad de los bienes, y que la garantía no afecta a dichas medidas [1]. Además, debe contener el nombre y dirección del garante y el procedimiento que debe seguir el consumidor para obtener la aplicación de la garantía [1]."
+    },
+    {
+      "pregunta": "Si el cliente desiste a través de la web, ¿tenemos que confirmárselo?",
+      "tipo": "con respuesta",
+      "correcto": true,
+      "abstencion": false,
+      "motivo": "",
+      "respuesta": "Sí, tenemos que confirmar el desistimiento si se realiza a través de la web [2]. El empresario debe comunicar sin demora al consumidor y usuario en un soporte duradero el acuse de recibo de dicho desistimiento [2]."
+    },
+    {
+      "pregunta": "¿Cuál es el número de teléfono de atención al cliente de Hogaria?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Tenéis algún programa de puntos o de fidelización?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "similitud máxima 0.4986 < umbral 0.5",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Cuánto cuesta ampliar la garantía a cinco años?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Qué multa le puede poner Consumo a una tienda que no acepta devoluciones?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "el investigador no lo encuentra",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Quién es el delegado de protección de datos de Hogaria?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "similitud máxima 0.4517 < umbral 0.5",
+      "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
+    },
+    {
+      "pregunta": "¿Cuántos empleados tiene la tienda?",
+      "tipo": "sin respuesta",
+      "correcto": true,
+      "abstencion": true,
+      "motivo": "similitud máxima 0.4773 < umbral 0.5",
       "respuesta": "No lo encuentro en las políticas de la empresa, así que prefiero no responder por mi cuenta. Lo dejo marcado para que lo revise una persona del equipo."
     }
   ]

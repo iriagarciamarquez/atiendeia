@@ -2,54 +2,54 @@
   "medido_por_tipo": {
     "correo": {
       "casos_medidos": 5,
-      "entrada": 16850,
-      "salida": 700,
-      "cacheados": 14407,
-      "segundos_cpu": 191.0
+      "entrada": 19866,
+      "salida": 884,
+      "cacheados": 18415,
+      "segundos_cpu": 145.8
     },
     "consulta_plataforma": {
       "casos_medidos": 5,
-      "entrada": 5043,
-      "salida": 139,
-      "cacheados": 4888,
-      "segundos_cpu": 33.8
+      "entrada": 5039,
+      "salida": 134,
+      "cacheados": 4886,
+      "segundos_cpu": 23.6
     },
     "duda_politica": {
       "casos_medidos": 7,
-      "entrada": 1839,
-      "salida": 227,
-      "cacheados": 798,
-      "segundos_cpu": 55.6
+      "entrada": 1446,
+      "salida": 234,
+      "cacheados": 945,
+      "segundos_cpu": 35.0
     },
     "fuera_documentacion": {
       "casos_medidos": 3,
-      "entrada": 989,
-      "salida": 19,
-      "cacheados": 336,
-      "segundos_cpu": 15.0
+      "entrada": 259,
+      "salida": 13,
+      "cacheados": 244,
+      "segundos_cpu": 5.5
     }
   },
   "consumo_por_tienda": {
     "sesiones_mes": 520,
-    "tokens_entrada_mes": 5762980,
-    "tokens_salida_mes": 246980,
-    "tokens_cacheados_mes": 4897420,
-    "fraccion_cacheada": 0.85,
-    "tokens_por_sesion_entrada": 11083,
-    "tokens_por_sesion_salida": 475,
-    "horas_gpu_mes": 2.31
+    "tokens_entrada_mes": 6613480,
+    "tokens_salida_mes": 302260,
+    "tokens_cacheados_mes": 6112480,
+    "fraccion_cacheada": 0.924,
+    "tokens_por_sesion_entrada": 12718,
+    "tokens_por_sesion_salida": 581,
+    "horas_gpu_mes": 1.73
   },
   "servidor": {
     "horas_utiles_mes": 132.0,
-    "tiendas_por_servidor": 57,
-    "coste_modelo_por_tienda_lleno": 4.08
+    "tiendas_por_servidor": 76,
+    "coste_modelo_por_tienda_lleno": 3.06
   },
   "margen_unitario": {
     "precio": 149,
-    "coste_modelo": 4.08,
+    "coste_modelo": 3.06,
     "otros_variables": 12.48,
-    "margen": 132.44,
-    "margen_pct": 0.889
+    "margen": 133.46,
+    "margen_pct": 0.896
   },
   "tiendas_equilibrio_mes13": 66,
   "tiendas_equilibrio_mes25": 86,
@@ -65,25 +65,25 @@
       "año": 1,
       "tiendas_fin": 57.6,
       "ingresos": 35561,
-      "costes": 111347,
-      "resultado": -75786,
-      "caja_fin": -75786
+      "costes": 111115,
+      "resultado": -75554,
+      "caja_fin": -75554
     },
     {
       "año": 2,
       "tiendas_fin": 180.6,
       "ingresos": 226538,
-      "costes": 205539,
-      "resultado": 20999,
-      "caja_fin": -54787
+      "costes": 204146,
+      "resultado": 22392,
+      "caja_fin": -53161
     },
     {
       "año": 3,
       "tiendas_fin": 268.2,
       "ingresos": 412533,
-      "costes": 259263,
-      "resultado": 153270,
-      "caja_fin": 98482
+      "costes": 256477,
+      "resultado": 156056,
+      "caja_fin": 102896
     }
   ],
   "inversor": {
@@ -93,11 +93,11 @@
     "veces_inversion": 3.2
   },
   "coste_construccion_eur": 38,
-  "inversion_necesaria": 90224,
+  "inversion_necesaria": 89760,
   "mes_equilibrio_operativo": 18,
   "mes_recuperacion": 30,
-  "caja_acumulada_36": 98482,
-  "roi_36": 1.09,
+  "caja_acumulada_36": 102896,
+  "roi_36": 1.15,
   "tiendas_36": 268.2,
   "ingresos_mes_36": 39964,
   "escenarios": {
@@ -105,15 +105,15 @@
       "cambios": {},
       "margen_unitario": {
         "precio": 149,
-        "coste_modelo": 4.08,
+        "coste_modelo": 3.06,
         "otros_variables": 12.48,
-        "margen": 132.44,
-        "margen_pct": 0.889
+        "margen": 133.46,
+        "margen_pct": 0.896
       },
-      "inversion_necesaria": 90224,
+      "inversion_necesaria": 89760,
       "mes_recuperacion": 30,
-      "caja_acumulada_36": 98482,
-      "roi_36": 1.09,
+      "caja_acumulada_36": 102896,
+      "roi_36": 1.15,
       "tiendas_36": 268.2
     },
     "Servidor GPU +50 %": {
@@ -122,15 +122,15 @@
       },
       "margen_unitario": {
         "precio": 149,
-        "coste_modelo": 6.11,
+        "coste_modelo": 4.58,
         "otros_variables": 12.48,
-        "margen": 130.4,
-        "margen_pct": 0.875
+        "margen": 131.93,
+        "margen_pct": 0.885
       },
-      "inversion_necesaria": 92896,
-      "mes_recuperacion": 31,
-      "caja_acumulada_36": 86751,
-      "roi_36": 0.93,
+      "inversion_necesaria": 92199,
+      "mes_recuperacion": 30,
+      "caja_acumulada_36": 93371,
+      "roi_36": 1.01,
       "tiendas_36": 268.2
     },
     "GPU solo ×4 (no ×8)": {
@@ -139,15 +139,15 @@
       },
       "margen_unitario": {
         "precio": 149,
-        "coste_modelo": 8.3,
+        "coste_modelo": 6.11,
         "otros_variables": 12.48,
-        "margen": 128.22,
-        "margen_pct": 0.861
+        "margen": 130.4,
+        "margen_pct": 0.875
       },
-      "inversion_necesaria": 93244,
+      "inversion_necesaria": 91618,
       "mes_recuperacion": 31,
-      "caja_acumulada_36": 79433,
-      "roi_36": 0.85,
+      "caja_acumulada_36": 89422,
+      "roi_36": 0.98,
       "tiendas_36": 268.2
     },
     "Precio −20 % (119 €)": {
@@ -156,15 +156,15 @@
       },
       "margen_unitario": {
         "precio": 119,
-        "coste_modelo": 4.08,
+        "coste_modelo": 3.06,
         "otros_variables": 12.04,
-        "margen": 102.89,
-        "margen_pct": 0.865
+        "margen": 103.91,
+        "margen_pct": 0.873
       },
-      "inversion_necesaria": 114932,
+      "inversion_necesaria": 113770,
       "mes_recuperacion": null,
-      "caja_acumulada_36": -35312,
-      "roi_36": -0.31,
+      "caja_acumulada_36": -30899,
+      "roi_36": -0.27,
       "tiendas_36": 268.2
     },
     "Bajas 5 % al mes": {
@@ -173,15 +173,15 @@
       },
       "margen_unitario": {
         "precio": 149,
-        "coste_modelo": 4.08,
+        "coste_modelo": 3.06,
         "otros_variables": 12.48,
-        "margen": 132.44,
-        "margen_pct": 0.889
+        "margen": 133.46,
+        "margen_pct": 0.896
       },
-      "inversion_necesaria": 96299,
+      "inversion_necesaria": 95834,
       "mes_recuperacion": 35,
-      "caja_acumulada_36": 11719,
-      "roi_36": 0.12,
+      "caja_acumulada_36": 15668,
+      "roi_36": 0.16,
       "tiendas_36": 213.2
     },
     "CAC doble (900 €)": {
@@ -190,15 +190,15 @@
       },
       "margen_unitario": {
         "precio": 149,
-        "coste_modelo": 4.08,
+        "coste_modelo": 3.06,
         "otros_variables": 12.48,
-        "margen": 132.44,
-        "margen_pct": 0.889
+        "margen": 133.46,
+        "margen_pct": 0.896
       },
-      "inversion_necesaria": 161195,
+      "inversion_necesaria": 160034,
       "mes_recuperacion": null,
-      "caja_acumulada_36": -79718,
-      "roi_36": -0.49,
+      "caja_acumulada_36": -75304,
+      "roi_36": -0.47,
       "tiendas_36": 268.2
     }
   },
@@ -361,29 +361,29 @@
       "mes": 12,
       "altas": 11,
       "tiendas": 57.6,
-      "servidores": 2,
+      "servidores": 1,
       "ingresos": 8577,
-      "servidor": 465,
+      "servidor": 232,
       "variable": 719,
       "cac": 4950,
       "fijos": 6080,
       "puntual": 0,
-      "flujo": -3636,
-      "caja_acumulada": -75786
+      "flujo": -3404,
+      "caja_acumulada": -75554
     },
     {
       "mes": 13,
       "altas": 12,
       "tiendas": 67.8,
-      "servidores": 2,
+      "servidores": 1,
       "ingresos": 10108,
-      "servidor": 465,
+      "servidor": 232,
       "variable": 847,
       "cac": 5400,
       "fijos": 8720,
       "puntual": 0,
-      "flujo": -5323,
-      "caja_acumulada": -81110
+      "flujo": -5091,
+      "caja_acumulada": -80645
     },
     {
       "mes": 14,
@@ -397,7 +397,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -4277,
-      "caja_acumulada": -85386
+      "caja_acumulada": -84921
     },
     {
       "mes": 15,
@@ -411,7 +411,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -3138,
-      "caja_acumulada": -88524
+      "caja_acumulada": -88060
     },
     {
       "mes": 16,
@@ -425,7 +425,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -1597,
-      "caja_acumulada": -90121
+      "caja_acumulada": -89657
     },
     {
       "mes": 17,
@@ -439,49 +439,49 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": -103,
-      "caja_acumulada": -90224
+      "caja_acumulada": -89760
     },
     {
       "mes": 18,
       "altas": 14,
       "tiendas": 123.3,
-      "servidores": 3,
+      "servidores": 2,
       "ingresos": 18371,
-      "servidor": 697,
+      "servidor": 465,
       "variable": 1539,
       "cac": 6300,
       "fijos": 8720,
       "puntual": 0,
-      "flujo": 1115,
-      "caja_acumulada": -89109
+      "flujo": 1347,
+      "caja_acumulada": -88413
     },
     {
       "mes": 19,
       "altas": 14,
       "tiendas": 133.6,
-      "servidores": 3,
+      "servidores": 2,
       "ingresos": 19906,
-      "servidor": 697,
+      "servidor": 465,
       "variable": 1668,
       "cac": 6300,
       "fijos": 8720,
       "puntual": 0,
-      "flujo": 2521,
-      "caja_acumulada": -86588
+      "flujo": 2753,
+      "caja_acumulada": -85659
     },
     {
       "mes": 20,
       "altas": 14,
       "tiendas": 143.6,
-      "servidores": 3,
+      "servidores": 2,
       "ingresos": 21395,
-      "servidor": 697,
+      "servidor": 465,
       "variable": 1793,
       "cac": 6300,
       "fijos": 8720,
       "puntual": 0,
-      "flujo": 3885,
-      "caja_acumulada": -82703
+      "flujo": 4117,
+      "caja_acumulada": -81542
     },
     {
       "mes": 21,
@@ -495,7 +495,7 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 5208,
-      "caja_acumulada": -77495
+      "caja_acumulada": -76334
     },
     {
       "mes": 22,
@@ -509,203 +509,203 @@
       "fijos": 8720,
       "puntual": 0,
       "flujo": 6492,
-      "caja_acumulada": -71003
+      "caja_acumulada": -69842
     },
     {
       "mes": 23,
       "altas": 14,
       "tiendas": 171.8,
-      "servidores": 4,
+      "servidores": 3,
       "ingresos": 25598,
-      "servidor": 929,
+      "servidor": 697,
       "variable": 2145,
       "cac": 6300,
       "fijos": 8720,
       "puntual": 0,
-      "flujo": 7504,
-      "caja_acumulada": -63499
+      "flujo": 7737,
+      "caja_acumulada": -62105
     },
     {
       "mes": 24,
       "altas": 14,
       "tiendas": 180.6,
-      "servidores": 4,
+      "servidores": 3,
       "ingresos": 26917,
-      "servidor": 929,
+      "servidor": 697,
       "variable": 2255,
       "cac": 6300,
       "fijos": 8720,
       "puntual": 0,
-      "flujo": 8712,
-      "caja_acumulada": -54787
+      "flujo": 8944,
+      "caja_acumulada": -53161
     },
     {
       "mes": 25,
       "altas": 14,
       "tiendas": 189.2,
-      "servidores": 4,
+      "servidores": 3,
       "ingresos": 28195,
-      "servidor": 929,
+      "servidor": 697,
       "variable": 2363,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 7243,
-      "caja_acumulada": -47544
+      "flujo": 7476,
+      "caja_acumulada": -45685
     },
     {
       "mes": 26,
       "altas": 14,
       "tiendas": 197.6,
-      "servidores": 4,
+      "servidores": 3,
       "ingresos": 29435,
-      "servidor": 929,
+      "servidor": 697,
       "variable": 2466,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 8380,
-      "caja_acumulada": -39164
+      "flujo": 8612,
+      "caja_acumulada": -37073
     },
     {
       "mes": 27,
       "altas": 14,
       "tiendas": 205.6,
-      "servidores": 4,
+      "servidores": 3,
       "ingresos": 30638,
-      "servidor": 929,
+      "servidor": 697,
       "variable": 2567,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 9482,
-      "caja_acumulada": -29682
+      "flujo": 9714,
+      "caja_acumulada": -27359
     },
     {
       "mes": 28,
       "altas": 14,
       "tiendas": 213.5,
-      "servidores": 4,
+      "servidores": 3,
       "ingresos": 31805,
-      "servidor": 929,
+      "servidor": 697,
       "variable": 2665,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 10551,
-      "caja_acumulada": -19132
+      "flujo": 10783,
+      "caja_acumulada": -16576
     },
     {
       "mes": 29,
       "altas": 14,
       "tiendas": 221.1,
-      "servidores": 4,
+      "servidores": 3,
       "ingresos": 32937,
-      "servidor": 929,
+      "servidor": 697,
       "variable": 2760,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 11588,
-      "caja_acumulada": -7544
+      "flujo": 11820,
+      "caja_acumulada": -4756
     },
     {
       "mes": 30,
       "altas": 14,
       "tiendas": 228.4,
-      "servidores": 5,
+      "servidores": 4,
       "ingresos": 34035,
-      "servidor": 1162,
+      "servidor": 929,
       "variable": 2852,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 12361,
-      "caja_acumulada": 4818
+      "flujo": 12594,
+      "caja_acumulada": 7837
     },
     {
       "mes": 31,
       "altas": 14,
       "tiendas": 235.6,
-      "servidores": 5,
+      "servidores": 4,
       "ingresos": 35100,
-      "servidor": 1162,
+      "servidor": 929,
       "variable": 2941,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 13337,
-      "caja_acumulada": 18155
+      "flujo": 13569,
+      "caja_acumulada": 21407
     },
     {
       "mes": 32,
       "altas": 14,
       "tiendas": 242.5,
-      "servidores": 5,
+      "servidores": 4,
       "ingresos": 36133,
-      "servidor": 1162,
+      "servidor": 929,
       "variable": 3028,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 14284,
-      "caja_acumulada": 32438
+      "flujo": 14516,
+      "caja_acumulada": 35923
     },
     {
       "mes": 33,
       "altas": 14,
       "tiendas": 249.2,
-      "servidores": 5,
+      "servidores": 4,
       "ingresos": 37135,
-      "servidor": 1162,
+      "servidor": 929,
       "variable": 3112,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 15202,
-      "caja_acumulada": 47640
+      "flujo": 15434,
+      "caja_acumulada": 51357
     },
     {
       "mes": 34,
       "altas": 14,
       "tiendas": 255.7,
-      "servidores": 5,
+      "servidores": 4,
       "ingresos": 38107,
-      "servidor": 1162,
+      "servidor": 929,
       "variable": 3193,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 16092,
-      "caja_acumulada": 63732
+      "flujo": 16324,
+      "caja_acumulada": 67681
     },
     {
       "mes": 35,
       "altas": 14,
       "tiendas": 262.1,
-      "servidores": 5,
+      "servidores": 4,
       "ingresos": 39049,
-      "servidor": 1162,
+      "servidor": 929,
       "variable": 3272,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 16956,
-      "caja_acumulada": 80688
+      "flujo": 17188,
+      "caja_acumulada": 84869
     },
     {
       "mes": 36,
       "altas": 14,
       "tiendas": 268.2,
-      "servidores": 5,
+      "servidores": 4,
       "ingresos": 39964,
-      "servidor": 1162,
+      "servidor": 929,
       "variable": 3349,
       "cac": 6300,
       "fijos": 11360,
       "puntual": 0,
-      "flujo": 17794,
-      "caja_acumulada": 98482
+      "flujo": 18026,
+      "caja_acumulada": 102896
     }
   ]
 }

@@ -101,6 +101,22 @@ def falta_borrador(traza):
     return not any(p["herramienta"] == "crear_borrador" and p.get("estado") == "pendiente" for p in traza["pasos"])
 
 
+PIDE_AGENDAR = re.compile(r"ag[eé]nd(?:ar|alo|ala|ame|adle)|\bag[eé]nda (?:una|un)\b|\bcita\b|llam(?:emos|ar|adle|arle|arla)\b|reuni[oó]n con", re.I)
+
+
+def falta_evento(accion, traza):
+    """Piden agendar, hueco_libre ha dicho LIBRE y el ejecutor contesta sin haber propuesto el evento con crear_evento
+    (el 28-11 escribió el evento como texto en lugar de llamar a la herramienta)."""
+    libre = any(p["herramienta"] == "hueco_libre" and "LIBRE" in str(p.get("resultado", "")) for p in traza["pasos"])
+    return bool(PIDE_AGENDAR.search(accion)) and libre and not any(p["herramienta"] == "crear_evento" for p in traza["pasos"])
+
+
+def falta_hueco(accion, traza):
+    """Piden agendar algo y el ejecutor va a contestar sin haber comprobado el hueco con hueco_libre.
+    (Un 4B se equivoca calculando solapes a mano: el 28-11 dijo que las 10:00 chocaban con una reunión de 9:00 a 9:45.)"""
+    return bool(PIDE_AGENDAR.search(accion)) and not any(p["herramienta"] in ("hueco_libre", "crear_evento") for p in traza["pasos"])
+
+
 def incidencia_necesaria(evidencias):
     """Devuelve el tipo de incidencia que exige el correo leído, o None."""
     correo = " ".join(e for e in evidencias if e.startswith("leer_correo:")).lower()
@@ -205,6 +221,22 @@ def orquestar_plan(peticion, traza):
     }
 
 
+IMPORTE = re.compile(r"\d+(?:[.,]\d+)?\s?€")
+
+
+def importes_omitidos(respuesta, fragmentos):
+    """Importes en euros de los fragmentos citados en la respuesta ([n]) que la respuesta no menciona."""
+    citados = {int(n) for n in re.findall(r"\[(\d+)\]", respuesta) if 0 < int(n) <= len(fragmentos)}
+    if not citados or "€" in respuesta:
+        return []
+    vistos = []
+    for n in sorted(citados):
+        for imp in IMPORTE.findall(fragmentos[n - 1]["texto"]):
+            if imp not in vistos:
+                vistos.append(imp)
+    return vistos[:3]
+
+
 def investigar(pregunta, traza):
     """Investigador + verificador. Devuelve {respuesta, fuentes, abstencion, motivo}."""
     fragmentos, tokens_embed = buscar(pregunta)
@@ -213,9 +245,9 @@ def investigar(pregunta, traza):
     traza["recuperacion"].append({"pregunta": pregunta, "fuentes": [{k: v for k, v in f.items() if k != "texto"} for f in fuentes]})
 
     # Abstención 1: nada se parece lo suficiente a la pregunta → ni siquiera se llama al modelo
-    if not fragmentos or fragmentos[0]["similitud"] < UMBRAL:
+    if not fragmentos or max(f["similitud"] for f in fragmentos) < UMBRAL:
         return {"respuesta": ABSTENCION, "fuentes": fuentes, "abstencion": True,
-                "motivo": f"similitud máxima {fragmentos[0]['similitud'] if fragmentos else 0} < umbral {UMBRAL}"}
+                "motivo": f"similitud máxima {max((f['similitud'] for f in fragmentos), default=0)} < umbral {UMBRAL}"}
 
     contexto = "\n\n".join(
         f"[{i + 1}] ({f['doc']}{', pág. ' + str(f['pagina']) if f['pagina'] else ''})\n{f['texto']}"
@@ -231,6 +263,24 @@ def investigar(pregunta, traza):
     # Abstención 2: el investigador dice que no está en los fragmentos
     if not respuesta or "NO_ENCONTRADO" in respuesta:
         return {"respuesta": ABSTENCION, "fuentes": fuentes, "abstencion": True, "motivo": "el investigador no lo encuentra"}
+
+    # Regla de proceso: un importe que falta es un error en atención al cliente. Si los fragmentos que cita la
+    # respuesta dan un importe en euros y la respuesta no lo menciona, se le pide al investigador una sola vez que
+    # lo revise (el modelo decide si viene a cuento). El 28-11 resumió «5,95 € con nuestra etiqueta» como «a cargo del cliente».
+    importes = importes_omitidos(respuesta, fragmentos)
+    if importes:
+        traza.setdefault("reglas", []).append({"regla": "importe_omitido", "importes": importes, "pregunta": pregunta})
+        mensaje2, uso = chat([
+            {"role": "system", "content": SISTEMA_INVESTIGADOR},
+            {"role": "user", "content": f"Fragmentos:\n{contexto}\n\nPregunta: {pregunta}"},
+            {"role": "assistant", "content": respuesta},
+            {"role": "user", "content": f"Los fragmentos que citas dan este importe: {', '.join(importes)}. Si responde a la pregunta, "
+                                        "reescribe la respuesta incluyéndolo con la misma cifra y su cita; si no tiene que ver, repite tu respuesta igual."},
+        ])
+        _sumar(traza, "investigador", uso)
+        nueva = (mensaje2.get("content") or "").strip()
+        if nueva and "NO_ENCONTRADO" not in nueva:
+            respuesta = nueva
 
     # Abstención 3: el verificador no encuentra apoyo en los fragmentos
     veredicto, uso = chat_json([
@@ -253,6 +303,8 @@ async def ejecutar(accion, contexto, plataformas, traza):
     evidencias = [f"Petición del equipo: {accion}"] + ([f"Política verificada: {contexto}"] if contexto else [])
     rechazos = 0
     recordado = False
+    recordado_hueco = False
+    recordado_evento = False
 
     for _ in range(MAX_PASOS_EJECUTOR):
         mensaje, uso = chat(mensajes, herramientas)
@@ -268,6 +320,22 @@ async def ejecutar(accion, contexto, plataformas, traza):
                                        "resultado": "Se ha leído el correo de un cliente y no hay borrador"})
                 mensajes.append({"role": "user", "content": "Falta el paso 5: has leído el correo de un cliente y no has preparado el borrador. "
                                  "Si el caso lo requiere, registra antes la incidencia; después llama a crear_borrador."})
+                continue
+            if falta_hueco(accion, traza) and not recordado_hueco:
+                recordado_hueco = True  # regla de proceso: para agendar se comprueba el hueco con código, no a ojo (una vez)
+                traza["pasos"].append({"agente": "sistema", "herramienta": "regla_de_proceso", "argumentos": {}, "servidor": "local",
+                                       "permiso": "—", "estado": "rechazada", "problemas": ["no se ha comprobado el hueco"],
+                                       "resultado": "Piden agendar y no se ha llamado a hueco_libre"})
+                mensajes.append({"role": "user", "content": "Antes de responder, comprueba el hueco con hueco_libre (fecha AAAA-MM-DD, hora HH:MM y "
+                                 "duración; 15 minutos si no se dice otra). No calcules tú los solapes. Si dice LIBRE, llama a crear_evento."})
+                continue
+            if falta_evento(accion, traza) and not recordado_evento:
+                recordado_evento = True  # regla de proceso: el evento se propone con la herramienta, no escrito en el texto (una vez)
+                traza["pasos"].append({"agente": "sistema", "herramienta": "regla_de_proceso", "argumentos": {}, "servidor": "local",
+                                       "permiso": "—", "estado": "rechazada", "problemas": ["hueco libre pero sin crear_evento"],
+                                       "resultado": "El hueco está libre y no se ha llamado a crear_evento"})
+                mensajes.append({"role": "user", "content": "El hueco está LIBRE: llama ahora a la herramienta crear_evento con título, fecha, "
+                                 "hora y duración. No escribas el evento en el texto."})
                 continue
             if texto:
                 return texto

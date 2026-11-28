@@ -1,0 +1,694 @@
+{
+  "resumen": {
+    "k": 3,
+    "umbral": 0.5,
+    "acierto_at_3": 0.6,
+    "preguntas_con_respuesta": 50,
+    "abstencion_por_umbral": 0.0,
+    "preguntas_sin_respuesta": 12
+  },
+  "detalle": [
+    {
+      "pregunta": "¿Cuántos días tiene un cliente para devolver un producto?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7534,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7534)",
+        "07-ley-desistimiento.md (0.7256)",
+        "01-politica-devoluciones.md (0.7229)"
+      ]
+    },
+    {
+      "pregunta": "¿Quién paga el envío de una devolución si el cliente simplemente se arrepiente?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7349,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7349)",
+        "06-ley-entrega-e-informacion.md (0.7076)",
+        "01-politica-devoluciones.md (0.6948)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto cuesta la etiqueta de devolución?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.759,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.759)",
+        "01-politica-devoluciones.md (0.7589)",
+        "01-politica-devoluciones.md (0.7476)"
+      ]
+    },
+    {
+      "pregunta": "¿En cuánto tiempo devolvemos el dinero?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7339,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7339)",
+        "01-politica-devoluciones.md (0.708)",
+        "07-ley-desistimiento.md (0.6871)"
+      ]
+    },
+    {
+      "pregunta": "¿Se puede devolver un cabezal de cepillo de dientes que ya está abierto?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6736,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.6736)",
+        "01-politica-devoluciones.md (0.6627)",
+        "07-ley-desistimiento.md (0.6524)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto dura la garantía de los productos?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7939,
+      "recuperados": [
+        "02-garantia.md (0.7939)",
+        "08-ley-garantias.md (0.771)",
+        "08-ley-garantias.md (0.7593)"
+      ]
+    },
+    {
+      "pregunta": "¿Tiene el cliente que demostrar que el defecto ya venía de fábrica?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7451,
+      "recuperados": [
+        "02-garantia.md (0.7451)",
+        "06-ley-entrega-e-informacion.md (0.702)",
+        "06-ley-entrega-e-informacion.md (0.6902)"
+      ]
+    },
+    {
+      "pregunta": "¿La garantía cubre el cambio de filtros desgastados?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7476,
+      "recuperados": [
+        "02-garantia.md (0.7476)",
+        "02-garantia.md (0.69)",
+        "08-ley-garantias.md (0.6877)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto tardáis en reparar un producto en garantía?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7761,
+      "recuperados": [
+        "02-garantia.md (0.7761)",
+        "02-garantia.md (0.7564)",
+        "08-ley-garantias.md (0.733)"
+      ]
+    },
+    {
+      "pregunta": "¿En qué horario se pueden agendar llamadas con el equipo técnico?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7116,
+      "recuperados": [
+        "02-garantia.md (0.7116)",
+        "08-ley-garantias.md (0.6677)",
+        "06-ley-entrega-e-informacion.md (0.6662)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto tarda un pedido en llegar a la península?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7037,
+      "recuperados": [
+        "03-envios.md (0.7037)",
+        "03-envios.md (0.6866)",
+        "06-ley-entrega-e-informacion.md (0.6473)"
+      ]
+    },
+    {
+      "pregunta": "¿Enviáis a Canarias?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7483,
+      "recuperados": [
+        "03-envios.md (0.7483)",
+        "08-ley-garantias.md (0.6608)",
+        "08-ley-garantias.md (0.6478)"
+      ]
+    },
+    {
+      "pregunta": "¿A partir de qué importe el envío es gratis?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6757,
+      "recuperados": [
+        "03-envios.md (0.6757)",
+        "08-ley-garantias.md (0.6733)",
+        "08-ley-garantias.md (0.659)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué hacemos si un pedido lleva más de una semana sin llegar?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6944,
+      "recuperados": [
+        "03-envios.md (0.6944)",
+        "06-ley-entrega-e-informacion.md (0.6541)",
+        "03-envios.md (0.6514)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué tiene que hacer el cliente si el paquete llega roto?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6649,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.6649)",
+        "03-envios.md (0.6366)",
+        "01-politica-devoluciones.md (0.6357)"
+      ]
+    },
+    {
+      "pregunta": "¿Se puede pagar con Bizum?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.5901,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.5901)",
+        "04-pagos-y-facturas.md (0.5876)",
+        "08-ley-garantias.md (0.583)"
+      ]
+    },
+    {
+      "pregunta": "¿Se puede pagar contra reembolso?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7386,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7386)",
+        "07-ley-desistimiento.md (0.7303)",
+        "07-ley-desistimiento.md (0.7041)"
+      ]
+    },
+    {
+      "pregunta": "¿Cómo consigue el cliente su factura?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7024,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.7024)",
+        "08-ley-garantias.md (0.6941)",
+        "06-ley-entrega-e-informacion.md (0.6797)"
+      ]
+    },
+    {
+      "pregunta": "Me han cobrado dos veces el mismo pedido, ¿qué pasa?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.6635,
+      "recuperados": [
+        "03-envios.md (0.6635)",
+        "06-ley-entrega-e-informacion.md (0.6565)",
+        "06-ley-entrega-e-informacion.md (0.6351)"
+      ]
+    },
+    {
+      "pregunta": "¿Cada cuánto hay que cambiar los filtros del robot aspirador?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6644,
+      "recuperados": [
+        "02-garantia.md (0.6644)",
+        "08-ley-garantias.md (0.6509)",
+        "05-catalogo-y-preguntas-frecuentes.md (0.6435)"
+      ]
+    },
+    {
+      "pregunta": "¿La cubeta de la freidora se puede meter en el lavavajillas?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6612,
+      "recuperados": [
+        "05-catalogo-y-preguntas-frecuentes.md (0.6612)",
+        "08-ley-garantias.md (0.613)",
+        "02-garantia.md (0.6118)"
+      ]
+    },
+    {
+      "pregunta": "¿Cada cuánto hay que descalcificar la cafetera?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.6854,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.6854)",
+        "06-ley-entrega-e-informacion.md (0.6783)",
+        "07-ley-desistimiento.md (0.6779)"
+      ]
+    },
+    {
+      "pregunta": "¿La batidora puede picar hielo?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6302,
+      "recuperados": [
+        "04-pagos-y-facturas.md (0.6302)",
+        "05-catalogo-y-preguntas-frecuentes.md (0.6162)",
+        "05-catalogo-y-preguntas-frecuentes.md (0.6057)"
+      ]
+    },
+    {
+      "pregunta": "¿Tenéis tienda física?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.5937,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.5937)",
+        "07-ley-desistimiento.md (0.5766)",
+        "08-ley-garantias.md (0.5762)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es la capital de Australia?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.6318,
+      "recuperados": [
+        "08-ley-garantias.md (0.6318)",
+        "06-ley-entrega-e-informacion.md (0.6294)",
+        "06-ley-entrega-e-informacion.md (0.6256)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué tiempo hará mañana en Sevilla?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.5822,
+      "recuperados": [
+        "02-garantia.md (0.5822)",
+        "06-ley-entrega-e-informacion.md (0.5738)",
+        "06-ley-entrega-e-informacion.md (0.5696)"
+      ]
+    },
+    {
+      "pregunta": "¿Vendéis televisores de 65 pulgadas?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.636,
+      "recuperados": [
+        "02-garantia.md (0.636)",
+        "08-ley-garantias.md (0.6286)",
+        "06-ley-entrega-e-informacion.md (0.6141)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el sueldo del director general?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.6564,
+      "recuperados": [
+        "08-ley-garantias.md (0.6564)",
+        "06-ley-entrega-e-informacion.md (0.6528)",
+        "06-ley-entrega-e-informacion.md (0.6512)"
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se hace una tortilla de patatas?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.639,
+      "recuperados": [
+        "03-envios.md (0.639)",
+        "01-politica-devoluciones.md (0.6355)",
+        "06-ley-entrega-e-informacion.md (0.6287)"
+      ]
+    },
+    {
+      "pregunta": "¿Quién ganó la última Champions?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.6319,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.6319)",
+        "08-ley-garantias.md (0.6303)",
+        "06-ley-entrega-e-informacion.md (0.6272)"
+      ]
+    },
+    {
+      "pregunta": "Si un cliente compra varios productos en el mismo pedido y le llegan en días distintos, ¿desde cuándo cuentan los 14 días para desistir?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7188,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.7188)",
+        "07-ley-desistimiento.md (0.7111)",
+        "07-ley-desistimiento.md (0.7051)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa si no le informamos al cliente de que tiene derecho de desistimiento?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7677,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.7677)",
+        "07-ley-desistimiento.md (0.7587)",
+        "07-ley-desistimiento.md (0.7495)"
+      ]
+    },
+    {
+      "pregunta": "¿El cliente tiene que usar un formulario concreto para desistir de la compra?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7286,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.7286)",
+        "07-ley-desistimiento.md (0.7137)",
+        "07-ley-desistimiento.md (0.707)"
+      ]
+    },
+    {
+      "pregunta": "Si el cliente nos comunica el desistimiento el último día del plazo, ¿llega a tiempo?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7143,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.7143)",
+        "07-ley-desistimiento.md (0.6875)",
+        "07-ley-desistimiento.md (0.6812)"
+      ]
+    },
+    {
+      "pregunta": "¿Quién tiene que demostrar que el cliente ejerció el desistimiento?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7666,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.7666)",
+        "07-ley-desistimiento.md (0.7621)",
+        "07-ley-desistimiento.md (0.7563)"
+      ]
+    },
+    {
+      "pregunta": "Si el cliente eligió envío exprés, ¿tenemos que devolverle todo el coste del envío cuando desiste?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7118,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7118)",
+        "07-ley-desistimiento.md (0.7022)",
+        "06-ley-entrega-e-informacion.md (0.6895)"
+      ]
+    },
+    {
+      "pregunta": "¿Podemos esperar a tener el producto de vuelta antes de hacer el reembolso?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7293,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7293)",
+        "01-politica-devoluciones.md (0.7156)",
+        "07-ley-desistimiento.md (0.7036)"
+      ]
+    },
+    {
+      "pregunta": "Después de comunicar el desistimiento, ¿cuánto tiempo tiene el cliente para enviarnos el producto?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7515,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.7515)",
+        "06-ley-entrega-e-informacion.md (0.7453)",
+        "06-ley-entrega-e-informacion.md (0.7296)"
+      ]
+    },
+    {
+      "pregunta": "¿Podemos cobrarle al cliente una penalización por desistir?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7108,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.7108)",
+        "07-ley-desistimiento.md (0.7033)",
+        "07-ley-desistimiento.md (0.7014)"
+      ]
+    },
+    {
+      "pregunta": "¿Se puede desistir de un producto hecho a medida o personalizado?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7088,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7088)",
+        "06-ley-entrega-e-informacion.md (0.7033)",
+        "07-ley-desistimiento.md (0.6989)"
+      ]
+    },
+    {
+      "pregunta": "¿Se pueden devolver por desistimiento productos que caducan rápido?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7367,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7367)",
+        "01-politica-devoluciones.md (0.7265)",
+        "07-ley-desistimiento.md (0.7256)"
+      ]
+    },
+    {
+      "pregunta": "Si el cliente ha usado el producto y ha perdido valor, ¿responde de esa pérdida al devolverlo?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7604,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7604)",
+        "07-ley-desistimiento.md (0.732)",
+        "07-ley-desistimiento.md (0.7311)"
+      ]
+    },
+    {
+      "pregunta": "Si no se ha pactado una fecha, ¿en qué plazo máximo tenemos que entregar un pedido?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.6932,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.6932)",
+        "03-envios.md (0.6827)",
+        "08-ley-garantias.md (0.6718)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué puede hacer el cliente si no le entregamos el pedido?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.712,
+      "recuperados": [
+        "03-envios.md (0.712)",
+        "06-ley-entrega-e-informacion.md (0.6958)",
+        "03-envios.md (0.6915)"
+      ]
+    },
+    {
+      "pregunta": "Si el paquete se pierde por el camino, ¿quién asume el riesgo, la tienda o el cliente?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.6529,
+      "recuperados": [
+        "03-envios.md (0.6529)",
+        "06-ley-entrega-e-informacion.md (0.6262)",
+        "06-ley-entrega-e-informacion.md (0.6174)"
+      ]
+    },
+    {
+      "pregunta": "Cuando un producto tiene un defecto, ¿puede el cliente elegir entre que se lo reparen o se lo cambien?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.711,
+      "recuperados": [
+        "08-ley-garantias.md (0.711)",
+        "02-garantia.md (0.6969)",
+        "01-politica-devoluciones.md (0.6891)"
+      ]
+    },
+    {
+      "pregunta": "¿Quién paga el transporte y la mano de obra de una reparación en garantía?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7123,
+      "recuperados": [
+        "02-garantia.md (0.7123)",
+        "02-garantia.md (0.6702)",
+        "08-ley-garantias.md (0.656)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo puede el cliente pedir una rebaja del precio o que le devolvamos el dinero por un defecto?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7337,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7337)",
+        "01-politica-devoluciones.md (0.7007)",
+        "07-ley-desistimiento.md (0.69)"
+      ]
+    },
+    {
+      "pregunta": "Si reparamos un producto y vuelve a fallar por el mismo defecto, ¿qué pasa?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7184,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7184)",
+        "02-garantia.md (0.6986)",
+        "02-garantia.md (0.6715)"
+      ]
+    },
+    {
+      "pregunta": "Mientras el producto está en el servicio técnico, ¿sigue corriendo el plazo de la garantía?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7498,
+      "recuperados": [
+        "02-garantia.md (0.7498)",
+        "02-garantia.md (0.7365)",
+        "08-ley-garantias.md (0.7115)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué fecha se toma como fecha de entrega para calcular la garantía?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.6982,
+      "recuperados": [
+        "02-garantia.md (0.6982)",
+        "08-ley-garantias.md (0.6846)",
+        "08-ley-garantias.md (0.6743)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto tiempo tiene el cliente para reclamar por un defecto antes de que prescriba?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7006,
+      "recuperados": [
+        "08-ley-garantias.md (0.7006)",
+        "02-garantia.md (0.6749)",
+        "02-garantia.md (0.6731)"
+      ]
+    },
+    {
+      "pregunta": "¿Puede el cliente reclamar directamente al fabricante en vez de a la tienda?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.6738,
+      "recuperados": [
+        "08-ley-garantias.md (0.6738)",
+        "06-ley-entrega-e-informacion.md (0.6671)",
+        "08-ley-garantias.md (0.6604)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué garantía mínima tienen los productos de segunda mano?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7268,
+      "recuperados": [
+        "02-garantia.md (0.7268)",
+        "02-garantia.md (0.692)",
+        "08-ley-garantias.md (0.6868)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué datos tiene que incluir un documento de garantía comercial?",
+      "tipo": "con respuesta",
+      "acierto": true,
+      "similitud_max": 0.7807,
+      "recuperados": [
+        "08-ley-garantias.md (0.7807)",
+        "08-ley-garantias.md (0.7805)",
+        "08-ley-garantias.md (0.7707)"
+      ]
+    },
+    {
+      "pregunta": "Si el cliente desiste a través de la web, ¿tenemos que confirmárselo?",
+      "tipo": "con respuesta",
+      "acierto": false,
+      "similitud_max": 0.7108,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.7108)",
+        "06-ley-entrega-e-informacion.md (0.6808)",
+        "06-ley-entrega-e-informacion.md (0.6751)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el número de teléfono de atención al cliente de Hogaria?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.7103,
+      "recuperados": [
+        "08-ley-garantias.md (0.7103)",
+        "06-ley-entrega-e-informacion.md (0.7085)",
+        "04-pagos-y-facturas.md (0.7021)"
+      ]
+    },
+    {
+      "pregunta": "¿Tenéis algún programa de puntos o de fidelización?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.6517,
+      "recuperados": [
+        "08-ley-garantias.md (0.6517)",
+        "04-pagos-y-facturas.md (0.65)",
+        "02-garantia.md (0.647)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto cuesta ampliar la garantía a cinco años?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.704,
+      "recuperados": [
+        "08-ley-garantias.md (0.704)",
+        "02-garantia.md (0.6962)",
+        "08-ley-garantias.md (0.6933)"
+      ]
+    },
+    {
+      "pregunta": "¿Qué multa le puede poner Consumo a una tienda que no acepta devoluciones?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.7019,
+      "recuperados": [
+        "07-ley-desistimiento.md (0.7019)",
+        "01-politica-devoluciones.md (0.6691)",
+        "06-ley-entrega-e-informacion.md (0.6683)"
+      ]
+    },
+    {
+      "pregunta": "¿Quién es el delegado de protección de datos de Hogaria?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.7128,
+      "recuperados": [
+        "01-politica-devoluciones.md (0.7128)",
+        "08-ley-garantias.md (0.7001)",
+        "04-pagos-y-facturas.md (0.6961)"
+      ]
+    },
+    {
+      "pregunta": "¿Cuántos empleados tiene la tienda?",
+      "tipo": "sin respuesta",
+      "acierto": false,
+      "similitud_max": 0.6685,
+      "recuperados": [
+        "06-ley-entrega-e-informacion.md (0.6685)",
+        "06-ley-entrega-e-informacion.md (0.6607)",
+        "06-ley-entrega-e-informacion.md (0.6543)"
+      ]
+    }
+  ]
+}

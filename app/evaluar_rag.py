@@ -28,7 +28,7 @@ def evaluar_buscador(preguntas):
     filas, con, sin = [], [], []
     for p in preguntas:
         fragmentos, _ = buscar(p["pregunta"], k=K)
-        maxima = fragmentos[0]["similitud"] if fragmentos else 0.0
+        maxima = max((f["similitud"] for f in fragmentos), default=0.0)
         if p.get("esperado"):
             # "esperado" puede ser una frase o una lista de frases válidas (la de la política o la de la ley)
             esperados = p["esperado"] if isinstance(p["esperado"], list) else [p["esperado"]]

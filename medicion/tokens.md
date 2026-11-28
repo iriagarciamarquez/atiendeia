@@ -32,23 +32,24 @@ Pendiente: sumar los tokens de las sesiones de las demás compañeras (por ejemp
 - **API de Anthropic** (si se usó): la consola (console.anthropic.com → Usage) da entrada, salida y caché por día.
 
 ## B. Ejecución del producto (Ollama) — MEDIDO
-Fuente: `medicion/trazas_medicion.jsonl` (copia de `logs/trazas.jsonl`, que no se sube a GitHub) (última ejecución de cada una de las 20 peticiones de `app/probar_casos.py`, 26-11-2026, qwen3:4b-instruct, num_ctx 8192, portátil sin GPU). Resultado de las comprobaciones: 20 de 20 (`medicion/prueba_casos.json`). Para reproducirlo: `cd app` y `python informe_tokens.py ../medicion/trazas_medicion.jsonl`. Resumen calculado por `app/informe_tokens.py` → `medicion/tokens_ejecucion.json`.
+Fuente: `medicion/trazas_medicion.jsonl` (las trazas de la última ejecución de cada una de las 20 peticiones de `app/probar_casos.py`, 28-11-2026, qwen3:4b-instruct + bge-m3, num_ctx 8192, portátil sin GPU; copiadas de `logs/trazas.jsonl`, que no se sube a GitHub). Resultado de las comprobaciones: 19 de 20 (`medicion/prueba_casos.json`). Para reproducirlo: `cd app` y `python informe_tokens.py ../medicion/trazas_medicion.jsonl`. Resumen → `medicion/tokens_ejecucion.json`. La medición anterior (corpus pequeño, nomic-embed-text, 26-11) está en `trazas_medicion_v1_corpus_pequeno.jsonl` y `tokens_ejecucion_v1_corpus_pequeno.json`.
 
 | Tipo de tarea | Sesiones | Entrada | Salida | Cacheados | Fracción cacheada | Segundos (CPU portátil) |
 |---|---|---|---|---|---|---|
-| Gestión de un correo de cliente (casos 1–5) | 5 | 16.850 | 700 | 14.407 | 0.86 | 191 |
-| Consultas a plataformas (6–10) | 5 | 5.043 | 139 | 4.888 | 0.97 | 34 |
-| Dudas de política (11–17) | 7 | 1.839 | 227 | 798 | 0.43 | 56 |
-| Fuera de la documentación (18–20) | 3 | 989 | 19 | 336 | 0.34 | 15 |
-| Las 20 (media) | 20 | 6.265 | 292 | 5.153 | 0.82 | 78 |
+| Gestión de un correo de cliente (casos 1–5) | 5 | 19.866 | 884 | 18.415 | 0.93 | 146 |
+| Consultas a plataformas (6–10) | 5 | 5.039 | 134 | 4.886 | 0.97 | 24 |
+| Dudas de política (11–17) | 7 | 1.446 | 234 | 945 | 0.65 | 35 |
+| Fuera de la documentación (18–20) | 3 | 259 | 13 | 244 | 0.94 | 6 |
+| Las 20 (media) | 20 | 6.771 | 338 | 6.193 | 0.91 | 55 |
 
 Notas para la memoria:
-- La tarea que vende el producto (gestionar un correo de cliente de principio a fin) es la cara: unos 16.850 tokens de entrada y 700 de salida por caso, pero el 86 % de la entrada ya está en la caché de Ollama, porque el ejecutor repite la conversación en cada vuelta del bucle.
+- La tarea que vende el producto (gestionar un correo de cliente de principio a fin) es la cara: unos 19.900 tokens de entrada y 900 de salida por caso, pero el 93 % de la entrada ya está en la caché de Ollama, porque el ejecutor repite la conversación en cada vuelta del bucle.
+- Frente a la medición del 26-11 sube algo el correo (más fragmentos de la ley en el contexto y las reglas de proceso nuevas) y bajan mucho las preguntas fuera de la documentación: con bge-m3 el umbral las descarta sin llamar al modelo de chat.
 - La media de las 20 depende de la mezcla de tareas elegida por nosotras: para el coste por tienda hay que usar el número de casos de cada tipo al mes, y esa mezcla es una ESTIMACIÓN.
 - Los segundos son de un portátil sin GPU: sirven para saber que hace falta GPU en producción, no para el coste.
 
 ## C (calculado). Consumo por tienda y mes
-Lo calcula `finanzas/modelo_financiero.py` (resultado en `finanzas/resultados.json`): tokens MEDIDOS por tipo de sesión × mezcla ESTIMADA (300 correos, 100 consultas a plataformas, 100 dudas de política, 20 fuera de la documentación) = **520 sesiones, 5.762.980 tokens de entrada, 246.980 de salida, 85 % en caché**. Como el modelo es abierto no hay precio por token: el coste es el servidor (2,31 h de GPU por tienda y mes → 4,08 € por tienda con el servidor lleno).
+Lo calcula `finanzas/modelo_financiero.py` (resultado en `finanzas/resultados.json`): tokens MEDIDOS por tipo de sesión × mezcla ESTIMADA (300 correos, 100 consultas a plataformas, 100 dudas de política, 20 fuera de la documentación) = **520 sesiones, 6.613.480 tokens de entrada, 302.260 de salida, 92 % en caché**. Como el modelo es abierto no hay precio por token: el coste es el servidor (1,73 h de GPU por tienda y mes → 3,06 € por tienda con el servidor lleno).
 
 ## B (plantilla anterior)
 Fuente: campos `prompt_eval_count` (entrada) y `eval_count` (salida) de cada respuesta de Ollama.

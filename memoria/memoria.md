@@ -15,7 +15,7 @@ Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia · Repositori
 | Claude (claude.ai, app de escritorio) | Generar y corregir el código de la app a partir de nuestras pruebas, las políticas de la tienda ficticia, la guía técnica y las plantillas | `app/`, `docs/`, `prompts/` |
 | Claude Code (claude.ai/code) | Análisis de incidencias del producto, modelo financiero como script, cálculo de TAM/SAM/SOM, redacción de esta memoria y de las slides | `app/analisis.py`, `finanzas/`, `mercado/`, `memoria/`, `pitch/` |
 | Búsqueda web con IA | Fuentes del mercado, la competencia y el AI Act (cada dato lleva su enlace) | `mercado/analisis-estrategico.md` |
-| Ollama: qwen3:4b-instruct y nomic-embed-text | Son los modelos que lleva dentro el producto | `app/config.py` |
+| Ollama: qwen3:4b-instruct y bge-m3 | Son los modelos que lleva dentro el producto | `app/config.py` |
 
 Todo el código lo hemos ejecutado, probado y entendido; las decisiones salieron de pruebas reales (`docs/historia-del-proyecto.md`). Los prompts relevantes están en `prompts/`.
 
@@ -29,7 +29,7 @@ Todo el código lo hemos ejecutado, probado y entendido; las decisiones salieron
 
 **Qué hace AtiendeIA que no haría un formulario.** Un formulario o un chatbot de reglas solo reconoce frases previstas y no actúa. AtiendeIA **entiende el correo en lenguaje natural**, **decide** qué consultar (el pedido en Sheets, la agenda en Calendar, las políticas), **cruza** el pedido real con la política aplicable, **registra** la incidencia, **redacta** una respuesta personalizada que **cita** la política y **se abstiene** si la política no lo dice. Todo queda pendiente hasta que una persona pulsa «Confirmar».
 
-**Resultado medido** (batería de 20 peticiones típicas con comprobación automática, `medicion/prueba_casos.json`): **20 de 20** resueltas (las dos baterías anteriores dieron 16 y 19, y cada fallo se convirtió en una regla del sistema, §3).
+**Resultado medido** (batería de 20 peticiones típicas con comprobación automática, `medicion/prueba_casos.json`): **19 de 20** resueltas con la versión final (las baterías anteriores dieron 16, 19 y 20 con un corpus mínimo; cada fallo se convirtió en una regla del sistema, §3). El que queda es un borrador correcto al que le falta el plazo de 14 días: por eso nada se envía sin que lo lea una persona.
 
 ## 2. Mercado, competencia y posicionamiento
 
@@ -79,7 +79,7 @@ El mercado ya **cobra por resultado**, y la referencia de valor es de 0,99–1,5
 
 | Fortalezas | Debilidades |
 |---|---|
-| Calidad medida y reproducible (20/20 casos; abstención correcta 6/6) | Modelo pequeño (4B): más lento y menos capaz que uno grande |
+| Calidad medida y reproducible (19/20 casos; buscador 0,86; abstención correcta 12/12) | Modelo pequeño (4B): más lento y menos capaz que uno grande |
 | Sin coste por token ni dependencia de un proveedor de IA | Hace falta un servidor con GPU desde el primer cliente |
 | Funciona sobre las herramientas que la tienda ya usa | Solo integraciones de Google (sin Shopify ni WooCommerce todavía) |
 | Datos en la UE; persona siempre en el bucle | Equipo sin trayectoria ni marca |
@@ -109,14 +109,14 @@ El mercado ya **cobra por resultado**, y la referencia de valor es de 0,99–1,5
 
 **Qué agentes comparten contexto: ninguno comparte la conversación.** Cada uno recibe solo lo que necesita. Así un correo malicioso que lee el ejecutor no entra en el contexto que busca y verifica políticas.
 
-**Por qué este reparto y no otro.** Descartamos un **agente autónomo único** con todas las herramientas: un modelo de 4B se pierde con contextos largos (lo vimos al pasar de 4.096 a 8.192 tokens de contexto, §5 de la historia del proyecto), no habría un control independiente y un correo malicioso compartiría contexto con todo. Descartamos también **un agente por plataforma** (solo añade traspasos: cada agente nuevo cuesta al menos una llamada al modelo, 20–40 s en CPU) y **un agente redactor** separado (el verificador ya cubre su riesgo). Dos decisiones salieron de trazas reales: el orquestador **reescribía** las peticiones y perdía datos («¿en qué estado está el pedido HG-10561?» se convirtió en «consultar un pedido»), así que ahora **solo clasifica**; y el ejecutor decidió por su cuenta no registrar una devolución, así que **las reglas del negocio las impone el código**: el borrador se bloquea hasta que se registra la incidencia y `hueco_libre` se ejecuta siempre antes de proponer una cita.
+**Por qué este reparto y no otro.** Descartamos un **agente autónomo único** con todas las herramientas: un modelo de 4B se pierde con contextos largos (lo vimos al pasar de 4.096 a 8.192 tokens de contexto, §5 de la historia del proyecto), no habría un control independiente y un correo malicioso compartiría contexto con todo. Descartamos también **un agente por plataforma** (solo añade traspasos: cada agente nuevo cuesta al menos una llamada al modelo, 20–40 s en CPU) y **un agente redactor** separado (el verificador ya cubre su riesgo). Dos decisiones salieron de trazas reales: el orquestador **reescribía** las peticiones y perdía datos («¿en qué estado está el pedido HG-10561?» se convirtió en «consultar un pedido»), así que ahora **solo clasifica**; y el ejecutor decidió por su cuenta no registrar una devolución, así que **las reglas del negocio las impone el código**: el borrador se bloquea hasta que se registra la incidencia, `hueco_libre` se ejecuta siempre antes de proponer una cita y, si la respuesta del investigador omite un importe que trae el fragmento citado, se le señala una vez (un importe que falta en un correo puede costar dinero: art. 108 TRLGDCU). Las reglas no deciden por el modelo: bloquean o recuerdan.
 
 ### 3.2 Modelo, esfuerzo y arnés
 
 | Pieza | Elección | Por qué |
 |---|---|---|
 | Modelo de lenguaje | **qwen3:4b-instruct** (Qwen3, 4.000 M de parámetros, variante *instruct*) vía Ollama, para los 4 agentes | Abierto y gratuito, sabe pedir herramientas (*tool calling*) y cabe en un portátil. Descartamos `qwen3:4b`: es la variante *thinking*, ignora `think: false` y la traza mostró que gastaba los tokens razonando en inglés sin usar herramientas |
-| Embeddings | **nomic-embed-text** (vectores de 768 dimensiones) vía Ollama | Abierto, multilingüe suficiente para nuestro corpus |
+| Embeddings | **bge-m3** (vectores de 1.024 dimensiones) vía Ollama | Abierto y multilingüe. Sustituyó a nomic-embed-text, entrenado sobre todo en inglés: con el mismo corpus, el buscador pasó de 0,72 a 0,86 (§3.4) |
 | Esfuerzo de razonamiento | **Desactivado** en todas las tareas (`think: false`), temperatura 0, semilla 42 | Las tareas de cada agente son cortas y estructuradas (clasificar, citar, verificar, elegir herramienta); el razonamiento multiplica los segundos en CPU y la temperatura 0 hace reproducibles las cifras |
 | Topes | Salida 500 tokens (200 en JSON), contexto 8.192, 10 pasos del ejecutor | Evitar generaciones sin fin (medimos preguntas de más de 10 min sin tope) y recortes silenciosos del contexto |
 | Arnés | **Bucle propio en Python sobre la API de Ollama + cliente MCP oficial** (`mcp` 1.30.0) | Control total del bucle, de las trazas y de las barandillas. Descartamos Claude Code como arnés del producto (con qwen3:4b tardó 15 min 36 s en contestar un saludo: su prompt es enorme para un 4B) y LangChain (capas que no sabríamos explicar) |
@@ -149,19 +149,29 @@ Coste de la sesión: 27.673 tokens de entrada (21.355 cacheados) y 1.278 de sali
 
 ### 3.4 RAG con cita y abstención, medido (bonus)
 
-Las cinco políticas de la tienda se trocean en fragmentos de 800 caracteres con 150 de solape (para no partir una condición como «…salvo si llegó defectuoso»), se vectorizan con nomic-embed-text y se guardan en una matriz de NumPy (`data/indice/vectores.npy`): con decenas de fragmentos no hace falta una base de datos vectorial. La pregunta se vectoriza igual, se calcula la similitud del coseno y se recuperan los 3 fragmentos más parecidos.
+**El corpus.** Las cinco políticas de Hogaria y, desde el 28-11, **el texto oficial de la ley de consumidores** (Real Decreto Legislativo 1/2007, BOE: entrega y riesgo, art. 66 bis–98; desistimiento, art. 102–108; garantías, art. 114–127). La ley responde a lo que la política no cubre («si eligió envío exprés, ¿le devolvemos todo el envío?») y hace la medida creíble: con solo las políticas había 10 fragmentos y traer 3 era traer un tercio del corpus (acierto@3 = 1,0, inflado). Ahora hay **156 fragmentos**.
 
-| Medida (30 preguntas anotadas a mano, `data/eval/preguntas.jsonl`) | Resultado | Archivo |
+**Cómo busca.** Cada documento se corta por apartados («Artículo 108…», «Gastos de devolución») y cada apartado en fragmentos de 800 caracteres con 150 de solape; cada fragmento lleva el nombre de su apartado y se vectoriza con el título del documento. **Búsqueda híbrida:** los 50 más parecidos por significado (coseno con `bge-m3`) y los 50 mejores por palabras (BM25) se combinan con *Reciprocal Rank Fusion* (c = 60, el valor estándar) y se quedan **3**. Todo en una matriz de NumPy (`data/indice/`): con 156 fragmentos no hace falta una base de datos vectorial. El investigador da prioridad a la política de la tienda y usa la ley para completarla.
+
+**Cómo llegamos aquí** (`medicion/experimento_rag/resultados.md`, reproducible con `comparar.py`), acierto@3 sobre las mismas 50 preguntas:
+
+| Configuración | acierto@3 |
+|---|---|
+| Troceo de 800 caracteres, solo vectores, nomic-embed-text | 0,60 |
+| Troceo por apartados + búsqueda híbrida, nomic-embed-text | 0,72 |
+| **Troceo por apartados + búsqueda híbrida, bge-m3 (la app)** | **0,86** |
+
+| Medida (62 preguntas anotadas a mano, `data/eval/preguntas.jsonl`) | Resultado | Archivo |
 |---|---|---|
-| **acierto@3**: el fragmento correcto está entre los 3 recuperados | **24 de 24 = 1,0** | `medicion/evaluacion_rag.json` |
-| Cobertura: responde cuando la respuesta está en las políticas | **23 de 24 = 95,8 %** | `medicion/evaluacion_rag_completa.json` |
-| **Abstención correcta**: no responde cuando no está | **6 de 6 = 100 %** | ídem |
+| **acierto@3**: el fragmento correcto está entre los 3 recuperados | **43 de 50 = 0,86** | `medicion/evaluacion_rag.json` |
+| Cobertura: responde cuando la respuesta está en los documentos | **44 de 50 = 0,88** | `medicion/evaluacion_rag_completa.json` |
+| **Abstención correcta**: no responde cuando no está | **12 de 12 = 100 %** (9 ya por el umbral) | ídem |
 
-**Qué hace el sistema cuando el modelo no sabe.** Tres filtros: si la similitud máxima no llega al umbral (0,50) ni se llama al modelo; si el investigador no lo encuentra escribe NO_ENCONTRADO; si el verificador ve algo que no está en los fragmentos, se descarta. El caso queda para una persona. Medimos que **la abstención la hacen los agentes, no el umbral**: solo con el umbral se abstenía bien en 0 de 6 (la pregunta absurda más parecida daba 0,650 y la buena menos parecida 0,571). Una frase en las instrucciones del investigador (una respuesta negativa, como «no enviamos a Canarias», también es una respuesta) subió la cobertura del **83,3 % al 95,8 %** sobre las mismas 24 preguntas, sin perder abstención (`evaluacion_rag_completa_v1_prompt_inicial.json` frente a `evaluacion_rag_completa.json`). El único fallo final es por exceso de prudencia del verificador, no una invención.
+**Qué hace el sistema cuando el modelo no sabe.** Tres filtros: si la similitud máxima no llega al umbral (0,50) ni se llama al modelo; si el investigador no lo encuentra escribe NO_ENCONTRADO; si el verificador ve algo que no está en los fragmentos, se descarta. El caso queda para una persona. Con `bge-m3` el umbral ya separa: 9 de las 12 preguntas sin respuesta se descartan sin gastar tokens del modelo de chat, y ninguna con respuesta queda por debajo (la mínima es 0,53); con nomic-embed-text no separaba ninguna. En la medición, el verificador **frenó una respuesta contradictoria** del investigador («sí… no…» a «¿tenéis tienda física?»). **Honestidad sobre la medida:** no elegimos parámetros mirando las 62 preguntas (algunas combinaciones de RRF daban 0,84 con nomic, pero sería sobreajustar), y las preguntas sobre la ley las escribimos leyéndola, lo que favorece la búsqueda por palabras: con preguntas de clientes reales el acierto sería algo menor.
 
 ### 3.5 Tarea en bucle (bonus)
 
-`python vigilar.py` revisa la bandeja **cada 10 minutos**: lista los correos y, por cada correo no procesado, ejecuta una sesión completa de agentes que deja la incidencia y el borrador **pendientes** (el bucle nunca escribe por su cuenta). **Coste por vuelta:** una sesión de correo por cada correo nuevo, unos 17.550 tokens (medido, §4). **Condición de parada:** 12 vueltas, **200.000 tokens** de presupuesto, 3 errores seguidos o Ctrl+C; el presupuesto es lo que la detiene si se desboca (≈ 11 correos completos).
+`python vigilar.py` revisa la bandeja **cada 10 minutos**: lista los correos y, por cada correo no procesado, ejecuta una sesión completa de agentes que deja la incidencia y el borrador **pendientes** (el bucle nunca escribe por su cuenta). **Coste por vuelta:** una sesión de correo por cada correo nuevo, unos 20.750 tokens (medido, §4). **Condición de parada:** 12 vueltas, **200.000 tokens** de presupuesto, 3 errores seguidos o Ctrl+C; el presupuesto es lo que la detiene si se desboca (≈ 9 correos completos).
 
 ### 3.6 Análisis de datos dentro del producto (bonus)
 
@@ -181,21 +191,21 @@ El modelo ve el correo del cliente y los datos de su pedido (nombre, email, prod
 
 ## 4. Consumo por usuario
 
-**Medido** (batería de 20 peticiones, qwen3:4b-instruct, 26-11-2026; `medicion/tokens_ejecucion.json` y `finanzas/resultados.json`):
+**Medido** (batería de 20 peticiones, qwen3:4b-instruct y bge-m3, 28-11-2026; `medicion/tokens_ejecucion.json` y `finanzas/resultados.json`):
 
 | Tipo de sesión | Entrada | Salida | Cacheados | Segundos (CPU portátil) |
 |---|---|---|---|---|
-| Gestionar un correo de cliente completo | 16.850 | 700 | 14.407 (86 %) | 191 |
-| Consulta a una plataforma | 5.043 | 139 | 4.888 (97 %) | 34 |
-| Duda de política | 1.839 | 227 | 798 (43 %) | 56 |
-| Pregunta fuera de la documentación | 989 | 19 | 336 (34 %) | 15 |
-| Media de las 20 | 6.265 | 292 | 5.153 (82 %) | 78 |
+| Gestionar un correo de cliente completo | 19.866 | 884 | 18.415 (93 %) | 146 |
+| Consulta a una plataforma | 5.039 | 134 | 4.886 (97 %) | 24 |
+| Duda de política | 1.446 | 234 | 945 (65 %) | 35 |
+| Pregunta fuera de la documentación | 259 | 13 | 244 (94 %) | 6 |
+| Media de las 20 | 6.771 | 338 | 6.193 (91 %) | 55 |
 
 **Sesiones al mes de una tienda tipo [ESTIMACIÓN]:** 300 correos gestionados, 100 consultas a plataformas, 100 dudas de política y 20 preguntas fuera de la documentación = **520 sesiones**.
 
-**Consumo por tienda y mes** (medido por tipo × mezcla estimada): **5,76 M tokens de entrada y 0,25 M de salida**, con un **85 % de la entrada cacheada** (11.083 de entrada y 475 de salida por sesión). La fracción cacheada es alta porque el ejecutor reenvía la conversación en cada vuelta del bucle y Ollama reutiliza lo ya procesado.
+**Consumo por tienda y mes** (medido por tipo × mezcla estimada): **6,61 M tokens de entrada y 0,30 M de salida**, con un **92 % de la entrada cacheada** (12.718 de entrada y 581 de salida por sesión). La fracción cacheada es alta porque el ejecutor reenvía la conversación en cada vuelta del bucle y Ollama reutiliza lo ya procesado.
 
-**Coste por tienda y mes.** Como el modelo es abierto, no pagamos por token sino por **horas de GPU**. Esa tienda necesita 2,31 h de GPU al mes (66.540 s de CPU medidos en el portátil / aceleración de la GPU, que **estimamos ×8** y validaremos en el servidor). Un servidor ofrece 132 h útiles al mes (10 h × 22 días × 60 % de uso máximo **[ESTIMACIÓN]**), así que sirve a **57 tiendas** y **el modelo cuesta 4,08 € por tienda y mes** con el servidor lleno.
+**Coste por tienda y mes.** Como el modelo es abierto, no pagamos por token sino por **horas de GPU**. Esa tienda necesita 1,73 h de GPU al mes (49.710 s de CPU medidos en el portátil / aceleración de la GPU, que **estimamos ×8** y validaremos en el servidor). Un servidor ofrece 132 h útiles al mes (10 h × 22 días × 60 % de uso máximo **[ESTIMACIÓN]**), así que sirve a **76 tiendas** y **el modelo cuesta 3,06 € por tienda y mes** con el servidor lleno.
 
 ## 5. Precio y modelo de ingresos
 
@@ -203,44 +213,44 @@ El modelo ve el correo del cliente y los datos de su pedido (nombre, email, prod
 
 ![Dónde va cada euro de la suscripción](../finanzas/graficos/margen_unitario.png)
 
-**Margen por tienda y mes:** 149 € − 4,08 € de modelo (GPU) − 12,48 € de soporte y cobro **[ESTIMACIÓN]** = **132,44 € (89 %)**. El coste del modelo es solo el **2,7 % del precio**: el negocio depende de vender y retener, no de la tarifa del cómputo.
+**Margen por tienda y mes:** 149 € − 3,06 € de modelo (GPU) − 12,48 € de soporte y cobro **[ESTIMACIÓN]** = **133,46 € (90 %)**. El coste del modelo es solo el **2,1 % del precio**: el negocio depende de vender y retener, no de la tarifa del cómputo.
 
 ## 6. Modelo financiero
 
-**Coste del modelo: servidor propio con modelo abierto.** Alquilamos un **Hetzner GEX44** (GPU NVIDIA RTX 4000 SFF Ada, **20 GB de VRAM**, centro de datos en la UE) por **232,30 €/mes** (tarifa desde el 15-6-2026). qwen3:4b-instruct cuantizado ocupa unos pocos GB de VRAM con 8.192 tokens de contexto **[ESTIMACIÓN: medir con `ollama ps` en el servidor]**, así que cabe holgado con nomic-embed-text. Encendido 24 h (730 h/mes), con la carga concentrada en 10 h laborables; se añade un servidor cada 57 tiendas (5 servidores en el mes 36). No hay API de pago: **0 € por token**.
+**Coste del modelo: servidor propio con modelo abierto.** Alquilamos un **Hetzner GEX44** (GPU NVIDIA RTX 4000 SFF Ada, **20 GB de VRAM**, centro de datos en la UE) por **232,30 €/mes** (tarifa desde el 15-6-2026). qwen3:4b-instruct cuantizado ocupa unos pocos GB de VRAM con 8.192 tokens de contexto **[ESTIMACIÓN: medir con `ollama ps` en el servidor]**, así que cabe holgado junto a bge-m3 (unos 1,2 GB). Encendido 24 h (730 h/mes), con la carga concentrada en 10 h laborables; se añade un servidor cada 76 tiendas (4 servidores en el mes 36). No hay API de pago: **0 € por token**.
 
 **Costes fijos mensuales [ESTIMACIÓN]:** dos socias a tiempo completo (5.280 € con cotizaciones), una contratación de ventas en el mes 13 y otra de soporte en el mes 25 (2.640 € cada una) y 800 € de otros fijos (servidor web, software, gestoría, seguro y marketing de contenidos). **Captación:** 450 € por tienda **[ESTIMACIÓN]**. **Bajas:** 3 % al mes **[ESTIMACIÓN]**. **Altas:** 3 en el primer mes de venta y una más cada mes hasta 14 **[ESTIMACIÓN]**. Meses 1–3: piloto gratuito con 3–5 tiendas, sin ingresos.
 
 | Año | Tiendas al cierre | Ingresos | Costes | Resultado | Caja acumulada |
 |---|---|---|---|---|---|
-| 1 | 58 | 35.561 € | 111.347 € | −75.786 € | −75.786 € |
-| 2 | 181 | 226.538 € | 205.539 € | 20.999 € | −54.787 € |
-| 3 | 268 | 412.533 € | 259.263 € | 153.270 € | 98.482 € |
+| 1 | 58 | 35.561 € | 111.115 € | −75.554 € | −75.554 € |
+| 2 | 181 | 226.538 € | 204.146 € | 22.392 € | −53.161 € |
+| 3 | 268 | 412.533 € | 256.477 € | 156.056 € | 102.896 € |
 
 ![Caja acumulada a 36 meses](../finanzas/graficos/caja_acumulada.png)
 
 **Punto de equilibrio.** En usuarios: **66 tiendas** cubren los fijos del año 2 y **86** los del año 3 (fijos / margen por tienda). En meses: el flujo de caja es positivo de forma sostenida **desde el mes 18**.
 
-**Inversión y ROI.** Antes del primer euro de ingreso (meses 1–3) hacen falta 22.975 €: 4.000 € de puesta en marcha (sociedad, contrato de encargo RGPD, marca y verificación de la app de Google), tres meses de equipo y servidor y **el gasto de construcción con IA** (**38 €**, medido: `medicion/tokens.md`, parte A, y Anexo A). Contando las pérdidas hasta el equilibrio, **la inversión necesaria es de 90.224 €** (la caja mínima acumulada, en el mes 17). **Se recupera en el mes 30.** A los 36 meses la caja acumulada es de 98.482 €: **ROI a tres años = 98.482 / 90.224 = 1,09 (109 %)**. **Qué le queda al inversor:** con un 20 % del capital **[ESTIMACIÓN]**, a 3 veces los ingresos recurrentes anuales del mes 36 (479.568 €) la empresa vale ≈ 1,44 M€ y su parte ≈ 288.000 €, **3,2 veces lo invertido**.
+**Inversión y ROI.** Antes del primer euro de ingreso (meses 1–3) hacen falta 22.975 €: 4.000 € de puesta en marcha (sociedad, contrato de encargo RGPD, marca y verificación de la app de Google), tres meses de equipo y servidor y **el gasto de construcción con IA** (**38 €**, medido: `medicion/tokens.md`, parte A, y Anexo A). Contando las pérdidas hasta el equilibrio, **la inversión necesaria es de 89.760 €** (la caja mínima acumulada, en el mes 17). **Se recupera en el mes 30.** A los 36 meses la caja acumulada es de 102.896 €: **ROI a tres años = 102.896 / 89.760 = 1,15 (115 %)**. **Qué le queda al inversor:** con un 20 % del capital **[ESTIMACIÓN]**, a 3 veces los ingresos recurrentes anuales del mes 36 (479.568 €) la empresa vale ≈ 1,44 M€ y su parte ≈ 288.000 €, **3,2 veces lo invertido**.
 
 **Sensibilidad** (cada fila cambia un solo supuesto; `finanzas/resultados.md`):
 
 | Escenario | Margen por tienda | Inversión | Se recupera en | ROI 3 años |
 |---|---|---|---|---|
-| Base | 132,44 € | 90.224 € | mes 30 | 1,09 |
-| **Servidor GPU +50 %** | 130,40 € | 92.896 € | mes 31 | 0,93 |
-| GPU solo ×4 (la mitad de lo estimado) | 128,22 € | 93.244 € | mes 31 | 0,85 |
-| Precio −20 % (119 €) | 102,89 € | 114.932 € | después del mes 36 | −0,31 |
-| Bajas del 5 % al mes | 132,44 € | 96.299 € | mes 35 | 0,12 |
-| CAC doble (900 €) | 132,44 € | 161.195 € | después del mes 36 | −0,49 |
+| Base | 133,46 € | 89.760 € | mes 30 | 1,15 |
+| **Servidor GPU +50 %** | 131,93 € | 92.199 € | mes 30 | 1,01 |
+| GPU solo ×4 (la mitad de lo estimado) | 130,40 € | 91.618 € | mes 31 | 0,98 |
+| Precio −20 % (119 €) | 103,91 € | 113.770 € | después del mes 36 | −0,27 |
+| Bajas del 5 % al mes | 133,46 € | 95.834 € | mes 35 | 0,16 |
+| CAC doble (900 €) | 133,46 € | 160.034 € | después del mes 36 | −0,47 |
 
-**Lectura para el inversor:** el negocio resiste una subida del 50 % del cómputo (el ROI baja de 1,09 a 0,93) y un error a la mitad en la velocidad de la GPU; lo que lo rompe es **el precio, la retención y el coste de captación**. Por eso los primeros hitos del roadmap miden exactamente eso.
+**Lectura para el inversor:** el negocio resiste una subida del 50 % del cómputo (el ROI baja de 1,15 a 1,01) y un error a la mitad en la velocidad de la GPU; lo que lo rompe es **el precio, la retención y el coste de captación**. Por eso los primeros hitos del roadmap miden exactamente eso.
 
 ## 7. Riesgos
 
 **Clasificación según el AI Act (Reglamento (UE) 2024/1689).** AtiendeIA **no es un sistema de alto riesgo**: no está en ninguno de los ámbitos del **anexo III** (biometría, infraestructuras críticas, educación, empleo, acceso a servicios esenciales, aplicación de la ley, migración, justicia), cuyas obligaciones además se aplazan al 2-12-2027 tras el Ómnibus digital. Le aplica el **artículo 50 (obligaciones de transparencia)**, exigible desde el 2-8-2026, que obliga a informar a las personas que interactúan directamente con un sistema de IA. En AtiendeIA quien interactúa con la IA es el equipo de la tienda, que lo sabe, y el cliente final recibe un correo revisado y enviado por una persona. **Clasificación: riesgo limitado**, con una medida voluntaria: indicar en la política de privacidad de la tienda que se usa IA para preparar respuestas. **RGPD:** la tienda es responsable del tratamiento y AtiendeIA encargado (**art. 28 RGPD**, contrato de encargo incluido en la inversión inicial); minimización (permisos mínimos de Google, análisis solo agregado) y datos en la UE.
 
-**Si el proveedor sube la tarifa un 50 %.** No pagamos tarifa por token: el modelo es abierto y lo servimos nosotras. El proveedor que puede subir es el del **servidor**: con +50 % (348,45 €/mes) el margen por tienda baja de 132,44 € a 130,40 € y el ROI de 1,09 a 0,93 (§6). Plan: otro proveedor de GPU en la UE o comprar la GPU y amortizarla.
+**Si el proveedor sube la tarifa un 50 %.** No pagamos tarifa por token: el modelo es abierto y lo servimos nosotras. El proveedor que puede subir es el del **servidor**: con +50 % (348,45 €/mes) el margen por tienda baja de 133,46 € a 131,93 € y el ROI de 1,15 a 1,01 (§6). Plan: otro proveedor de GPU en la UE o comprar la GPU y amortizarla.
 
 **Si retiran el modelo.** Los pesos de qwen3:4b-instruct ya están descargados y su licencia es abierta: nadie puede «apagarlo». Si deja de mantenerse, cambiamos `OLLAMA_MODEL` por otro modelo abierto con herramientas y **no lo ponemos en producción hasta que pase la batería de 20 casos y la evaluación del RAG** (`probar_casos.py`, `evaluar_rag.py --completo`).
 
@@ -256,10 +266,10 @@ El modelo ve el correo del cliente y los datos de su pedido (nombre, email, prod
 
 | Hito | Fecha objetivo | Métrica medible | Cómo se mide |
 |---|---|---|---|
-| Producto en servidor GPU | Mes 1 | Batería 20/20 y velocidad real de la GPU (¿≥ ×8?) | `probar_casos.py` y `ollama ps` en el GEX44 |
+| Producto en servidor GPU | Mes 1 | Batería ≥ 19/20 y velocidad real de la GPU (¿≥ ×8?) | `probar_casos.py` y `ollama ps` en el GEX44 |
 | Piloto con 3–5 tiendas en modo Google | Meses 1–3 | ≥ 70 % de borradores confirmados sin editar; minutos ahorrados por correo | Registro de confirmaciones y cronómetro |
 | Lanzamiento comercial | Mes 4 | 3 tiendas de pago | Facturación |
-| Integración con Shopify o WooCommerce | Mes 9 | Un servidor MCP nuevo con la batería 20/20 | `probar_casos.py` |
+| Integración con Shopify o WooCommerce | Mes 9 | Un servidor MCP nuevo con la batería ≥ 19/20 | `probar_casos.py` |
 | Punto de equilibrio operativo | Mes 18 | Flujo de caja mensual > 0 | Contabilidad vs. `finanzas/resultados.json` |
 | Retención | Mes 18 | Bajas ≤ 3 % al mes | Altas y bajas mensuales |
 | Recuperación de la inversión | Mes 30 | Caja acumulada ≥ 0 | Contabilidad |
@@ -273,8 +283,9 @@ Tokens de las sesiones con las que levantamos la app, **leídos del usage de la 
 
 | Cifra | Comando (desde `app/`) | Resultado en |
 |---|---|---|
-| 20/20 casos y tokens por tipo de sesión | `python probar_casos.py` · `python informe_tokens.py ../medicion/trazas_medicion.jsonl` | `medicion/prueba_casos.json`, `medicion/tokens_ejecucion.json` |
-| acierto@3, cobertura y abstención | `python evaluar_rag.py` · `python evaluar_rag.py --completo` | `medicion/evaluacion_rag*.json` |
+| 19/20 casos y tokens por tipo de sesión | `python probar_casos.py` · `python informe_tokens.py ../medicion/trazas_medicion.jsonl` | `medicion/prueba_casos.json`, `medicion/tokens_ejecucion.json` |
+| acierto@3, cobertura y abstención | `python indexar.py` · `python evaluar_rag.py` · `python evaluar_rag.py --completo` | `medicion/evaluacion_rag*.json` |
+| Comparación de troceos, búsquedas y modelos de vectores | `python ../medicion/experimento_rag/embeber.py` · `embeber_bge.py` · `comparar.py` | `medicion/experimento_rag/resultados.md` |
 | Fallo de una plataforma | `python ../medicion/probar_fallo_plataforma.py` | salida en pantalla |
 | Análisis de incidencias | `python ../data/demo/generar_historico.py` · `python analisis.py` | `medicion/analisis_incidencias.json` |
 | Todo el modelo financiero | `python ../finanzas/modelo_financiero.py` | `finanzas/resultados.json`, `resultados.md`, `graficos/` |

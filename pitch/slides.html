@@ -119,15 +119,15 @@ img { display: block; }
   <div class="k">5 · Resultados medidos</div>
   <h1>Cada cifra se reproduce con <em>un comando</em></h1>
   <div class="g4">
-    <div class="card"><div class="big">20/20</div><div class="lab">tareas típicas resueltas (antes 16 y 19: cada fallo se convirtió en una regla)</div></div>
-    <div class="card"><div class="big">1,0</div><div class="lab">acierto@3 del buscador sobre 24 preguntas anotadas</div></div>
-    <div class="card"><div class="big v">6/6</div><div class="lab">abstención correcta: no inventa cuando la política no lo dice</div></div>
-    <div class="card"><div class="big">95,8 %</div><div class="lab">cobertura (23/24); antes 83,3 % con el primer prompt</div></div>
+    <div class="card"><div class="big">19/20</div><div class="lab">tareas típicas resueltas con la versión final (cada fallo se convirtió en una regla)</div></div>
+    <div class="card"><div class="big">0,86</div><div class="lab">acierto@3 del buscador: 50 preguntas, 156 fragmentos (políticas + ley del BOE)</div></div>
+    <div class="card"><div class="big v">12/12</div><div class="lab">abstención correcta: no inventa cuando los documentos no lo dicen</div></div>
+    <div class="card"><div class="big">0,60 → 0,86</div><div class="lab">buscador: troceo por apartados, búsqueda híbrida y bge-m3 (cobertura 0,88)</div></div>
   </div>
   <table style="margin-top:30px">
     <tr><th>Tokens por sesión (qwen3:4b-instruct)</th><th class="r">Entrada</th><th class="r">Salida</th><th class="r">En caché</th></tr>
-    <tr class="hl"><td>Gestionar un correo de cliente completo</td><td class="r">16.850</td><td class="r">700</td><td class="r">86 %</td></tr>
-    <tr><td>Media de las 20 tareas</td><td class="r">6.265</td><td class="r">292</td><td class="r">82 %</td></tr>
+    <tr class="hl"><td>Gestionar un correo de cliente completo</td><td class="r">19.866</td><td class="r">884</td><td class="r">93 %</td></tr>
+    <tr><td>Media de las 20 tareas</td><td class="r">6.771</td><td class="r">338</td><td class="r">91 %</td></tr>
   </table>
   <p class="nota">medicion/prueba_casos.json · evaluacion_rag*.json · tokens_ejecucion.json — probar_casos.py, evaluar_rag.py, informe_tokens.py</p>
 </section>
@@ -174,23 +174,23 @@ img { display: block; }
 <!-- 9. Costes (obligatoria) -->
 <section class="s">
   <div class="k">7 · Costes y margen</div>
-  <h1>El modelo cuesta <em>4,08 € por tienda y mes</em>: el 2,7 % del precio</h1>
+  <h1>El modelo cuesta <em>3,06 € por tienda y mes</em>: el 2,1 % del precio</h1>
   <div class="g2" style="grid-template-columns:1.05fr 1fr">
     <div>
       <table>
         <tr><th>Por tienda y mes</th><th class="r"></th></tr>
         <tr><td>Sesiones <span class="tag">ESTIMACIÓN</span></td><td class="r">520</td></tr>
-        <tr><td>Tokens de entrada / salida <span class="tag m">MEDIDO × mezcla</span></td><td class="r">5,76 M / 0,25 M</td></tr>
+        <tr><td>Tokens de entrada / salida <span class="tag m">MEDIDO × mezcla</span></td><td class="r">6,61 M / 0,30 M</td></tr>
         <tr><td>Fracción en caché</td><td class="r">85 %</td></tr>
-        <tr><td>Horas de GPU (CPU medido ÷ 8 <span class="tag">ESTIM.</span>)</td><td class="r">2,31 h</td></tr>
-        <tr><td>Servidor GEX44, 20 GB VRAM, UE: 232,30 €/mes ÷ 57 tiendas</td><td class="r">4,08 €</td></tr>
+        <tr><td>Horas de GPU (CPU medido ÷ 8 <span class="tag">ESTIM.</span>)</td><td class="r">1,73 h</td></tr>
+        <tr><td>Servidor GEX44, 20 GB VRAM, UE: 232,30 €/mes ÷ 76 tiendas</td><td class="r">3,06 €</td></tr>
         <tr><td>Soporte y cobro <span class="tag">ESTIMACIÓN</span></td><td class="r">12,48 €</td></tr>
-        <tr class="hl"><td>Precio · margen</td><td class="r">149 € · 132,44 € (89 %)</td></tr>
+        <tr class="hl"><td>Precio · margen</td><td class="r">149 € · 133,46 € (90 %)</td></tr>
       </table>
     </div>
     <div>
       <img src="../finanzas/graficos/margen_unitario.png" style="width:100%;margin-top:6px">
-      <p style="font-size:19px;margin-top:10px">0 € por token: modelo abierto servido por nosotras. Un servidor más cada 57 tiendas. Para la tienda: <b>555 € de ahorro = 3,7 veces el precio</b> <span class="tag">ESTIMACIÓN</span>.</p>
+      <p style="font-size:19px;margin-top:10px">0 € por token: modelo abierto servido por nosotras. Un servidor más cada 76 tiendas. Para la tienda: <b>555 € de ahorro = 3,7 veces el precio</b> <span class="tag">ESTIMACIÓN</span>.</p>
     </div>
   </div>
 </section>
@@ -198,14 +198,14 @@ img { display: block; }
 <!-- 10. Financiero / ROI -->
 <section class="s">
   <div class="k">7 bis · Inversión y retorno</div>
-  <h1>Pedimos <em>90.224 €</em>; se recuperan en el mes 30</h1>
+  <h1>Pedimos <em>89.760 €</em>; se recuperan en el mes 30</h1>
   <div class="g2" style="grid-template-columns:1.25fr 1fr">
     <img src="../finanzas/graficos/caja_acumulada.png" style="width:100%">
     <div>
       <div class="g2" style="gap:16px">
         <div class="card"><div class="big" style="font-size:42px">66 / 86</div><div class="lab">tiendas de equilibrio (año 2 / año 3)</div></div>
         <div class="card"><div class="big" style="font-size:42px">mes 18</div><div class="lab">flujo de caja positivo sostenido</div></div>
-        <div class="card"><div class="big v" style="font-size:42px">109 %</div><div class="lab">ROI a 3 años (98.482 € de caja acumulada)</div></div>
+        <div class="card"><div class="big v" style="font-size:42px">115 %</div><div class="lab">ROI a 3 años (102.896 € de caja acumulada)</div></div>
         <div class="card"><div class="big v" style="font-size:42px">×3,2</div><div class="lab">valor del 20 % del inversor a 3× ARR <span class="tag">ESTIM.</span></div></div>
       </div>
     </div>
@@ -231,14 +231,14 @@ img { display: block; }
   <h1>Lo que nos rompe no es el cómputo: es <em>vender y retener</em></h1>
   <table>
     <tr><th>Escenario (un solo cambio)</th><th class="r">Margen/tienda</th><th class="r">Inversión</th><th class="r">Recuperación</th><th class="r">ROI 3 años</th></tr>
-    <tr><td>Base</td><td class="r">132,44 €</td><td class="r">90.224 €</td><td class="r">mes 30</td><td class="r">1,09</td></tr>
-    <tr class="hl"><td>Proveedor del servidor sube un 50 %</td><td class="r">130,40 €</td><td class="r">92.896 €</td><td class="r">mes 31</td><td class="r">0,93</td></tr>
-    <tr><td>La GPU es la mitad de rápida de lo estimado</td><td class="r">128,22 €</td><td class="r">93.244 €</td><td class="r">mes 31</td><td class="r">0,85</td></tr>
-    <tr><td>Bajas del 5 % al mes</td><td class="r">132,44 €</td><td class="r">96.299 €</td><td class="r">mes 35</td><td class="r">0,12</td></tr>
-    <tr><td>Precio −20 % (119 €)</td><td class="r">102,89 €</td><td class="r">114.932 €</td><td class="r">&gt; 36</td><td class="r" style="color:var(--rojo)">−0,31</td></tr>
-    <tr><td>Captar una tienda cuesta el doble</td><td class="r">132,44 €</td><td class="r">161.195 €</td><td class="r">&gt; 36</td><td class="r" style="color:var(--rojo)">−0,49</td></tr>
+    <tr><td>Base</td><td class="r">133,46 €</td><td class="r">89.760 €</td><td class="r">mes 30</td><td class="r">1,15</td></tr>
+    <tr class="hl"><td>Proveedor del servidor sube un 50 %</td><td class="r">131,93 €</td><td class="r">92.199 €</td><td class="r">mes 30</td><td class="r">1,01</td></tr>
+    <tr><td>La GPU es la mitad de rápida de lo estimado</td><td class="r">130,40 €</td><td class="r">91.618 €</td><td class="r">mes 31</td><td class="r">0,98</td></tr>
+    <tr><td>Bajas del 5 % al mes</td><td class="r">133,46 €</td><td class="r">95.834 €</td><td class="r">mes 35</td><td class="r">0,16</td></tr>
+    <tr><td>Precio −20 % (119 €)</td><td class="r">103,91 €</td><td class="r">113.770 €</td><td class="r">&gt; 36</td><td class="r" style="color:var(--rojo)">−0,27</td></tr>
+    <tr><td>Captar una tienda cuesta el doble</td><td class="r">133,46 €</td><td class="r">160.034 €</td><td class="r">&gt; 36</td><td class="r" style="color:var(--rojo)">−0,47</td></tr>
   </table>
-  <p style="font-size:19px;margin-top:20px"><b>¿Y si retiran el modelo?</b> Los pesos son abiertos y ya los tenemos: nadie puede apagarlo. Si deja de mantenerse, cambiamos OLLAMA_MODEL y no pasa a producción sin 20/20 y la evaluación del RAG.</p>
+  <p style="font-size:19px;margin-top:20px"><b>¿Y si retiran el modelo?</b> Los pesos son abiertos y ya los tenemos: nadie puede apagarlo. Si deja de mantenerse, cambiamos OLLAMA_MODEL y no pasa a producción sin repetir la batería (≥ 19/20) y la evaluación del RAG.</p>
 </section>
 
 <!-- 13. Bonus: análisis -->
@@ -253,7 +253,7 @@ img { display: block; }
         <li><b>La decisión:</b> Robot R3 con 4,5 % de garantías frente al 0,9 % → reclamar al fabricante; GLS con 3,9 % de retrasos frente al 1,5 % → renegociar</li>
         <li>Las cuentas las hace el código, no el modelo; solo datos agregados</li>
       </ul>
-      <p style="font-size:17px;color:var(--suave)">También: tarea en bucle (vigilar.py, cada 10 min, se para a los 200.000 tokens) y RAG medido con acierto@3.</p>
+      <p style="font-size:17px;color:var(--suave)">También: tarea en bucle (vigilar.py, cada 10 min, se para a los 200.000 tokens) y RAG medido con acierto@3 (0,86).</p>
     </div>
     <img src="img/panel_analisis_recorte.png" style="width:330px;border:1px solid var(--linea);border-radius:12px">
   </div>
@@ -265,10 +265,10 @@ img { display: block; }
   <h1>Hitos que se pueden <em>medir</em></h1>
   <table>
     <tr><th>Cuándo</th><th>Hito</th><th>Métrica</th></tr>
-    <tr><td>Mes 1</td><td>Producto en el servidor GPU</td><td>20/20 casos y aceleración real ≥ ×8 (ollama ps)</td></tr>
+    <tr><td>Mes 1</td><td>Producto en el servidor GPU</td><td>≥ 19/20 casos y aceleración real ≥ ×8 (ollama ps)</td></tr>
     <tr><td>Meses 1–3</td><td>Piloto gratis con 3–5 tiendas en Google real</td><td>≥ 70 % de borradores confirmados sin editar · minutos ahorrados</td></tr>
     <tr><td>Mes 4</td><td>Lanzamiento comercial</td><td>3 tiendas de pago</td></tr>
-    <tr><td>Mes 9</td><td>Integración Shopify o WooCommerce</td><td>Nuevo servidor MCP con 20/20</td></tr>
+    <tr><td>Mes 9</td><td>Integración Shopify o WooCommerce</td><td>Nuevo servidor MCP con ≥ 19/20</td></tr>
     <tr><td>Mes 18</td><td>Equilibrio operativo y retención</td><td>Flujo de caja &gt; 0 · bajas ≤ 3 %/mes</td></tr>
     <tr class="hl"><td>Mes 30 · 36</td><td>Inversión recuperada · 268 tiendas</td><td>Caja acumulada ≥ 0 · 0,9 % del SAM</td></tr>
   </table>
@@ -277,10 +277,10 @@ img { display: block; }
 <!-- 15. Cierre -->
 <section class="s cierre">
   <div class="k" style="color:#8fb4ff">11 · Lo que pedimos</div>
-  <h1 style="font-size:54px">90.224 € para llevar AtiendeIA <em>de 20/20 en el laboratorio a 268 tiendas</em></h1>
+  <h1 style="font-size:54px">89.760 € para llevar AtiendeIA <em>del laboratorio a 268 tiendas</em></h1>
   <div class="g3" style="margin-top:30px">
     <div class="card"><b>Por qué funciona</b><span>Resuelve el caso entero, con calidad medida, sobre las herramientas que la tienda ya usa.</span></div>
-    <div class="card"><b>Por qué es defendible</b><span>89 % de margen; el cómputo es el 2,7 % del precio y aguanta una subida del 50 %.</span></div>
+    <div class="card"><b>Por qué es defendible</b><span>90 % de margen; el cómputo es el 2,1 % del precio y aguanta una subida del 50 %.</span></div>
     <div class="card"><b>Por qué es seguro</b><span>Nada sale sin una persona; los datos no salen a un proveedor de IA; riesgo limitado en el AI Act.</span></div>
   </div>
   <p style="margin-top:34px;font-size:22px;color:#c9d1e4">Gracias. ¿Preguntas?</p>

@@ -29,7 +29,7 @@ _cargar_env(APP / ".env")
 # Modelos abiertos servidos con Ollama en local (sin pagar tokens por API)
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 MODELO_CHAT = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
-MODELO_EMBED = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
+MODELO_EMBED = os.getenv("OLLAMA_EMBED_MODEL", "bge-m3")  # multilingüe; antes nomic-embed-text (ver medicion/experimento_rag)
 SEMILLA = int(os.getenv("SEMILLA", "42"))
 PUERTO = int(os.getenv("PUERTO", "8000"))
 NUM_CTX = int(os.getenv("NUM_CTX", "8192"))                # ventana de contexto: Ollama usa 4096 por defecto y recorta en silencio lo que sobra

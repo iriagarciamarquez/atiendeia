@@ -24,12 +24,12 @@ Qué hace el agente que no haría un formulario: entiende el correo en lenguaje 
 - [Ollama](https://ollama.com) instalado y abierto
 - Dos modelos abiertos y gratuitos (no se paga ningún token):
   - `qwen3:4b-instruct` → entiende, decide y redacta
-  - `nomic-embed-text` → convierte texto en vectores para el buscador (RAG)
+  - `bge-m3` → convierte texto en vectores para el buscador (RAG); multilingüe, unos 1,2 GB
 
 ## Arranque en localhost (Windows, PowerShell)
 ```powershell
 ollama pull qwen3:4b-instruct
-ollama pull nomic-embed-text
+ollama pull bge-m3
 cd app
 python -m venv .venv
 .venv\Scripts\activate
@@ -53,12 +53,13 @@ Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con da
 ## Otros scripts
 | Script | Para qué |
 |---|---|
-| `python evaluar_rag.py` | Mide el RAG: acierto@3 y abstención sobre `data/eval/preguntas.jsonl`. Guarda `medicion/evaluacion_rag.json` |
+| `python evaluar_rag.py` | Mide el buscador del RAG: acierto@3 y abstención por umbral sobre las 62 preguntas de `data/eval/preguntas.jsonl` (con `--completo`, con el modelo: cobertura y abstención). Guarda `medicion/evaluacion_rag*.json` |
 | `python probar_casos.py` | Batería de 20 peticiones típicas del equipo de atención con comprobación automática de cada resultado (herramientas usadas, datos del borrador, abstención). Guarda `medicion/prueba_casos.json`; sus trazas sirven para la medición de tokens |
 | `python informe_tokens.py` | Tokens medios por sesión y por agente a partir de las trazas. Guarda `medicion/tokens_ejecucion.json` |
 | `python vigilar.py --una` | Tarea en bucle: revisa la bandeja y prepara cada caso (una vuelta; sin `--una` repite cada 10 min con límites) |
 | `python analisis.py` | Análisis de incidencias por producto y transportista (también en la web, tarjeta «Análisis de incidencias»). Guarda `medicion/analisis_incidencias.json` |
 | `python ../medicion/probar_fallo_plataforma.py` | Qué pasa cuando una plataforma MCP no arranca o su API falla (sin modelo) |
+| `python ../medicion/experimento_rag/comparar.py` | Compara troceos, búsquedas (vectores, BM25, híbrida) y modelos de vectores sobre las 62 preguntas, con los vectores ya guardados. Resultado en `medicion/experimento_rag/resultados.md` |
 | `python autorizar.py` | Solo modo Google: autoriza la app en la cuenta (una vez) |
 
 Plan de negocio (desde la raíz, con `pip install -r finanzas/requirements.txt`): `python finanzas/modelo_financiero.py` regenera todas las cifras financieras y `python memoria/construir.py` la memoria en HTML (imprimir a PDF). Entregables: **`memoria.pdf`** y **`slides.pdf`** en la raíz.
@@ -81,7 +82,7 @@ Patrón: **orquestador con trabajadores + verificador**. Escrituras: siempre pen
 | Pieza | Elección |
 |---|---|
 | Modelo de lenguaje | `qwen3:4b-instruct` vía Ollama, en local (los cuatro agentes) |
-| Modelo de embeddings | `nomic-embed-text` vía Ollama, en local |
+| Modelo de embeddings | `bge-m3` vía Ollama, en local (búsqueda híbrida con BM25) |
 | Esfuerzo de razonamiento | Desactivado (`think: false`) en todas las tareas; temperatura 0 |
 | Arnés | Bucle propio en Python sobre la API de Ollama + cliente MCP oficial (`mcp`) |
 

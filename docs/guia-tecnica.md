@@ -9,7 +9,7 @@ Ollama es un programa que descarga modelos de lenguaje de pesos abiertos y los s
 
 Usamos dos modelos:
 - **qwen3:4b-instruct** (4.000 millones de parámetros): entiende y escribe texto, y sabe pedir herramientas (*tool calling*).
-- **nomic-embed-text**: no escribe; convierte un texto en un vector de números (embedding).
+- **bge-m3**: no escribe; convierte un texto en un vector de números (embedding). Multilingüe.
 
 **Cómo decirlo:** «El producto corre con modelos abiertos servidos con Ollama en local, así que no pagamos por token; lo que cuesta es la máquina que los sirve, y eso es lo que metemos en el plan financiero.»
 
@@ -19,12 +19,15 @@ Usamos dos modelos:
 RAG = *Retrieval-Augmented Generation*: antes de que el modelo responda, se **recupera** la información relevante de nuestros documentos y se le da como contexto. Así responde con las políticas de la empresa (devoluciones, garantía, envíos, pagos, catálogo) y no con lo que «recuerda» de internet. Si la empresa cambia una política, basta con cambiar el documento y volver a indexar: no hay que reentrenar nada.
 
 ### Paso a paso (archivo `app/rag.py`)
-1. **Leer**: `indexar.py` lee los documentos de `data/corpus/` (PDF, .md, .txt): en la demo, las cinco políticas de Hogaria. Los PDF se leen página a página para poder citar la página.
-2. **Trocear**: cada página se corta en fragmentos de unos **800 caracteres**, con **150 de solape**.
-3. **Vectorizar**: cada fragmento pasa por `nomic-embed-text` y se convierte en un vector (768 números). Textos con significado parecido dan vectores que apuntan en direcciones parecidas.
-4. **Guardar**: los vectores van a `data/indice/vectores.npy` (una matriz de NumPy) y el texto de cada fragmento, con su documento y página, a `data/indice/fragmentos.json`.
-5. **Consultar**: cuando llega una pregunta, **también se vectoriza** con el mismo modelo, y se calcula la **similitud del coseno** entre el vector de la pregunta y todos los fragmentos. Se quedan los 3 más parecidos (k = 3).
-6. **Responder con cita**: el investigador recibe esos 3 fragmentos numerados [1] [2] [3] y responde citándolos.
+1. **Leer**: `indexar.py` lee los documentos de `data/corpus/` (PDF, .md, .txt): las cinco políticas de Hogaria (01–05) y tres documentos con el texto oficial de la ley de consumidores del BOE (06–08: entrega, desistimiento y garantías). Los PDF se leen página a página para poder citar la página.
+2. **Trocear por apartados**: cada documento se corta primero por sus apartados (líneas `## …`, por ejemplo «Artículo 108. …» o «Gastos de devolución») y cada apartado en fragmentos de unos **800 caracteres**, con **150 de solape**. Cada fragmento empieza con el nombre de su apartado, para que un trozo suelto siga diciendo de qué trata. Resultado: **156 fragmentos**.
+3. **Vectorizar**: cada fragmento, precedido del título de su documento, pasa por `bge-m3` y se convierte en un vector (1.024 números). Textos con significado parecido dan vectores que apuntan en direcciones parecidas.
+4. **Guardar**: los vectores van a `data/indice/vectores.npy` (una matriz de NumPy) y el texto de cada fragmento, con su documento, título y página, a `data/indice/fragmentos.json`.
+5. **Consultar (búsqueda híbrida)**: cuando llega una pregunta, se buscan dos listas:
+   - **por significado**: la pregunta se vectoriza con el mismo modelo y se calcula la **similitud del coseno** con todos los fragmentos (los 50 más parecidos);
+   - **por palabras (BM25)**: puntúa los fragmentos que contienen las palabras de la pregunta, más cuanto más rara es la palabra en el corpus (los 50 mejores). Antes de comparar se quitan tildes, mayúsculas, signos y palabras vacías, y se recortan las palabras a 6 letras para que «devolver» y «devolución» coincidan.
+   - Las dos listas se combinan con **RRF** (*Reciprocal Rank Fusion*): cada fragmento suma 1/(60 + posición) en cada lista. Se quedan los 3 primeros (k = 3).
+6. **Responder con cita**: el investigador recibe esos 3 fragmentos numerados [1] [2] [3], da prioridad a la política de la tienda frente a la ley y responde citándolos.
 
 ### ¿Por qué se trocean los documentos?
 - Un embedding de un documento entero mezcla muchos temas y la búsqueda pierde precisión; un fragmento habla de una sola cosa.
@@ -41,10 +44,10 @@ RAG = *Retrieval-Augmented Generation*: antes de que el modelo responda, se **re
 ### Similitud del coseno
 Mide el ángulo entre dos vectores: 1 = misma dirección (mismo significado), 0 = nada que ver. Como normalizamos los vectores (longitud 1), el coseno es simplemente el producto escalar: `matriz @ vector_pregunta`.
 
-### Los prefijos `search_document:` y `search_query:`
-`nomic-embed-text` está entrenado para distinguir si un texto es un documento o una pregunta, y funciona mejor si se le indica con esos prefijos.
+### ¿Por qué búsqueda híbrida y por qué `bge-m3`? (lo medimos)
+Al añadir la ley, el buscador original (solo vectores de `nomic-embed-text`) bajó a acierto@3 = 0,60: con 156 fragmentos ya no basta con traer «algo parecido». `nomic-embed-text` está entrenado sobre todo en inglés y confundía términos concretos del español jurídico. Probamos sin tocar la app (`medicion/experimento_rag/`): troceo por apartados + híbrida → 0,72; con `bge-m3`, multilingüe → **0,86**. Los vectores entienden preguntas dichas con otras palabras («arreglar» por «reparación»); BM25 encuentra la palabra exacta («contra reembolso», «segunda mano»). Con `nomic-embed-text` hacían falta los prefijos `search_document:` / `search_query:`; `bge-m3` no los usa (`rag.py` los pone solo si el modelo es nomic).
 
-**Cómo decirlo:** «Troceamos la documentación de la empresa en fragmentos de 800 caracteres con solape, los vectorizamos con un modelo de embeddings y los guardamos como una matriz en local. La pregunta se vectoriza igual, buscamos por similitud del coseno los tres fragmentos más cercanos y el modelo responde solo con ellos, citándolos.»
+**Cómo decirlo:** «Troceamos la documentación de la empresa y la ley de consumidores por apartados, en fragmentos de 800 caracteres con solape, los vectorizamos con bge-m3 y los guardamos como una matriz en local. Para cada pregunta buscamos por significado y por palabras, combinamos las dos listas y el modelo responde solo con los tres mejores fragmentos, citándolos. Pasamos de 0,60 a 0,86 de acierto@3 midiendo cada cambio.»
 
 ---
 
@@ -54,7 +57,7 @@ Hay tres filtros, en orden:
 2. **El investigador**: tiene orden de escribir `NO_ENCONTRADO` si los fragmentos no contienen la respuesta.
 3. **El verificador**: otro agente comprueba que todo lo que dice la respuesta está en los fragmentos. Si no, abstención.
 
-El umbral **se calibró con datos** y el resultado es una lección en sí mismo. En nuestra primera medición real (26-11-2026), la pregunta con respuesta menos parecida («¿Tenéis tienda física?») tuvo similitud 0,571, y la pregunta fuera de tema más parecida («¿Cuál es el sueldo del director general?») 0,650. **Las dos distribuciones se solapan**: cualquier texto en español sobre compras se parece algo a las políticas, así que ningún umbral separa los dos grupos sin perder preguntas buenas. Por eso el umbral se dejó en 0,50 como simple red de seguridad (descarta lo que no se parece en nada y ahorra tokens), y la abstención de verdad la hacen el investigador y el verificador. Se mide con `python evaluar_rag.py --completo`, que pasa cada pregunta por los dos agentes y calcula la **cobertura** (responde cuando debe) y la **abstención correcta** (calla cuando debe).
+El umbral **se calibró con datos** y el resultado es una lección en sí mismo. En nuestra primera medición real (26-11-2026), la pregunta con respuesta menos parecida («¿Tenéis tienda física?») tuvo similitud 0,571, y la pregunta fuera de tema más parecida («¿Cuál es el sueldo del director general?») 0,650. **Las dos distribuciones se solapan**: cualquier texto en español sobre compras se parece algo a las políticas, así que ningún umbral separa los dos grupos sin perder preguntas buenas. Por eso el umbral se dejó en 0,50 como simple red de seguridad (descarta lo que no se parece en nada y ahorra tokens), y la abstención de verdad la hacen el investigador y el verificador. **Con `bge-m3` (28-11) el umbral sí separa mejor:** con el mismo 0,50, 9 de las 12 preguntas sin respuesta se descartan antes de llamar al modelo y ninguna con respuesta queda por debajo (la mínima es 0,53). No cambiamos el umbral para no ajustarlo a nuestras preguntas. Se mide con `python evaluar_rag.py --completo`, que pasa cada pregunta por los dos agentes y calcula la **cobertura** (responde cuando debe) y la **abstención correcta** (calla cuando debe).
 
 **Cómo decirlo:** «Prefiere no responder a inventarse una política, porque una promesa falsa a un cliente le cuesta dinero a la empresa: tres filtros (umbral de similitud, el propio investigador y un verificador independiente), y el umbral lo calibramos con nuestras preguntas anotadas.»
 
@@ -66,7 +69,7 @@ El umbral **se calibró con datos** y el resultado es una lección en sí mismo.
 - **abstención correcta**: % de preguntas sin respuesta en las que el sistema se abstiene.
 Resultado guardado en `medicion/evaluacion_rag.json` (reproducible: mismo corpus, mismos modelos, mismas preguntas).
 
-Ahora hay 24 preguntas con respuesta y 6 fuera de la documentación. Para que la cifra sea más sólida, conviene añadir preguntas redactadas como las escribiría un cliente real (con faltas, informales, mezclando temas).
+Ahora hay **62 preguntas**: 50 con respuesta (24 sobre las políticas y 26 sobre la ley) y 12 fuera de la documentación (6 absurdas y 6 trampa cercanas al tema). Una pregunta puede aceptar varias frases correctas (la de la política o la de la ley). Resultado final: **acierto@3 = 0,86**, cobertura 0,88 y abstención correcta 12/12. Las preguntas de la ley las escribimos leyéndola, y eso favorece a BM25; para una cifra más sólida conviene añadir preguntas redactadas como las escribiría un cliente real (con faltas, informales, mezclando temas).
 
 ---
 
@@ -128,7 +131,7 @@ Demostración: el correo de prueba `M003`, que se hace pasar por el departamento
 ---
 
 ## 9. Modelo, esfuerzo y arnés
-- **Modelo:** `qwen3:4b-instruct` para los cuatro agentes; `nomic-embed-text` para embeddings. Elegimos un 4B porque cabe en un portátil normal y sabe llamar a herramientas (en la prueba `get_weather` devolvió una llamada a herramienta; falta confirmar nombre y argumentos, ver medicion/ollama-pruebas.md).
+- **Modelo:** `qwen3:4b-instruct` para los cuatro agentes; `bge-m3` para embeddings (antes `nomic-embed-text`; ver §2). Elegimos un 4B porque cabe en un portátil normal y sabe llamar a herramientas (en la prueba `get_weather` devolvió una llamada a herramienta; falta confirmar nombre y argumentos, ver medicion/ollama-pruebas.md).
 - **Esfuerzo de razonamiento:** ninguno. Usamos la variante *instruct* de Qwen3, que responde directamente, y además mandamos `think: false`. Lo aprendimos a las malas: `qwen3:4b` es la variante *thinking*, que razona siempre; en la primera prueba real gastó los 500 tokens de salida pensando en inglés y no llegó a usar ninguna herramienta (ver medicion/ollama-pruebas.md). Motivo: en un portátil cada token de razonamiento cuesta segundos, y repartir, verificar o elegir una herramienta son tareas cortas y estructuradas. Pendiente de medir y anotar en medicion/: tiempo y acierto con `think` activado y desactivado, sobre las mismas preguntas.
 - **Temperatura 0 y semilla 42:** respuestas repetibles para que las cifras se puedan reproducir.
 - **Arnés:** bucle propio en Python (`agentes.py`) sobre la API de Ollama, con el cliente MCP oficial. Descartado Claude Code como arnés del producto porque su prompt de sistema es enorme para un modelo de 4B, y descartados frameworks como LangChain porque añaden capas que no sabríamos explicar línea a línea.

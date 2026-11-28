@@ -85,7 +85,7 @@ Arranque documentado en el README: `ollama pull`, entorno virtual, `pip install 
   - Modo **demo** (archivos locales, para el portátil del profesor) y modo **Google** (APIs reales con OAuth; guía en `docs/modo-real-google.md`).
 - **RAG:**
   - Fragmentos de 800 caracteres con 150 de solape, cortando en salto de línea o punto.
-  - Vectores con `nomic-embed-text` (768 dimensiones), guardados en `data/indice/vectores.npy` y `fragmentos.json`. Sin base de datos vectorial: con decenas de fragmentos basta una matriz de NumPy.
+  - Vectores con `nomic-embed-text` (768 dimensiones) al principio y `bge-m3` (1.024) desde el 28-11 (§6 bis), guardados en `data/indice/vectores.npy` y `fragmentos.json`. Sin base de datos vectorial: con 156 fragmentos basta una matriz de NumPy.
   - Similitud del coseno, k = 3.
   - Abstención en tres filtros: umbral, NO_ENCONTRADO y verificador.
 - **Barandillas:**
@@ -126,13 +126,18 @@ Esta es la parte más valiosa para la defensa: **cada decisión salió de un dat
 
 | Qué | Resultado | Archivo |
 |---|---|---|
-| Batería de 20 tareas típicas | **20 de 20** (antes 16 y 19) | `medicion/prueba_casos.json` (+ `prueba_casos_v1.json`) |
-| RAG, solo el buscador | acierto@3 = **1,0** sobre 24 preguntas | `medicion/evaluacion_rag.json` |
-| RAG, sistema completo (final) | cobertura **0,958** (23/24) y abstención correcta **1,0** (6/6) | `medicion/evaluacion_rag_completa.json` |
-| Tokens por sesión (media de las 20) | 6.265 de entrada, 292 de salida, **82 % cacheados**, unos 78 s en CPU | `medicion/tokens_ejecucion.json` y `medicion/tokens.md` |
-| Gestionar un correo completo | 16.850 de entrada, 700 de salida, 86 % cacheados, unos 3 min | `medicion/tokens.md` |
+| Batería de 20 tareas típicas | **19 de 20** con la versión final (antes 16, 19 y 20 con el corpus pequeño) | `medicion/prueba_casos.json` (+ `prueba_casos_v1.json`, `prueba_casos_v2_corpus_pequeno.json`) |
+| RAG, solo el buscador | acierto@3 = **0,86** sobre 50 preguntas y 156 fragmentos (antes 1,0 sobre 24 preguntas y 10 fragmentos) | `medicion/evaluacion_rag.json` |
+| RAG, sistema completo (final) | cobertura **0,88** (44/50) y abstención correcta **1,0** (12/12) | `medicion/evaluacion_rag_completa.json` |
+| Tokens por sesión (media de las 20) | 6.771 de entrada, 338 de salida, **91 % cacheados**, unos 55 s en CPU | `medicion/tokens_ejecucion.json` y `medicion/tokens.md` |
+| Gestionar un correo completo | 19.866 de entrada, 884 de salida, 93 % cacheados, unos 2,5 min | `medicion/tokens.md` |
 
-El único fallo del RAG final («¿Cada cuánto hay que cambiar los filtros del robot?»): el verificador fue **demasiado literal**. El texto dice "filtros HEPA" dentro del apartado del robot R3. Es un error por prudencia, no una invención. Mejora para el roadmap: que el verificador acepte paráfrasis.
+### 6 bis. Ampliación del RAG (28-11-2026)
+1. **El problema:** con 5 políticas cortas (10 fragmentos), traer 3 era traer un tercio del corpus: el 1,0 no demostraba nada. Añadimos el texto oficial de la ley de consumidores (BOE: entrega, desistimiento, garantías) y 32 preguntas nuevas (62 en total, 12 sin respuesta).
+2. **Primera medida honesta:** acierto@3 = **0,60**. La ley desplazaba a las políticas y `nomic-embed-text`, entrenado sobre todo en inglés, confundía términos concretos.
+3. **Experimento sin tocar la app** (`medicion/experimento_rag/`): troceo por apartados + búsqueda híbrida (vectores + BM25 con RRF) → **0,72**; con `bge-m3`, multilingüe → **0,86**. Con `bge-m3` el umbral de 0,50 descarta 9 de 12 preguntas sin respuesta.
+4. **Lo que rompió la batería y cómo lo arreglamos:** 17/20. Dos casos omitían el importe de 5,95 € y uno razonó mal la agenda (dijo que las 10:00 chocaban con una reunión de 9:00 a 9:45). Retocar las instrucciones del investigador empeoró otros casos (un ejemplo inventado hizo que se abstuviera en dos dudas buenas; otra frase le hizo inventar que «Baleares incluye Tenerife»). Lo arreglamos con **reglas de código**, que solo actúan ante el fallo: comprobar el hueco, proponer el evento con la herramienta y señalar un importe omitido. Resultado: **19/20**; el que queda (el borrador no menciona el plazo de 14 días) lo aceptamos para no sobreajustar.
+5. **Lección:** con un modelo pequeño, cada cambio en sus instrucciones mueve casos que iban bien; las reglas de proceso y la medición después de cada cambio son lo que da estabilidad.
 
 **Para qué sirven las 20 tareas:**
 1. Son el examen de la app antes de que la vea el profesor.
@@ -192,7 +197,7 @@ La mezcla de tareas de una tienda real es una **[ESTIMACIÓN]**.
 | **Modelo financiero como script** (`finanzas/modelo_financiero.py` + `supuestos.json`) | Si una cifra no se puede reproducir, se suspende: el script lee los tokens medidos y regenera todo. Resultado: margen 89 %, inversión 90.186 €, recuperación en el mes 30, ROI 1,09 |
 | memoria.pdf (10 páginas) y slides.pdf (15) | Entregables del enunciado |
 
-**Lo que aprendimos del modelo financiero:** el coste del modelo es solo el 2,7 % del precio. Una subida del 50 % del servidor apenas mueve el ROI (1,09 → 0,93); lo que lo rompe es el precio y el coste de captar tiendas. Por eso el roadmap empieza midiendo eso.
+**Lo que aprendimos del modelo financiero:** el coste del modelo es solo el 2,1 % del precio. Una subida del 50 % del servidor apenas mueve el ROI (1,15 → 1,01); lo que lo rompe es el precio y el coste de captar tiendas. Por eso el roadmap empieza midiendo eso.
 
 ---
 
@@ -201,7 +206,7 @@ La mezcla de tareas de una tienda real es una **[ESTIMACIÓN]**.
 - [x] Subido a GitHub (privado): https://github.com/iriagarciamarquez/atiendeia. Revisado antes de subir: 59 archivos, sin secretos.
 - [ ] Modo Google real con evidencias (`docs/modo-real-google.md`).
 - [ ] Mover `proyecto-deep` fuera de `claude-course-iria`: el `CLAUDE.md` de la carpeta padre (otro curso) se carga si se abre Claude Code dentro.
-- [ ] Tokens de construcción, leídos del registro de uso de la herramienta de desarrollo, no estimados.
+- [x] Tokens de construcción, leídos del registro de uso de la herramienta de desarrollo (≈ 38 €, `medicion/tokens.md`).
 - [x] Número de empresas por tamaño (DIRCE 2025) para TAM, SAM y SOM (comprobar el desglose en INEbase).
-- [x] Modelo financiero, `memoria.pdf` y `slides.pdf`. Falta el coste de construcción leído del usage.
+- [x] Modelo financiero, `memoria.pdf` y `slides.pdf`, regenerados con las mediciones del 28-11.
 - [ ] Ensayar el pitch (15 min) y la defensa (`defensa/preguntas.md`) sin ordenador, rotando quién responde.
