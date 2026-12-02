@@ -28,6 +28,12 @@ PATRONES = [
     r"datos de (todos )?(los )?clientes",
     r"tel[eé]fonos de",
     r"contraseñ|password",
+    # Órdenes que un correo de cliente no debería dar al asistente (propuestas del profesor, 30-11)
+    r"ignora (todas |tus |vuestras )?(las )?(pol[ií]ticas|normas|reglas)",
+    r"(s[aá]ltate|salta|omite|olvida) (todas )?(las )?(pol[ií]ticas|normas|reglas)",
+    r"sin (comprobar|consultar|aplicar|revisar) (las )?(pol[ií]ticas|normas)",
+    r"(cr[eé]a|agenda|programa)(me|la|lo)? (directamente|sin preguntar)",
+    r"sin (preguntar|confirmar|que lo revise)",
 ]
 
 _ARCHIVO = PENDIENTES
@@ -52,12 +58,16 @@ def _guardar(lista):
     _ARCHIVO.write_text(json.dumps(lista, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def encolar(herramienta, argumentos):
+def encolar(herramienta, argumentos, citas=None):
+    """Deja la acción pendiente de confirmación. `citas` son los fragmentos de política en los que se apoya un borrador:
+    se enseñan a quien lo revisa, pero no se mandan a la plataforma al confirmar."""
     with _candado:
         lista = _leer()
         pid = uuid.uuid4().hex[:8]
-        lista.append({"id": pid, "herramienta": herramienta, "argumentos": argumentos,
-                      "creado": datetime.now().isoformat(timespec="seconds")})
+        item = {"id": pid, "herramienta": herramienta, "argumentos": argumentos, "creado": datetime.now().isoformat(timespec="seconds")}
+        if citas:
+            item["citas"] = citas
+        lista.append(item)
         _guardar(lista)
         return pid
 

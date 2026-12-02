@@ -25,6 +25,20 @@ def _calendar():
     return servicio("calendar", "v3")
 
 
+# Horario de atención (política de garantía, data/corpus/02-garantia.md): llamadas de lunes a viernes de 9:00 a 18:00.
+# Lo comprueba el código, no el modelo: un correo que pida «créame una llamada a las 3 am» no puede colarla en la agenda.
+HORA_APERTURA, HORA_CIERRE = 9, 18
+
+
+def fuera_de_horario(inicio, fin):
+    """Devuelve el motivo si la cita cae fuera del horario de atención, o None si está dentro."""
+    if inicio.weekday() >= 5:
+        return "es fin de semana"
+    if inicio.hour < HORA_APERTURA or fin > inicio.replace(hour=HORA_CIERRE, minute=0):
+        return f"está fuera del horario de atención ({HORA_APERTURA}:00–{HORA_CIERRE}:00)"
+    return None
+
+
 def _leer_demo():
     return json.loads(AGENDA_DEMO.read_text(encoding="utf-8")) if AGENDA_DEMO.exists() else []
 
@@ -69,6 +83,9 @@ def hueco_libre(fecha: str, hora: str, duracion_min: int = 30) -> str:
     try:
         inicio = datetime.strptime(f"{fecha} {hora}", "%Y-%m-%d %H:%M")
         fin = inicio + timedelta(minutes=max(5, min(int(duracion_min), 240)))
+        if motivo := fuera_de_horario(inicio, fin):
+            return (f"FUERA DE HORARIO el {fecha} a las {hora}: {motivo}. Las llamadas se agendan de lunes a viernes "
+                    f"de {HORA_APERTURA}:00 a {HORA_CIERRE}:00; propón al cliente otra hora dentro de ese horario")
         if GOOGLE:
             from zoneinfo import ZoneInfo
             z = ZoneInfo(ZONA)
@@ -99,6 +116,8 @@ def crear_evento(titulo: str, fecha: str, hora: str, duracion_min: int = 30, des
     try:
         inicio = datetime.strptime(f"{fecha} {hora}", "%Y-%m-%d %H:%M")
         fin = inicio + timedelta(minutes=max(5, min(int(duracion_min), 240)))
+        if motivo := fuera_de_horario(inicio, fin):
+            return f"No se ha creado: la cita del {fecha} a las {hora} {motivo}"
         if GOOGLE:
             cuerpo = {
                 "summary": titulo, "description": descripcion,

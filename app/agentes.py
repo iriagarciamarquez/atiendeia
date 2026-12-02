@@ -355,6 +355,7 @@ async def ejecutar(accion, contexto, plataformas, traza):
     mensajes = [{"role": "system", "content": _sistema_ejecutor()}, {"role": "user", "content": peticion}]
     evidencias = [f"Petición del equipo: {accion}"] + ([f"Política verificada: {contexto}"] if contexto else [])
     rechazos = 0
+    citas = []  # fragmentos de política citados en esta sesión (se enseñan junto al borrador)
     recordado = False
     recordado_hueco = False
     recordado_evento = False
@@ -412,6 +413,13 @@ async def ejecutar(accion, contexto, plataformas, traza):
                 resultado = r["respuesta"]
                 if not r["abstencion"]:
                     evidencias.append(f"Política verificada ({args.get('pregunta', '')}): {resultado}")
+                    # Fragmentos citados ([n] en la respuesta): viajan con el borrador para que quien lo revisa compruebe la política
+                    for n in sorted({int(x) for x in re.findall(r"\[(\d+)\]", resultado)}):
+                        if 1 <= n <= len(r["fuentes"]):
+                            f = r["fuentes"][n - 1]
+                            cita = {"doc": f["doc"], "texto": f["texto"]}
+                            if cita not in citas:
+                                citas.append(cita)
                 paso.update(permiso="lectura (documentación local)", estado="abstención" if r["abstencion"] else "ejecutada")
             elif nombre not in plataformas.herramientas:
                 resultado = f"La herramienta {nombre} no existe."
@@ -468,7 +476,7 @@ async def ejecutar(accion, contexto, plataformas, traza):
                                            "servidor": "calendario", "permiso": "lectura · regla de proceso", "estado": "ejecutada", "resultado": hueco[:300]})
                 if nombre == "crear_borrador" and rechazos >= MAX_RECHAZOS_BORRADOR:
                     args = {**args, "aviso_revision": "El verificador rechazó las versiones anteriores: revisa los datos antes de confirmar."}
-                pid = encolar(nombre, args)
+                pid = encolar(nombre, args, citas if nombre == "crear_borrador" else None)
                 resultado = f"Acción propuesta y pendiente de confirmación de la persona (id {pid}). Todavía no se ha hecho."
                 paso.update(permiso="escritura · requiere confirmación", estado="pendiente", pendiente_id=pid)
             else:
@@ -489,6 +497,19 @@ async def ejecutar(accion, contexto, plataformas, traza):
             traza["pasos"].append(paso)
             mensajes.append({"role": "tool", "tool_name": nombre, "content": resultado})
 
+    # Se acabaron los pasos y las reglas o el verificador rechazaron todos los borradores: en vez de quedarse sin nada,
+    # la persona recibe el último intento con un aviso de por qué se rechazó (como al llegar a MAX_RECHAZOS_BORRADOR).
+    # El 02-12, con Gmail real, la sesión gastó los 10 pasos y el equipo se quedó sin borrador que revisar.
+    intentos = [p for p in traza["pasos"] if p["herramienta"] == "crear_borrador" and p.get("estado") == "rechazada"]
+    if intentos and not any(p["herramienta"] == "crear_borrador" and p.get("estado") == "pendiente" for p in traza["pasos"]):
+        ultimo = intentos[-1]
+        motivos = " · ".join(ultimo.get("problemas", [])) or "no superó las comprobaciones"
+        args = {**ultimo["argumentos"], "aviso_revision": f"Último intento del agente, rechazado por: {motivos}. Revísalo y corrígelo antes de confirmar."}
+        pid = encolar("crear_borrador", args, citas)
+        traza["pasos"].append({"agente": "sistema", "herramienta": "crear_borrador", "argumentos": ultimo["argumentos"], "servidor": "gmail",
+                               "permiso": "escritura · requiere confirmación", "estado": "pendiente", "pendiente_id": pid,
+                               "problemas": ["se acabaron los pasos: se propone el último intento, con aviso para revisarlo"],
+                               "resultado": "Último borrador propuesto con aviso de revisión. Todavía no se ha hecho."})
     pendientes = [p["herramienta"] for p in traza["pasos"] if p.get("estado") == "pendiente"]
     if pendientes:
         return ("He preparado el caso y queda pendiente de tu confirmación: " + ", ".join(pendientes)

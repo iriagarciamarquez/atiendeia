@@ -48,7 +48,7 @@ Esto es lo que hace cualquier empresa que conecta un software a las cuentas de G
    - **Comenzar / Get started**: nombre de la app `AtiendeIA`, correo de asistencia: el de la tienda → Siguiente.
    - **Público / Audience**: elige **Externo / External** → Siguiente.
    - Información de contacto: el correo de la tienda → Siguiente → acepta → **Crear**.
-   - Ve a **Público / Audience** → **Usuarios de prueba / Test users** → **Add users** → añade el correo de la tienda → Guardar.
+   - Ve a **Público / Audience** → **Usuarios de prueba / Test users** → **Add users** → añade el correo de la tienda, los vuestros y el del profesor → Guardar. Así cualquiera de ellos puede autorizar la app con su propia sesión: **nunca se comparte una contraseña**. Dejad la app en modo *testing* (no hace falta pasar la verificación de Google).
 5. **Crea las credenciales.** En el menú de Google Auth Platform, ve a **Clientes / Clients** → **Crear cliente / Create client**:
    - Tipo de aplicación: **App de escritorio / Desktop app**. Nombre: `AtiendeIA local` → **Crear**.
    - Pulsa **Descargar JSON**.

@@ -202,6 +202,9 @@ tr.total td { font-weight:700; border-bottom:0; }
 .campos { padding:10px 14px; display:grid; grid-template-columns:auto 1fr; gap:5px 14px; font-size:13px; margin:0; }
 .campos dt { color:var(--tenue); } .campos dd { margin:0; word-break:break-word; }
 .correo { margin:0 14px 12px; border-radius:8px; background:var(--papel-correo); color:var(--tinta-correo); padding:12px 14px; font-size:13px; line-height:1.55; white-space:pre-wrap; max-height:240px; overflow:auto; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+.citas { margin:0 14px 12px; border:1px solid var(--acento-borde); background:var(--acento-claro); border-radius:8px; padding:8px 12px; font-size:12.5px; }
+.citas summary { cursor:pointer; font-weight:600; color:var(--acento); }
+.cita-frag { margin-top:8px; line-height:1.5; color:var(--suave); } .cita-frag b { color:var(--tinta); font-family:var(--mono); font-size:11.5px; display:block; }
 .aviso-rev { margin:0 14px 12px; font-size:12px; color:var(--aviso); background:var(--aviso-claro); border:1px solid var(--aviso-borde); padding:7px 10px; border-radius:6px; }
 .marca-ia { font-size:11.5px; color:var(--tenue); padding:0 14px 12px; line-height:1.45; }
 .pend .botones { display:flex; gap:8px; padding:12px 14px; border-top:1px solid var(--linea); }
@@ -461,6 +464,13 @@ async function cargarPendientes() {
     for (const [k, v] of Object.entries(a)) dl.append(el("dt", null, CAMPOS[k] || k.replace("_", " ")), el("dd", null, String(v)));
     div.append(dl);
     if (cuerpo) div.append(el("div", "correo", cuerpo));
+    if (item.citas && item.citas.length) {
+      // Los fragmentos de política que citó el investigador: quien revisa comprueba el borrador sin buscar nada
+      const c = el("details", "citas"); c.open = true;
+      c.append(el("summary", null, `Políticas en las que se basa (${item.citas.length})`));
+      item.citas.forEach((x, i) => { const f = el("div", "cita-frag"); f.append(el("b", null, `[${i + 1}] ${x.doc}`), el("div", null, x.texto + "…")); c.append(f); });
+      div.append(c);
+    }
     if (item.herramienta === "crear_borrador") div.append(el("div", "marca-ia", "Borrador marcado como generado por IA (AI Act art. 50.2)."));
     if (aviso) div.append(el("div", "aviso-rev", aviso));
     const botones = el("div", "botones");

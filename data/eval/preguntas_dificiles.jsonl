@@ -1,0 +1,17 @@
+{"grupo": "reformulada", "pregunta": "Me llegó la batidora y no me mola nada, ¿la puedo mandar de vuelta?", "esperado": "14 días naturales"}
+{"grupo": "reformulada", "pregunta": "Si devuelvo algo, ¿me dais la pasta en la tarjeta o en un vale?", "esperado": "mismo medio de pago"}
+{"grupo": "reformulada", "pregunta": "La cafetera dejó de ir a los ocho meses, ¿me toca pagar el arreglo?", "esperado": "sin coste para ti"}
+{"grupo": "reformulada", "pregunta": "Hace diez días que salió mi paquete y ni rastro, ¿qué hacéis vosotros?", "esperado": "abrimos una incidencia con el transportista"}
+{"grupo": "reformulada", "pregunta": "¿Puedo pagar en efectivo cuando me traigan el paquete?", "esperado": "no aceptamos contra reembolso"}
+{"grupo": "reformulada", "pregunta": "¿Cada cuánto le tengo que pasar el antical a la cafetera?", "esperado": "descalcificarla cada 2 meses"}
+{"grupo": "mezcla", "pregunta": "Un cliente de Mallorca quiere comprar la freidora y, si no le gusta, devolverla: ¿cuánto tarda en llegarle y cuánto le cuesta devolverla?", "esperado_todos": ["de 3 a 5 días laborables", "5,95 €"]}
+{"grupo": "mezcla", "pregunta": "Compré la batidora de 69,90 €: ¿pagué gastos de envío? Y si la devuelvo porque me arrepiento, ¿quién paga la vuelta?", "esperado_todos": ["gratuito en pedidos a partir de 49 €", "corren a cargo del cliente"]}
+{"grupo": "mezcla", "pregunta": "El robot llegó con la caja abollada y además no funciona: ¿qué tengo que hacer y me cuesta algo devolverlo?", "esperado_todos": ["indícalo al transportista en el momento de la entrega", "la devolución es gratuita"]}
+{"grupo": "mezcla", "pregunta": "Veo dos cargos del mismo pedido y además quiero devolverlo: ¿qué pasa con el cargo doble y en cuánto me devolvéis el dinero?", "esperado_todos": ["preautorización", "máximo de 14 días naturales desde que nos comunicas"]}
+{"grupo": "mezcla", "pregunta": "Si la reparación en garantía tarda más de un mes, ¿puedo pedir que me devolváis el dinero?", "esperado_todos": ["máximo de 30 días desde la recogida", "rebaja del precio o la devolución del dinero"]}
+{"grupo": "casi", "pregunta": "¿Cuánto tarda un envío a Portugal?", "esperado": ""}
+{"grupo": "casi", "pregunta": "¿Cuánto cuestan los filtros de la cafetera?", "esperado": ""}
+{"grupo": "casi", "pregunta": "¿Hacéis entregas en el mismo día en Madrid?", "esperado": ""}
+{"grupo": "casi", "pregunta": "¿Cuánto pesa el robot aspirador R3?", "esperado": ""}
+{"grupo": "casi", "pregunta": "¿Cuánto cuesta reparar la freidora si ya no está en garantía?", "esperado": ""}
+{"grupo": "casi", "pregunta": "¿Puedo cambiar la freidora por la batidora en vez de devolverla?", "esperado": ""}
