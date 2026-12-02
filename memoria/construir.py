@@ -31,6 +31,14 @@ strong { font-weight: 650; }
 .portada-nota { font-size: 9pt; color: var(--suave); }
 h2#0-declaracion-de-trazabilidad-del-uso-de-ia { margin-top: 4mm; }
 h2#3-arquitectura, h2#6-modelo-financiero { break-before: page; }
+.capturas { display: grid; grid-template-columns: 52mm 1fr 1fr; gap: 3mm 4mm; align-items: start; }
+.capturas figure { margin: 0; break-inside: avoid; }
+.capturas img { margin: 0 0 1mm; border: 1px solid var(--linea); border-radius: 1.5mm; width: 100%; height: auto; }
+.capturas .alta { grid-row: span 2; }
+.capturas .dos { grid-column: span 2; }
+.capturas .ancha { grid-column: 1 / -1; } .capturas .ancha img { width: auto; max-height: 74mm; margin: 0 auto 1mm; }
+.capturas figcaption { font-size: 8.2pt; color: var(--suave); line-height: 1.28; }
+h2#anexo-c-capturas-de-la-app-para-revisar-a-mano { break-before: page; }
 """
 
 

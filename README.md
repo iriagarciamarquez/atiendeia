@@ -4,6 +4,16 @@ Práctica final · Deep Learning para Business Analytics · ICADE (Comillas) · 
 Grupo: Alejandra Aldrey, Clara Galván, Iria Garcia y Elena Garcia
 Repositorio (privado): https://github.com/iriagarciamarquez/atiendeia
 
+## Entrega
+
+| Pieza | Archivo |
+|---|---|
+| README (este archivo) | `README.md` |
+| Memoria (plan de negocio, 12 páginas) | `memoria.pdf` (fuente: `memoria/memoria.md` → `python memoria/construir.py`) |
+| Anexo de capturas para revisar a mano | `anexo-capturas.pdf` (Anexo C de la memoria) |
+| Slides del pitch (15 min, 17 diapositivas) | `slides.pdf` (fuente: `pitch/slides.html`; guion en `pitch/guion-slides.md`) |
+| Código | este repositorio en zip (`git archive --format=zip HEAD -o atiendeia-codigo.zip`): no incluye `.env` ni `secretos/` |
+
 ## El problema y de quién es
 El equipo de atención al cliente de una tienda online pequeña o mediana (de 1 a 5 personas atendiendo) pasa gran parte del día contestando correos repetitivos: dónde está mi pedido, cómo devuelvo esto, si la avería entra en garantía, dónde está mi factura. Para cada correo tiene que abrir el pedido en una hoja de cálculo, buscar la política aplicable, registrar la incidencia y redactar la respuesta.
 
@@ -87,7 +97,7 @@ Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con da
 | `python ../pruebas/prueba_arranque.py` | Prueba de arranque con Ollama simulado (la misma que ejecuta GitHub Actions) |
 | `python autorizar.py` | Solo modo Google: autoriza la app en la cuenta (una vez; antes `pip install -r requirements-google.txt`) |
 
-Plan de negocio (desde la raíz, con `pip install -r finanzas/requirements.txt`): `python finanzas/modelo_financiero.py` regenera todas las cifras financieras y `python memoria/construir.py` la memoria en HTML (imprimir a PDF). Entregables: **`memoria.pdf`** y **`slides.pdf`** en la raíz.
+Plan de negocio (desde la raíz, con `pip install -r finanzas/requirements.txt`): `python finanzas/modelo_financiero.py` regenera todas las cifras financieras y `python memoria/construir.py` la memoria en HTML (imprimir a PDF). Entregables: **`memoria.pdf`** (12 páginas), **`anexo-capturas.pdf`** (capturas de la app: políticas citadas en el borrador, traza, Gmail real y correo trampa) y **`slides.pdf`** en la raíz.
 
 ## Arquitectura (detalle en docs/guia-tecnica.md)
 ```
