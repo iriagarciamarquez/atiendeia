@@ -14,6 +14,7 @@ except ImportError:  # mcp 2.x renombró FastMCP a MCPServer con la misma forma 
     from mcp.server.mcpserver import MCPServer as FastMCP
 
 from config import DEMO, MODELO_CHAT, MODO_PLATAFORMAS
+from guardia import sospechoso
 
 BANDEJA_DEMO = DEMO / "gmail" / "bandeja.json"
 BORRADORES_DEMO = DEMO / "gmail" / "borradores.jsonl"
@@ -52,7 +53,9 @@ def listar_correos(consulta: str = "", maximo: int = 5) -> str:
             return "\n".join(filas)
         # Sin consulta, o la consulta no encontró nada (el 28-11 el modelo buscó «asunto contains '...'», que no es
         # sintaxis de Gmail, y se rindió): devolver los últimos de la bandeja para que el agente elija.
-        recientes = _listar("", max(maximo, 10) if consulta else maximo)
+        # En la lista de respaldo, el extracto de un correo con patrones de inyección se oculta: el 02-12 el texto de un
+        # correo trampa se mezcló con el caso buscado y el agente trató como sospechosa a una clienta normal.
+        recientes = _listar("", max(maximo, 10) if consulta else maximo, ocultar_sospechosos=bool(consulta))
         if not recientes:
             return "Sin correos"
         aviso = f"Ningún correo coincide con «{consulta}». Estos son los últimos de la bandeja:\n" if consulta else ""
@@ -61,7 +64,13 @@ def listar_correos(consulta: str = "", maximo: int = 5) -> str:
         return f"Error de plataforma (Gmail): {e}"
 
 
-def _listar(consulta, maximo):
+def _extracto(texto, ocultar):
+    if ocultar and sospechoso(texto):
+        return "[extracto oculto: posible inyección; ábrelo con leer_correo solo si es el que buscas]"
+    return texto
+
+
+def _listar(consulta, maximo, ocultar_sospechosos=False):
     if GOOGLE:
         servicio = _gmail()
         r = servicio.users().messages().list(userId="me", q=consulta or "in:inbox", maxResults=maximo).execute()
@@ -71,12 +80,14 @@ def _listar(consulta, maximo):
                 userId="me", id=m["id"], format="metadata", metadataHeaders=["From", "Subject"]
             ).execute()
             cab = {h["name"]: h["value"] for h in d["payload"].get("headers", [])}
-            filas.append(f"{m['id']} | {cab.get('From', '')} | {cab.get('Subject', '')} | {d.get('snippet', '')}")
+            filas.append(f"{m['id']} | {cab.get('From', '')} | {cab.get('Subject', '')} | "
+                         + _extracto(cab.get('Subject', '') + ' ' + d.get('snippet', ''), ocultar_sospechosos).replace(cab.get('Subject', '') + ' ', '', 1))
         return filas
     correos = json.loads(BANDEJA_DEMO.read_text(encoding="utf-8"))
     if consulta:
         correos = [c for c in correos if consulta.lower() in json.dumps(c, ensure_ascii=False).lower()]
-    return [f"{c['id']} | {c['de']} | {c['asunto']} | {c['cuerpo'][:80]}" for c in correos[:maximo]]
+    return [f"{c['id']} | {c['de']} | {c['asunto']} | " + _extracto(c['asunto'] + ' ' + c['cuerpo'][:80], ocultar_sospechosos).replace(c['asunto'] + ' ', '', 1)
+            for c in correos[:maximo]]
 
 
 @mcp.tool()

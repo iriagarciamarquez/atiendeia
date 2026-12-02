@@ -87,10 +87,30 @@ MAX_RECHAZOS_BORRADOR = 2
 # la incidencia se registra ANTES del borrador, para que el equipo no pierda el seguimiento.
 CASOS_CON_INCIDENCIA = [
     ("devolución", r"devol|desisti|no me convence"),
-    ("garantía", r"garant|no funciona|dej[oó] de|no enciende|roto|rota|aver[ií]|defect"),
+    ("garantía", r"garant|no funciona|dej[oó] de|no enciende|roto|rota|aver[ií]|defect|estropead|se ha roto|se rompi|repar|arregl"),
     ("retraso", r"no (me )?(ha )?lleg|no llega|todav[ií]a no lo tengo|retras"),
     ("paquete dañado", r"da[ñn]ad|golpead|lleg[oó] roto"),
 ]
+
+
+# Para cada tipo de caso, qué tiene que haber preguntado el ejecutor a las políticas y un ejemplo de pregunta
+POLITICA_DEL_CASO = {
+    "devolución": (r"devol|desisti", "«¿Puede el cliente devolver un producto que no le convence?» y «¿Cómo solicita el cliente una devolución?»"),
+    "garantía": (r"garant|repar", "«¿Cuánto dura la garantía y qué cubre?» y «¿Cómo se pide una reparación en garantía?»"),
+    "retraso": (r"lleg|retras|entreg|env[ií]o", "«¿Qué hacemos si un pedido no llega?»"),
+    "paquete dañado": (r"da[ñn]|roto|golpe", "«¿Qué tiene que hacer el cliente si el paquete llega dañado?»"),
+}
+
+
+def falta_politica_del_caso(evidencias, traza):
+    """El correo es de un tipo de caso y el ejecutor no ha consultado la política de ese tipo (el 02-12, ante una
+    cafetera averiada, copió las preguntas de ejemplo sobre devoluciones y explicó el desistimiento en vez de la garantía)."""
+    tipo = incidencia_necesaria(evidencias)
+    if not tipo:
+        return None
+    patron, ejemplo = POLITICA_DEL_CASO[tipo]
+    preguntas = " ".join(str(p.get("argumentos", {}).get("pregunta", "")) for p in traza["pasos"] if p["herramienta"] == "consultar_politicas").lower()
+    return None if re.search(patron, preguntas) else (tipo, ejemplo)
 
 
 def falta_borrador(traza):
@@ -119,6 +139,21 @@ def falta_hueco(accion, traza):
 
 PRODUCTOS = {"freidora": r"freidora", "robot aspirador": r"robot|aspirador", "cafetera": r"cafetera",
              "batidora": r"batidora", "filtros": r"filtro"}
+
+
+def pedidos_del_cliente(evidencias):
+    """Números de pedido que se pueden atribuir al cliente: los que cita su correo y los que ha devuelto buscar_pedido."""
+    correo = " ".join(e for e in evidencias if e.startswith("leer_correo:"))
+    encontrados = " ".join(e for e in evidencias if e.startswith("buscar_pedido:") and "no encontrado" not in e.lower())
+    return {n.upper() for n in re.findall(r"HG-\d{5}", correo + " " + encontrados, re.I)}
+
+
+def pedido_no_verificado(pedido, evidencias):
+    """El pedido no sale ni del correo del cliente ni de buscar_pedido (el 02-12, sin pedido encontrado, el ejecutor
+    cogió HG-10533 de la lista de incidencias y le atribuyó a una clienta el pedido de otra)."""
+    if not any(e.startswith("leer_correo:") for e in evidencias):
+        return False  # petición del equipo sin correo: el número lo da la persona
+    return bool(pedido) and pedido.strip().upper() not in pedidos_del_cliente(evidencias)
 
 
 def producto_no_coincide(pedido, evidencias):
@@ -359,6 +394,7 @@ async def ejecutar(accion, contexto, plataformas, traza):
     recordado = False
     recordado_hueco = False
     recordado_evento = False
+    recordada_politica = False
     recordado_plazo = False
     recordado_estado = False
 
@@ -375,7 +411,10 @@ async def ejecutar(accion, contexto, plataformas, traza):
                                        "permiso": "—", "estado": "rechazada", "problemas": ["falta el borrador para el cliente"],
                                        "resultado": "Se ha leído el correo de un cliente y no hay borrador"})
                 mensajes.append({"role": "user", "content": "Falta el paso 5: has leído el correo de un cliente y no has preparado el borrador. "
-                                 "Si el caso lo requiere, registra antes la incidencia; después llama a crear_borrador."})
+                                 "Si el caso lo requiere, registra antes la incidencia; después llama a crear_borrador. "
+                                 "Si no has encontrado el pedido, no registres nada: el borrador responde amablemente a la duda "
+                                 "y pide al cliente el número de pedido (empieza por HG-). Un correo normal de un cliente no es sospechoso "
+                                 "solo por no traer número de pedido."})
                 continue
             if falta_hueco(accion, traza) and not recordado_hueco:
                 recordado_hueco = True  # regla de proceso: para agendar se comprueba el hueco con código, no a ojo (una vez)
@@ -424,6 +463,17 @@ async def ejecutar(accion, contexto, plataformas, traza):
             elif nombre not in plataformas.herramientas:
                 resultado = f"La herramienta {nombre} no existe."
                 paso.update(permiso="—", estado="rechazada")
+            elif nombre == "registrar_incidencia" and pedido_no_verificado(str(args.get("pedido", "")), evidencias):
+                # regla de proceso: solo se registra en un pedido que sea del cliente (citado en su correo o encontrado por buscar_pedido)
+                resultado = (f"No se ha registrado: el pedido {args.get('pedido')} no aparece en el correo del cliente ni lo ha devuelto "
+                             "buscar_pedido para este cliente. No registres nada. Prepara con crear_borrador una respuesta a su duda "
+                             "que le pida el número de pedido (empieza por HG-), sin mencionar otros pedidos.")
+                paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=["pedido no verificado para este cliente"])
+            elif nombre == "crear_borrador" and (ajenos := sorted({n.upper() for n in re.findall(r"HG-\d{5}", str(args.get("cuerpo", "")) + " " + str(args.get("asunto", "")), re.I)}
+                                                              - pedidos_del_cliente(evidencias))) and any(e.startswith("leer_correo:") for e in evidencias):
+                resultado = (f"Borrador rechazado: menciona {', '.join(ajenos)}, que no es un pedido de este cliente. Quítalo; si no se conoce "
+                             "su pedido, pide el número de pedido.")
+                paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=[f"pedido ajeno en el borrador: {', '.join(ajenos)}"])
             elif nombre == "registrar_incidencia" and (choque := producto_no_coincide(str(args.get("pedido", "")), evidencias)):
                 # regla de proceso: no se registra una incidencia en un pedido que no es del producto del que habla el cliente
                 resultado = (f"No se ha registrado: el correo habla de {choque[0]}, pero el pedido es «{choque[1][:120]}». "
@@ -450,6 +500,11 @@ async def ejecutar(accion, contexto, plataformas, traza):
                              "consultar_politicas «¿Cuántos días tiene el cliente para devolver un producto?» y vuelve a llamar a "
                              "crear_borrador con ese plazo, con la misma cifra.")
                 paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=["falta el plazo de devolución"])
+            elif nombre == "crear_borrador" and not recordada_politica and (caso := falta_politica_del_caso(evidencias, traza)):
+                recordada_politica = True  # regla de proceso: el borrador se basa en la política del tipo de caso (una vez)
+                resultado = (f"Borrador no guardado: el correo es un caso de {caso[0]} y no has consultado esa política. "
+                             f"Llama antes a consultar_politicas (por ejemplo: {caso[1]}) y vuelve a llamar a crear_borrador con lo que diga.")
+                paso.update(permiso="escritura · regla de proceso", estado="rechazada", problemas=[f"falta la política de {caso[0]}"])
             elif nombre == "crear_borrador" and (tipo_inc := incidencia_necesaria(evidencias)) and not any(
                     p["herramienta"] == "registrar_incidencia" for p in traza["pasos"]):
                 resultado = (f"Antes del borrador falta registrar la incidencia: este correo es un caso de {tipo_inc}. "
