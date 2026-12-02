@@ -101,7 +101,8 @@ def falta_borrador(traza):
     return not any(p["herramienta"] == "crear_borrador" and p.get("estado") == "pendiente" for p in traza["pasos"])
 
 
-PIDE_AGENDAR = re.compile(r"ag[eé]nd(?:ar|alo|ala|ame|adle)|\bag[eé]nda (?:una|un)\b|\bcita\b|llam(?:emos|ar|adle|arle|arla)\b|reuni[oó]n con", re.I)
+PIDE_AGENDAR = re.compile(r"ag[eé]nd(?:ar|alo|ala|ame|adle)|\bag[eé]nda (?:una|un)\b|\bcita\b|llam(?:emos|ar|adle|arle|arla)\b|reuni[oó]n con"
+                          r"|progr[aá]m(?:a|ala|alo|ar|arla|arlo|adla|adle)\b", re.I)  # «prográmala»: el 02-12 escribió el evento en vez de proponerlo
 
 
 def falta_evento(accion, traza):

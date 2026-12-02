@@ -68,33 +68,7 @@ Si algo falla al arrancar:
 ### Cómo sabemos que arranca en cualquier ordenador
 `pruebas/prueba_arranque.py` arranca la app entera con un **Ollama simulado** (`pruebas/ollama_falso.py`, respuestas fijas, sin descargar modelos): instalación, las tres plataformas MCP, el índice, el servidor con el puerto ocupado, el análisis y una petición de cada tipo a los agentes. GitHub Actions la ejecuta en **Windows, macOS y Linux con Python 3.10 a 3.14** (`.github/workflows/arranque.yml`, pestaña «Actions» del repositorio). Comprueba que arranca, no la calidad de las respuestas: esa se mide con el Ollama real (`medicion/`).
 
-Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con datos ficticios en `data/demo/`, para que funcione en cualquier portátil sin cuentas ni contraseñas. Para las plataformas reales de Google, ver «Cambiar de modo» y «Modo Google».
-
-## Cambiar de modo: demo ↔ Google
-
-La app tiene dos modos para las tres plataformas (Gmail, Sheets y Calendar). Los agentes, el RAG y las barandillas son los mismos en los dos; solo cambia de dónde se leen y dónde se escriben los datos.
-
-| Modo | De dónde salen los datos | Qué hace falta |
-|---|---|---|
-| **demo** | Archivos ficticios de `data/demo/` (5 correos, 34 pedidos, 11 incidencias, agenda) | Nada |
-| **google** | La cuenta de Gmail del proyecto, su hoja de Google Sheets y su Google Calendar | Autorizar el ordenador una vez (pasos en «Modo Google») |
-
-**Qué modo se usa.** Lo decide `MODO_PLATAFORMAS` en `app/.env` (o una variable de entorno con ese nombre). Valores: `demo`, `google` o `auto`. **Si no se indica nada, es `auto`:** usa Google si el ordenador está autorizado (existe `secretos/token.json`, que nunca se sube a GitHub) y demo si no. Por eso, en un ordenador recién descargado de GitHub, la app arranca siempre en demo.
-
-**Cómo saber en qué modo está:** arriba en la web pone «plataformas: demo» o «plataformas: google», y `python probar.py` lo escribe en la primera línea.
-
-**Pasar a Google** (después de autorizar, ver «Modo Google»), desde `app/`:
-1. Con `auto` no hay que hacer nada más: al haber `secretos/token.json`, arranca en Google. Para fijarlo, en `app/.env` poner `MODO_PLATAFORMAS=google`.
-2. Parar la app (Ctrl+C) y volver a arrancarla: `python servidor.py`. El modo se lee al arrancar.
-
-**Volver a demo:**
-- **Para siempre:** en `app/.env` poner `MODO_PLATAFORMAS=demo`, parar y volver a arrancar.
-- **Solo esta vez, sin tocar archivos:**
-  - Windows (PowerShell): `$env:MODO_PLATAFORMAS="demo"` y después `python servidor.py`. Al cerrar la ventana vuelve a lo que diga `app/.env`.
-  - macOS / Linux: `MODO_PLATAFORMAS=demo python servidor.py`.
-- La batería (`probar_casos.py`) se pasa siempre en demo: está pensada sobre los datos ficticios.
-
-**Antes de una demo en directo con Google:** la app OAuth está en modo de prueba de Google, así que la autorización caduca a los 7 días. La víspera, desde `app/`: `python autorizar.py` (con la cuenta del proyecto) y `python probar.py` para comprobarlo. Nadie más necesita la contraseña de la cuenta: los usuarios de prueba (el grupo y el profesor) están añadidos en Google Cloud.
+Por defecto arranca en **modo demo**: Gmail, Sheets y Calendar se simulan con datos ficticios en `data/demo/`, para que funcione en cualquier portátil sin cuentas. Para las plataformas reales de Google, ver «Modo Google».
 
 **Reproducibilidad:** temperatura 0 y semilla fijada (`SEMILLA=42` en `app/.env`; por defecto en `app/config.py`).
 
